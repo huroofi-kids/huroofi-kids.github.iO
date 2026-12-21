@@ -222,8 +222,12 @@ body:not(.tmode) .hero{min-height:0}
 </style>
 
 <style>
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.gc{border-radius:28px;padding:18px;color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.18)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-auto-rows:1fr;gap:16px}
+.gc{border-radius:28px;padding:18px;color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.18);display:flex;flex-direction:column}
+.gc>.note{margin-top:auto;align-self:flex-start}
+.gc>p+.lv{margin-top:auto}
+.gc>.lv{min-height:76px;align-items:stretch}
+.gc .gpaid{min-height:76px;font-size:17px}
 .gc h3{font-size:26px;display:flex;gap:10px;align-items:center}
 .gc h3 i{font-style:normal;font-size:38px}
 .gc p{margin:6px 0 12px;font-size:16px}
@@ -442,6 +446,19 @@ body.bdmode main#app{padding-top:10px;padding-bottom:8px}
 @media(max-width:560px){.bdbar{flex-wrap:wrap;justify-content:center;row-gap:6px;overflow:visible}.bdbar .bdcols{justify-content:center;gap:7px}.bdbar .bdc{width:28px;height:28px}.bdbar .bdcols+.bdsep{display:none}.bdbar .bdb{width:36px;height:36px;font-size:18px}.bdbar .bdsz button{width:30px;height:30px}}
 body.bdmode .bdwrap{margin-top:10px}
 
+.terms h3{font-size:22px;margin:18px 0 6px;color:var(--ink)}.terms h3:first-child{margin-top:0}
+.terms p,.terms li{font-size:17px;line-height:1.9;color:#3a4766}.terms ul{padding-inline-start:22px;margin:0}
+.termswa{background:#25d366;color:#fff;text-decoration:none;box-shadow:0 5px 0 #1a9e4b;display:inline-block}
+.credit .tlink{font-weight:700}
+.wafloat{position:static;margin:0 auto 12px;display:none;align-items:center;gap:6px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#2f5d50;text-decoration:none;font-weight:800;font-size:12.5px;padding:5px 12px 5px 6px;border-radius:999px;border:1.5px solid #cfeedd;box-shadow:0 4px 12px rgba(31,64,52,.14)}
+.wafloat .waic{width:22px;height:22px}
+.wafloat:active{transform:scale(.96)}
+body.onhome .wafloat,body.choosing .wafloat{display:inline-flex}
+body:not(.onhome):not(.choosing) .credit .wafloat+br{display:none}
+@media(max-width:560px){.wafloat{font-size:11.5px;padding:4px 10px 4px 5px}.wafloat .waic{width:19px;height:19px}}
+@media print{.wafloat{display:none!important}}
+.waic{width:26px;height:26px;flex:none}
+.gpaid{width:100%;justify-content:center}
 .skpick{margin:0 auto 16px}
 .skgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .skc{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:#fff;border-radius:26px;padding:20px 14px;text-decoration:none;color:var(--ink);box-shadow:0 7px 0 var(--line);border-top:8px solid var(--c)}
@@ -563,7 +580,7 @@ body.bdmode .bdwrap{margin-top:10px}
 .modal{position:fixed;inset:0;background:rgba(14,34,56,.55);display:grid;place-items:center;z-index:40;padding:16px}
 .modal .card{max-width:520px;text-align:center;animation:pop .4s}
 </style>
-<footer class="credit"><a href="#" data-act="role" class="rolelink">🔄 تغيير الخانة (طفل / معلم)</a><br>الأصوات من <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a></footer>
+<footer class="credit"><a class="wafloat" href="https://wa.me/966592796238" target="_blank" rel="noopener" aria-label="لآرائكم واستفساراتكم عبر واتساب"><svg class="waic" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3z"/><path fill="#25d366" d="M16 5.2c-6 0-10.8 4.8-10.8 10.6 0 2.3.7 4.4 2 6.2l-1.3 3.9 4-1.3c1.7 1.1 3.8 1.8 6.1 1.8 6 0 10.8-4.8 10.8-10.6S22 5.2 16 5.2z"/><path fill="#fff" d="M12.3 10.2c-.3-.6-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.3 3.6 5.7 5 2.8 1.1 3.4.9 4 .8.6-.1 2-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4l-2.3-1.1c-.3-.1-.5-.2-.8.2l-1 1.3c-.2.2-.4.3-.7.1-.4-.2-1.5-.5-2.8-1.7-1-.9-1.7-2-1.9-2.4-.2-.4 0-.5.2-.7l.5-.6c.2-.2.2-.4.4-.6.1-.2 0-.5 0-.6l-1.1-2.6z"/></svg><span>لآرائكم واستفساراتكم</span></a><br><a href="#" data-act="role" class="rolelink">🔄 تغيير الخانة (طفل / معلم)</a><br><a href="#terms" class="tlink">📄 الشروط وسياسة الاسترجاع</a></footer>
 <div id="fx"></div>
 
 <script>
@@ -612,6 +629,8 @@ const GAMES=[
  {id:'listen',ic:'🎧',t:'لعبة الاستماع',d:'اسمع الكلمة واختر صورتها',bg:'#f29a00'},
  {id:'where',ic:'📍',t:'أين الحرف؟',d:'في أول الكلمة أم وسطها أم آخرها؟ (السهل: الحرف ملوّن)',bg:'#ff5fa2'}
 ];
+const FREE_GAMES=['sound','pic']; // الألعاب المجانية بكل مستوياتها
+const gameFree=id=>kidAll()||id==='practice'||FREE_GAMES.includes(id);
 const LEVELS=[{t:'سهل',n:10,o:3},{t:'متوسط',n:19,o:3},{t:'صعب',n:28,o:4}];
 const QN=10;
 
@@ -671,14 +690,15 @@ function paywall(kind){
   const m=document.createElement('div');m.className='modal';
   m.innerHTML=`<div class="card pw" role="dialog" aria-label="الاشتراك"><button class="pwx" data-act="closeModal" aria-label="إغلاق">✕</button>
    <div style="font-size:60px">${k?'👩‍🏫':'🔓'}</div><h2>${k?'اشتراك المعلم':'افتح كل شيء'}</h2>
-   <ul class="pwl">${(k?['أوراق العمل للطباعة لكل الحروف','ألعاب الفصل: مسابقة الفرق، واختيار طالب، والمؤقّت','واجب للطلاب برابط ورمز QR','كل الأدوات لكل الحروف الـ28']:['كل الحروف الـ28 بحركاتها وكلماتها وكتابتها','المستوى المتوسط والصعب في كل الألعاب','مهارات القراءة: الشدّة والسكون والمدود وتحدّي القراءة','رحلة لالي كاملة: العوالم الأربعة وكنوزها']).map(x=>`<li>✅ ${x}</li>`).join('')}</ul>
+   <ul class="pwl">${(k?['أوراق العمل للطباعة لكل الحروف','ألعاب الفصل: مسابقة الفرق، واختيار طالب، والمؤقّت','واجب للطلاب برابط ورمز QR','كل الأدوات لكل الحروف الـ28']:['كل الحروف الـ28 بحركاتها وكلماتها وكتابتها','كل الألعاب الست بمستوياتها الثلاثة','مهارات القراءة: الشدّة والسكون والمدود وتحدّي القراءة','رحلة لالي كاملة: العوالم الأربعة وكنوزها']).map(x=>`<li>✅ ${x}</li>`).join('')}</ul>
    ${k?'':`<div class="pwprice">${LAUNCH_PRICE?`<s>${PRICE} ريال</s> <b>${LAUNCH_PRICE} ريال</b><em>🎉 سعر الإطلاق</em>`:`<b>${PRICE} ريال</b>`}<small>دفعة واحدة • مدى الحياة • بلا تجديد</small></div>
    <button class="pill g pwpay" data-act="payNow">💳 ادفع الآن</button>
    <p class="tip" style="margin:6px 0 0">مدى • Apple Pay • فيزا وماستركارد</p>
    <p class="tip" style="margin:4px 0 12px">بعد الدفع يصلك <b>كود التفعيل</b>، اكتبه هنا 👇</p>`}
    <form class="tcode" id="pwf"><input id="pwc" autocomplete="off" autocapitalize="characters" placeholder="${k?'كود الاشتراك':'HRF-XXXX-XXXX'}" aria-label="كود الاشتراك"><button class="pill${k?' g':''}" type="submit">تفعيل</button></form>
    <p id="pwe" class="feedback try" style="font-size:17px;min-height:26px"></p>
-   <p class="tip">${k?'المجاني الآن: العرض على السبورة وخطط الدروس.':`المجاني الآن: أول ${FREE_LETTERS} حروف، والمستوى السهل في الألعاب، والتنوين، والعالم الأول في رحلة لالي، والسبورة.`}</p></div>`;
+   ${k?'':`<p class="tip" style="margin:0 0 6px"><a href="#terms">📄 الشروط وسياسة الاسترجاع</a> • <a href="https://wa.me/${CONTACT_WA}" target="_blank" rel="noopener">💬 للتواصل واتساب</a></p>`}
+   <p class="tip">${k?'المجاني الآن: العرض على السبورة وخطط الدروس.':`المجاني الآن: أول ${FREE_LETTERS} حروف، ولعبتا «اختر الحرف» و«اختر الصورة»، والتنوين، والعالم الأول في رحلة لالي، والسبورة.`}</p></div>`;
   document.body.appendChild(m);
   m.addEventListener('click',e=>{if(e.target===m)m.remove()});
   m.querySelector('#pwf').addEventListener('submit',async e=>{e.preventDefault();const raw=m.querySelector('#pwc').value;let h='',hs='';try{h=await sha(raw);hs=await saleHash(raw)}catch(_){}
@@ -687,7 +707,6 @@ function paywall(kind){
 }
 function freeNote(){return kidAll()?'':`<div class="freebar">🎁 النسخة المجانية: أول ${FREE_LETTERS} حروف <button class="paysm" data-act="pay">🔓 افتح كل شيء${LAUNCH_PRICE?' بـ'+LAUNCH_PRICE+' ريال':''}</button></div>`}
 function lvNote(g){
-  if(!kidAll())return '🎁 السهل مجاني • المتوسط والصعب باشتراك';
   if(!unlocked(g,1))return `⭐ اجمع ${PASS} نجوم لفتح المستوى المتوسط`;
   if(!unlocked(g,2))return `⭐ اجمع ${PASS} نجوم لفتح المستوى الصعب`;
   return '🎉 فتحت كل المستويات!';
@@ -751,7 +770,7 @@ function voiceWarn(){return !sprOk&&(!synth||(synth.getVoices().length&&!voice))
 
 const OWL=`<svg class="owl" viewBox="0 0 300 300" role="img" aria-label="البومة لالي تلوّح"><circle cx="150" cy="250" r="44" fill="#9be15d" opacity=".5"/><path d="M60 270 Q150 200 240 270Z" fill="#7bc843"/><ellipse cx="150" cy="160" rx="96" ry="104" fill="#ff8a3d"/><path d="M70 90 L84 30 L120 76Z M230 90 L216 30 L180 76Z" fill="#ff8a3d"/><ellipse cx="150" cy="190" rx="58" ry="62" fill="#ffd2b0"/><circle cx="112" cy="128" r="38" fill="#fff"/><circle cx="188" cy="128" r="38" fill="#fff"/><circle cx="118" cy="132" r="18" fill="#1d2b4f"/><circle cx="182" cy="132" r="18" fill="#1d2b4f"/><circle cx="124" cy="125" r="6" fill="#fff"/><circle cx="188" cy="125" r="6" fill="#fff"/><path d="M136 160 L164 160 L150 182Z" fill="#ffc928"/><circle cx="92" cy="170" r="10" fill="#ff6b8a" opacity=".6"/><circle cx="208" cy="170" r="10" fill="#ff6b8a" opacity=".6"/><path d="M56 150 Q20 110 36 70" stroke="#ff8a3d" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M244 160 Q270 200 250 230" stroke="#ff8a3d" stroke-width="26" stroke-linecap="round" fill="none"/><text x="150" y="222" text-anchor="middle" font-size="44" font-weight="800" fill="#ff6b5b" font-family="Tajawal,sans-serif">أ ب ت</text></svg>`;
 
-function home(){
+function home(){document.body.classList.add('onhome');
   app.innerHTML=`${voiceWarn()}<section class="hero">
    <div><h1>${KID.name?`أهلاً يا ${kn()}!`:'هيا نتعلّم الحروف!'}</h1><p>أنا البومة لالي 🦉 ${KID.name?'هيا نتعلّم الحروف معاً، اضغط على زر وابدأ.':'اضغط على زر وابدأ اللعب معي.'}</p>
     </div>
@@ -800,7 +819,7 @@ function games(){
   const nw=L.filter((_,i)=>weak(i)).length;
   app.innerHTML=`${voiceWarn()}<div class="sec-h"><div><h2>الألعاب</h2><p>اختر لعبة ومستوى. كل إجابة صحيحة من أول مرة = نجمة ⭐</p></div></div>${freeNote()}
   <div class="games">${GAMES.map(g=>`<div class="gc" style="background:${g.bg}"><h3><i>${g.ic}</i>${g.t}</h3><p>${g.d}</p>
-   <div class="note">${lvNote(g.id)}</div><div class="lv">${LEVELS.map((l,li)=>{const b=P.best[g.id+li],u=unlocked(g.id,li),ok=passed(g.id,li);if(li>0&&!kidAll())return `<button class="lock paid" data-act="pay" aria-label="${l.t}، باشتراك">🔒 ${l.t}<small>باشتراك</small></button>`;return u?`<button data-act="start" data-g="${g.id}" data-l="${li}">${ok?'✅ ':''}${l.t}<small>${b!=null?'⭐ '+b+'/'+QN:'جديد'}</small></button>`:`<button class="lock" disabled aria-label="${l.t} مقفل">🔒 ${l.t}<small>مقفل</small></button>`}).join('')}</div></div>`).join('')}
+   <div class="note">${gameFree(g.id)?lvNote(g.id):'🔒 في النسخة الكاملة'}</div><div class="lv">${!gameFree(g.id)?`<button class="lock paid gpaid" data-act="pay" aria-label="${g.t}، باشتراك">🔒 العب مع الاشتراك</button>`:LEVELS.map((l,li)=>{const b=P.best[g.id+li],u=unlocked(g.id,li),ok=passed(g.id,li);return u?`<button data-act="start" data-g="${g.id}" data-l="${li}">${ok?'✅ ':''}${l.t}<small>${b!=null?'⭐ '+b+'/'+QN:'جديد'}</small></button>`:`<button class="lock" disabled aria-label="${l.t} مقفل">🔒 ${l.t}<small>مقفل</small></button>`}).join('')}</div></div>`).join('')}
    <div class="gc" style="background:#ff5fa2"><h3><i>💪</i>تدريب على أخطائي</h3><p>${nw?`عندك ${nw} حروف تحتاج تدريباً`:'لا توجد أخطاء بعد. رائع!'}</p><div class="lv"><button data-act="start" data-g="practice" data-l="2" ${nw?'':'disabled style="opacity:.5"'}>ابدأ التدريب</button></div></div>
   </div>`;
 }
@@ -809,7 +828,7 @@ function games(){
 let G=null;
 function track(p){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,event:true})}catch(e){}}
 function startGame(type,lv){
-  if(type!=='practice'&&lv>0&&!kidAll()){paywall('kid');return false}
+  if(!gameFree(type)){paywall('kid');return false}
   if(type!=='practice'&&!unlocked(type,lv))lv=0;
   if(type!=='practice'){P.last={g:type,l:lv};save()}
   track('لعبة-'+type+'-'+['سهل','متوسط','صعب'][lv]);
@@ -926,7 +945,7 @@ function finish(){
   const s=G.stars;
   app.innerHTML=`<div class="card done"><div class="big">${s>=8?'🏆':s>=5?'🎉':'🌟'}</div><h2>${KID.name?kn()+'، ':''}${s>=8?(girl()?'بطلة الحروف!':'بطل الحروف!'):s>=5?'عمل رائع!':(girl()?'أحسنتِ المحاولة!':'أحسنت المحاولة!')}</h2>
   <div class="won" aria-label="${s} نجوم">${'⭐'.repeat(s)}${'☆'.repeat(QN-s)}</div><p>جمعت ${s} نجوم من ${QN}</p>${pr&&G.lv<2?(nowOpen&&!wasOpen?`<p style="font-size:22px;font-weight:800;color:var(--green)">🔓 فتحت مستوى «${LEVELS[G.lv+1].t}»!</p>`:!nowOpen?`<p>اجمع ${PASS} نجوم أو أكثر لتفتح المستوى التالي 💪</p>`:''):''}
-  ${kidAll()?'':`<div class="upsell"><b>🎁 أنهيت المستوى السهل المجاني</b><span>المستوى المتوسط والصعب فيهما حروف أكثر وتحدٍّ أكبر</span><div class="uplet"><i>🔒 متوسط</i><i>🔒 صعب</i></div><button class="pill g" data-act="pay">🔓 افتح كل المستويات</button></div>`}<div class="row"><button class="pill g" data-act="start" data-g="${G.type}" data-l="${G.lv}">🔁 العب مرة أخرى</button>${pr&&G.lv<2&&nowOpen?`<button class="pill b" data-act="start" data-g="${G.type}" data-l="${G.lv+1}">المستوى التالي ←</button>`:''}<a class="pill" href="#games" style="text-decoration:none">🎮 الألعاب</a></div></div>`;
+  ${kidAll()?'':`<div class="upsell"><b>🎁 في النسخة الكاملة أكثر!</b><span>4 ألعاب أخرى، وكل الحروف الـ28، ومهارات القراءة، ورحلة لالي كاملة</span><div class="uplet"><i>🎵 الحركات</i><i>🧩 أكمل الكلمة</i><i>🎧 الاستماع</i><i>📍 أين الحرف؟</i></div><button class="pill g" data-act="pay">🔓 افتح كل شيء</button></div>`}<div class="row"><button class="pill g" data-act="start" data-g="${G.type}" data-l="${G.lv}">🔁 العب مرة أخرى</button>${pr&&G.lv<2&&nowOpen?`<button class="pill b" data-act="start" data-g="${G.type}" data-l="${G.lv+1}">المستوى التالي ←</button>`:''}<a class="pill" href="#games" style="text-decoration:none">🎮 الألعاب</a></div></div>`;
   confetti();tone('win');setTimeout(()=>say(s>=5?'أَحْسَنْت! أَكْمَلْتَ المُسْتَوَى، أَنْتَ بَطَل!':'أَحْسَنْت! هَيَّا نَلْعَبُ مَرَّةً أُخْرَى'),500);
 }
 
@@ -2460,6 +2479,31 @@ let fitRaf=0;new MutationObserver(()=>{if(fitRaf)return;fitRaf=requestAnimationF
 addEventListener('resize',()=>{clearTimeout(fitInk.t);fitInk.t=setTimeout(()=>fitInk(true),150)});
 try{document.fonts&&document.fonts.ready.then(()=>fitInk(true));document.fonts&&document.fonts.addEventListener('loadingdone',()=>fitInk(true))}catch(e){}
 
+/* ============ صفحة الشروط وسياسة الاسترجاع والتواصل ============ */
+const CONTACT_WA='966592796238',CONTACT_SHOW='+966 59 279 6238',REFUND_DAYS=3;
+function termsPage(){
+  const back=ROLE?`<a class="pill" href="#${ROLE==='teacher'?'teacher':'home'}" style="text-decoration:none">→ رجوع</a>`:`<a class="pill" href="#" style="text-decoration:none">→ رجوع</a>`;
+  app.innerHTML=`<div class="sec-h"><h2>📄 الشروط وسياسة الاسترجاع</h2>${back}</div>
+  <div class="card terms">
+   <h3>عن «حروفي الجميلة»</h3>
+   <p>تطبيق ويب تعليمي تفاعلي يساعد الأطفال من عمر 3 إلى 7 سنوات على تعلّم الحروف العربية وحركاتها ومهارات القراءة الأولى، بالصوت والصورة والكتابة بالإصبع والألعاب. يعمل من المتصفح على الجوال والآيباد والحاسب دون تثبيت. يُدار النشاط بوثيقة عمل حر في المملكة العربية السعودية.</p>
+   <h3>السعر وطريقة الشراء</h3>
+   <ul><li>جزء من المحتوى مجاني للتجربة دون أي دفع.</li>
+   <li>فتح المحتوى كاملاً بدفعة واحدة: <b>${PRICE} ريالاً</b>${LAUNCH_PRICE?`، وسعر الإطلاق الحالي <b>${LAUNCH_PRICE} ريالاً</b>`:''}. السعر شامل، ولا يوجد اشتراك متجدد أو خصم تلقائي.</li>
+   <li>طرق الدفع: مدى، وApple Pay، وفيزا، وماستركارد، عبر بوابة دفع إلكتروني سعودية مرخّصة. لا يحفظ التطبيق أي بيانات بطاقات.</li>
+   <li>بعد الدفع يحصل العميل على <b>كود تفعيل رقمي</b> يُدخله في التطبيق فيُفتح المحتوى كاملاً على ذلك الجهاز مدى الحياة. لا يوجد منتج مادي ولا شحن.</li></ul>
+   <h3>سياسة الاسترجاع</h3>
+   <ul><li>يحق للعميل طلب استرداد المبلغ كاملاً خلال <b>${REFUND_DAYS} أيام</b> من تاريخ الشراء، بشرط <b>عدم استخدام كود التفعيل</b>.</li>
+   <li>إذا ظهرت مشكلة تقنية تمنع عمل التطبيق ولم نستطع حلّها، يُسترد المبلغ كاملاً حتى بعد التفعيل.</li>
+   <li>يُعاد المبلغ إلى وسيلة الدفع نفسها، وتختلف مدة وصوله حسب البنك.</li>
+   <li>لطلب الاسترداد تواصل معنا عبر <a href="https://wa.me/${CONTACT_WA}" target="_blank" rel="noopener">واتساب</a>، وأرسل رقم العملية أو إيصال الدفع.</li></ul>
+   <h3>الخصوصية</h3>
+   <ul><li>لا يتطلب التطبيق إنشاء حساب، ولا يطلب بيانات شخصية عن الطفل.</li>
+   <li>اسم الطفل وتقدّمه ونجومه تُحفظ على جهازه فقط، ولا تُرسل لأي جهة.</li>
+   <li>نستخدم عدّاداً بسيطاً لعدد الزيارات لا يجمع بيانات شخصية ولا يستخدم ملفات تتبّع إعلانية.</li></ul>
+   <p class="tip" style="text-align:start;margin-top:14px">آخر تحديث: ديسمبر 2026</p>
+  </div>`}
+
 /* ============ التوجيه والأحداث ============ */
 /* ============ اسم الطفل (يُحفظ على هذا الجهاز فقط) ============ */
 let KID={name:'',g:'',skip:false};try{KID=Object.assign(KID,JSON.parse(localStorage.getItem('huroofi-kid')||'{}'))}catch(e){}
@@ -2492,8 +2536,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-role]');if
 document.addEventListener('click',e=>{if(!e.target.closest('[data-act="role"]'))return;e.preventDefault();setRole(null);location.hash='';route()});
 function route(){
   document.body.classList.remove('bdmode');
+  document.body.classList.remove('onhome');
   stopAll();document.querySelector('.modal')?.remove();let h=location.hash.slice(1);
   if(TEACHER_SOON&&ROLE==='teacher')setRole(null);
+  if(h==='terms'){document.body.classList.remove('choosing');termsPage();updMode();window.scrollTo(0,0);return}
   if(/^hw=/.test(h)){const o=hwParse(h);
     if(o&&ROLE==='teacher'){document.body.classList.remove('choosing');hwPage(o);updMode();window.scrollTo(0,0);return}
     if(o){if(!ROLE)setRole('kid');if(!HW||HW.id!==o.id){HW=o;saveHW()}typeof track==='function'&&track('hw-open')}
