@@ -1,5 +1,5 @@
 // يحفظ التطبيق على الجهاز ليعمل بلا إنترنت
-const CACHE = "huroofi-v55";
+const CACHE = "huroofi-v56";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-180.png",
   "./sound-names.mp3", "./sound-syl.mp3", "./sound-words.mp3", "./sound-phr.mp3"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });

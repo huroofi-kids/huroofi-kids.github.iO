@@ -93,6 +93,9 @@ body.choosing .top .stars,body.choosing .home,body.choosing .rolelink{display:no
 .cbtn span{font-size:16px;opacity:.95;line-height:1.5}
 .cbtn.kid{background:var(--coral)}
 .cbtn.tch{background:#4f7d5f}
+.cbtn.soon{opacity:.45;cursor:not-allowed;position:relative;box-shadow:none;filter:saturate(.6)}
+.cbtn.soon:active{transform:none;box-shadow:none}
+.cbtn.soon em{position:absolute;top:14px;inset-inline-start:14px;font-style:normal;background:#fff;color:#2f5d50;font-weight:800;font-size:16px;border-radius:12px;padding:3px 12px}
 @media(max-width:520px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .wbox{max-width:560px;margin:0 auto;text-align:center}
 .wmsg{font-size:20px;font-weight:800;color:#5b6b8c;min-height:34px;margin-bottom:6px}
@@ -556,7 +559,9 @@ const SUB_KEY='huroofi-sub-v1';
 let SUB={kid:false,teacher:false};
 try{const v=JSON.parse(localStorage.getItem(SUB_KEY)||'null');if(v)SUB=Object.assign(SUB,v);if(localStorage.getItem('huroofi-teacher-v1')==='1')SUB.teacher=true}catch(e){}
 function saveSub(){try{localStorage.setItem(SUB_KEY,JSON.stringify(SUB))}catch(e){}}
-const kidAll=()=>SUB.kid;
+const FREE_ALL=true;      // حالياً: كل الحروف والألعاب مجانية بلا اشتراك
+const TEACHER_SOON=true;  // خانة المعلم مغلقة حالياً (قريباً)
+const kidAll=()=>FREE_ALL||SUB.kid;
 const kidOpen=i=>kidAll()||i<FREE_LETTERS||hwHas(i);
 const openN=n=>kidAll()?n:Math.min(n,FREE_LETTERS);
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t.trim().toUpperCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -2158,13 +2163,14 @@ function chooser(){
   app.innerHTML=`<section class="choose"><div class="chead">${OWL}<h1>أهلاً بك في حروفي الجميلة</h1><p>من سيستخدم التطبيق على هذا الجهاز؟</p></div>
   <div class="cgrid">
    <button class="cbtn kid" data-role="kid"><i>👦👧</i><b>أنا طفل</b><span>أتعلّم الحروف والحركات وألعب وأجمع النجوم</span></button>
-   <button class="cbtn tch" data-role="teacher"><i>👩‍🏫</i><b>أنا معلّم</b><span>العرض على السبورة، وخطط الدروس، وأوراق العمل، وألعاب الفصل</span></button>
+   ${TEACHER_SOON?`<div class="cbtn tch soon" aria-disabled="true"><em>قريباً</em><i>👩‍🏫</i><b>أنا معلّم</b><span>العرض على السبورة، وخطط الدروس، وأوراق العمل، وألعاب الفصل</span></div>`:`<button class="cbtn tch" data-role="teacher"><i>👩‍🏫</i><b>أنا معلّم</b><span>العرض على السبورة، وخطط الدروس، وأوراق العمل، وألعاب الفصل</span></button>`}
   </div><p class="tip">يمكنك التغيير لاحقاً من أسفل الصفحة.</p></section>`;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(!b)return;setRole(b.dataset.role);location.hash=b.dataset.role==='teacher'?'teacher':'home';route()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(!b||(TEACHER_SOON&&b.dataset.role==='teacher'))return;setRole(b.dataset.role);location.hash=b.dataset.role==='teacher'?'teacher':'home';route()});
 document.addEventListener('click',e=>{if(!e.target.closest('[data-act="role"]'))return;e.preventDefault();setRole(null);location.hash='';route()});
 function route(){
   stopAll();document.querySelector('.modal')?.remove();let h=location.hash.slice(1);
+  if(TEACHER_SOON&&ROLE==='teacher')setRole(null);
   if(/^hw=/.test(h)){const o=hwParse(h);
     if(o&&ROLE==='teacher'){document.body.classList.remove('choosing');hwPage(o);updMode();window.scrollTo(0,0);return}
     if(o){if(!ROLE)setRole('kid');if(!HW||HW.id!==o.id){HW=o;saveHW()}typeof track==='function'&&track('hw-open')}
