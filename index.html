@@ -724,7 +724,8 @@ const SPR={};let cur=null,sprOk=false;
 /* على الآيفون والآيباد: يجعل الصوت يعمل حتى لو كان زر الصامت مفعّلاً (iOS 17 فأحدث) */
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function ac(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();return actx}
-async function loadSprites(){try{const c=ac();await Promise.all(['names','syl','words','phr','skl'].map(async n=>{const r=await fetch('sound-'+n+'.mp3?v=67',{cache:'no-cache'});if(!r.ok)throw 0;const b=await r.arrayBuffer();SPR[n]=await new Promise((ok,no)=>c.decodeAudioData(b,ok,no))}));sprOk=true}catch(e){sprOk=Object.keys(SPR).length>0}}
+const SPR_DUR={names:27.48,syl:70.03,words:105.69,phr:85.71,skl:285.44}; // إذا كان ملف الصوت قديماً لا يطابق الكود، نستخدم صوت الجهاز بدل كلمة خاطئة
+async function loadSprites(){try{const c=ac();await Promise.all(['names','syl','words','phr','skl'].map(async n=>{const r=await fetch('sound-'+n+'.mp3?v=67',{cache:'no-cache'});if(!r.ok)throw 0;const b=await r.arrayBuffer();const buf=await new Promise((ok,no)=>c.decodeAudioData(b,ok,no));if(Math.abs(buf.duration-SPR_DUR[n])>1.5){console.warn('stale sprite',n,buf.duration);return}SPR[n]=buf}));sprOk=true}catch(e){sprOk=Object.keys(SPR).length>0}}
 loadSprites();
 /* فتح الصوت على الآيفون والآيباد: أي لمسة في الصفحة تشغّل مقطعاً صامتاً قصيراً فيُفتح الصوت */
 function unlockAudio(){try{const c=ac();if(c.state!=='running')c.resume();const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}
