@@ -691,7 +691,7 @@ const SPR={};let cur=null,sprOk=false;
 /* على الآيفون والآيباد: يجعل الصوت يعمل حتى لو كان زر الصامت مفعّلاً (iOS 17 فأحدث) */
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function ac(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();return actx}
-async function loadSprites(){try{const c=ac();await Promise.all(['names','syl','words','phr','skl'].map(async n=>{const r=await fetch('sound-'+n+'.mp3');if(!r.ok)throw 0;const b=await r.arrayBuffer();SPR[n]=await new Promise((ok,no)=>c.decodeAudioData(b,ok,no))}));sprOk=true}catch(e){sprOk=Object.keys(SPR).length>0}}
+async function loadSprites(){try{const c=ac();await Promise.all(['names','syl','words','phr','skl'].map(async n=>{const r=await fetch('sound-'+n+'.mp3'+(n==='skl'?'?v=65':''),{cache:'no-cache'});if(!r.ok)throw 0;const b=await r.arrayBuffer();SPR[n]=await new Promise((ok,no)=>c.decodeAudioData(b,ok,no))}));sprOk=true}catch(e){sprOk=Object.keys(SPR).length>0}}
 loadSprites();
 /* فتح الصوت على الآيفون والآيباد: أي لمسة في الصفحة تشغّل مقطعاً صامتاً قصيراً فيُفتح الصوت */
 function unlockAudio(){try{const c=ac();if(c.state!=='running')c.resume();const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}
@@ -704,7 +704,7 @@ function say(parts,done){
   const my=token;const list=[].concat(parts).filter(Boolean);let k=0;
   const next=()=>{if(my!==token)return;if(k>=list.length){done&&done();return}
     const t=list[k++],c=CLIPS[t];
-    if(c&&SPR[c[0]]&&!(actx&&actx.state!=='running'&&synth)){let fired=false;const go=()=>{if(fired)return;fired=true;setTimeout(next,180)};try{const x=ac();x.resume&&x.resume();const src=x.createBufferSource();src.buffer=SPR[c[0]];src.connect(x.destination);src.onended=go;cur=src;src.start(0,c[1],c[2]);setTimeout(go,c[2]*1000+900)}catch(e){go()}return}
+    if(c&&SPR[c[0]]&&c[1]+c[2]<=SPR[c[0]].duration+.05&&!(actx&&actx.state!=='running'&&synth)){let fired=false;const go=()=>{if(fired)return;fired=true;setTimeout(next,180)};try{const x=ac();x.resume&&x.resume();const src=x.createBufferSource();src.buffer=SPR[c[0]];src.connect(x.destination);src.onended=go;cur=src;src.start(0,c[1],c[2]);setTimeout(go,c[2]*1000+900)}catch(e){go()}return}
     if(!synth){next();return}
     const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'ar-SA';if(voice)u.voice=voice;u.rate=.78;u.pitch=1.12;
     let fired=false;const go=d=>{if(fired)return;fired=true;setTimeout(next,d)};
