@@ -125,11 +125,12 @@ body.choosing .top .stars,body.choosing .home,body.choosing .rolelink{display:no
 .grq{margin:4px 0 -4px;font-weight:800;font-size:18px;color:var(--ink)}.grq small{color:var(--soft);font-weight:600;font-size:14px}
 .grpick{flex-wrap:wrap;justify-content:center}.grpick button{font-size:17px}
 .progstrip{display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:10px 16px;margin:4px 0 6px;text-decoration:none;color:var(--ink);box-shadow:0 4px 0 #e3e8f2;border:2px solid #22c07a33}
+.progstrip.resume{width:100%;font:inherit;cursor:pointer;background:#fff0f6;border-color:#ff5fa255;box-shadow:0 4px 0 #f7d3e3;text-align:start}.progstrip.resume small{flex:1;white-space:normal}.progstrip.resume .go{color:#ff5fa2}
 .progstrip i{font-style:normal;font-size:26px}.progstrip b{font-size:19px;white-space:nowrap}
 .progstrip .pbar{flex:1;height:12px;background:#e9eef6;border-radius:8px;overflow:hidden;min-width:50px}
 .progstrip .pbar em{display:block;height:100%;background:linear-gradient(90deg,#22c07a,#8ee05a);border-radius:8px;min-width:6px}
 .progstrip small{font-size:14px;font-weight:700;color:var(--soft);white-space:nowrap}.progstrip .go{font-weight:800;color:#22c07a;font-size:20px}
-@media(max-width:480px){.progstrip{flex-wrap:wrap;gap:6px 10px}.progstrip .pbar{order:5;flex-basis:100%}.progstrip small{margin-inline-start:auto}}
+@media(max-width:480px){.progstrip{flex-wrap:wrap;gap:6px 10px}.progstrip .pbar{order:5;flex-basis:100%}.progstrip small{margin-inline-start:auto}.progstrip.resume small{order:6;flex-basis:100%;margin:0;padding-inline-start:36px}.progstrip.resume .go{margin-inline-start:auto}}
 .lvh{display:flex;align-items:center;gap:8px;margin:18px 4px 10px;font-size:21px;color:var(--ink)}
 .lvh span{font-size:24px}.lvh::after{content:'';flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#22c07a)}
 .lvh.up::after{background:linear-gradient(90deg,transparent,#6b7cf0)}
@@ -819,9 +820,10 @@ function home(){document.body.classList.add('onhome');
    <button style="background:none" data-act="hello" aria-label="اسمع لالي">${OWL}</button>
   </section>
     <a class="progstrip" href="#progress"><i>🏆</i><b>تقدّمي</b><span class="pbar"><em style="width:${Math.round(nLearned()/28*100)}%"></em></span><small>${nLearned()} من 28 حرفاً • ⭐ ${P.stars||0}</small><span class="go">←</span></a>
+    ${P.last&&GAMES.some(g=>g.id===P.last.g)?`<button class="progstrip resume" data-act="start" data-g="${P.last.g}" data-l="${P.last.l}"><i>▶️</i><b>أكمل من حيث توقفت</b><small>${GAMES.find(g=>g.id===P.last.g).t} • مستوى ${LEVELS[P.last.l].t}</small><span class="go">←</span></button>`:''}
     ${(()=>{const KG=`<h3 class="lvh"><span>🌱</span> الروضة والصف الأول والثاني</h3><div class="big-btns g2">
      <a class="bb b1" href="#letters" style="text-decoration:none"><i>أ</i><div>الحروف والحركات<small>28 حرفاً مع الفتحة والضمة والكسرة</small></div></a>
-     ${P.last&&GAMES.some(g=>g.id===P.last.g)?`<button class="bb" style="background:#ff5fa2" data-act="start" data-g="${P.last.g}" data-l="${P.last.l}"><i>▶️</i><div>أكمل من حيث توقفت<small>${GAMES.find(g=>g.id===P.last.g).t} • مستوى ${LEVELS[P.last.l].t}</small></div></button>`:''}
+     
      <a class="bb" href="#write" style="text-decoration:none;background:#9c5cff"><i>✍️</i><div>اكتب الحروف<small>ارسم الحرف بإصبعك خطوة بخطوة</small></div></a>
      <a class="bb" href="#adv" style="text-decoration:none;background:linear-gradient(135deg,#22a35a,#1f8fe0)"><i>🗺️</i><div>رحلة لالي<small>مغامرة بالمراحل والكنوز</small></div></a>
      <a class="bb b2" href="#games" style="text-decoration:none"><i>🎮</i><div>الألعاب<small>ست ألعاب بثلاثة مستويات</small></div></a>
