@@ -122,6 +122,13 @@ body.choosing .top .stars,body.choosing .home,body.choosing .rolelink{display:no
 .nmcard input{font:inherit;font-size:26px;font-weight:800;text-align:center;width:100%;padding:12px;border-radius:18px;border:3px solid var(--line)}
 .nmcard input:focus{outline:none;border-color:var(--blue)}
 .gpick{display:flex;gap:10px}
+.grq{margin:4px 0 -4px;font-weight:800;font-size:18px;color:var(--ink)}.grq small{color:var(--soft);font-weight:600;font-size:14px}
+.grpick{flex-wrap:wrap;justify-content:center}.grpick button{font-size:17px}
+.lvh{display:flex;align-items:center;gap:8px;margin:18px 4px 10px;font-size:21px;color:var(--ink)}
+.lvh span{font-size:24px}.lvh::after{content:'';flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#22c07a)}
+.lvh.up::after{background:linear-gradient(90deg,transparent,#6b7cf0)}
+.bb.bbsoon{position:relative;background:#c7cfdf!important;opacity:.85;cursor:default;box-shadow:none}
+.bb.bbsoon em{position:absolute;top:8px;inset-inline-start:10px;background:#fff;color:#5b6b8c;border-radius:10px;padding:2px 10px;font-style:normal;font-size:13px;font-weight:800}
 .gpick button{background:#f3f6fc;border-radius:16px;padding:8px 18px;font-size:20px;font-weight:800;border:2px solid transparent;min-height:48px}
 .gpick button.on{border-color:var(--coral);background:#fff1ee}
 .nmskip{background:none;color:#8a94ad;font-size:15px;text-decoration:underline;min-height:36px}
@@ -802,7 +809,7 @@ function home(){document.body.classList.add('onhome');
     </div>
    <button style="background:none" data-act="hello" aria-label="اسمع لالي">${OWL}</button>
   </section>
-    <div class="big-btns g2">
+    ${(()=>{const KG=`<h3 class="lvh"><span>🌱</span> الروضة والصف الأول والثاني</h3><div class="big-btns g2">
      <a class="bb b1" href="#letters" style="text-decoration:none"><i>أ</i><div>الحروف والحركات<small>28 حرفاً مع الفتحة والضمة والكسرة</small></div></a>
      ${P.last&&GAMES.some(g=>g.id===P.last.g)?`<button class="bb" style="background:#ff5fa2" data-act="start" data-g="${P.last.g}" data-l="${P.last.l}"><i>▶️</i><div>أكمل من حيث توقفت<small>${GAMES.find(g=>g.id===P.last.g).t} • مستوى ${LEVELS[P.last.l].t}</small></div></button>`:''}
      <a class="bb" href="#write" style="text-decoration:none;background:#9c5cff"><i>✍️</i><div>اكتب الحروف<small>ارسم الحرف بإصبعك خطوة بخطوة</small></div></a>
@@ -810,10 +817,12 @@ function home(){document.body.classList.add('onhome');
      <a class="bb b2" href="#games" style="text-decoration:none"><i>🎮</i><div>الألعاب<small>ست ألعاب بثلاثة مستويات</small></div></a>
      <a class="bb b3" href="#progress" style="text-decoration:none"><i>🏆</i><div>تقدّمي<small>تعلّمت ${nLearned()} من 28 حرفاً</small></div></a>
      <a class="bb" href="#board" style="text-decoration:none;background:#8b5a2b"><i>🖍️</i><div>السبورة<small>اكتب وارسم بإصبعك بحرّية</small></div></a>
-     <a class="bb" href="#imla" style="text-decoration:none;background:linear-gradient(135deg,#4f6bed,#9c5cff)"><i>✏️</i><div>الإملاء<small>للصف الثالث والرابع</small></div></a>
      <a class="bb" href="#skills" style="text-decoration:none;background:#14b8a6"><i>📖</i><div>مهارات القراءة<small>التنوين والشدّة والسكون والمدود</small></div></a>
-     ${hwCard()}
-    </div>
+    </div>`,UP=`<h3 class="lvh up"><span>📘</span> الصف الثالث والرابع</h3><div class="big-btns g2">
+     <a class="bb" href="#imla" style="text-decoration:none;background:linear-gradient(135deg,#4f6bed,#9c5cff)"><i>✏️</i><div>الإملاء<small>القواعد والإملاء المسموع</small></div></a>
+     <div class="bb bbsoon" aria-disabled="true"><em>قريباً</em><i>📚</i><div>القواعد والفهم القرائي<small>دروس جديدة في الطريق</small></div></div>
+    </div>`;return KID.gr==='u'?UP+KG:KG+UP})()}
+    <div class="big-btns g2">${hwCard()}</div>
   <div class="strip" aria-hidden="true">${L.map(x=>`<span>${x.c}</span>`).join('')}</div>`;
 }
 
@@ -2666,10 +2675,13 @@ function nameScreen(){
   app.innerHTML=`<section class="choose"><div class="chead">${OWL}<h1>ما اسمك؟ 😊</h1><p>اكتب اسمك (يمكن أن يساعدك أحد والديك)</p></div>
   <form id="nmf" class="card nmcard"><input id="kname" maxlength="20" autocomplete="off" placeholder="اسمك هنا" aria-label="اسم الطفل" value="${kn()}">
    <div class="gpick" role="group" aria-label="ولد أم بنت"><button type="button" data-g="b" class="${KID.g==='b'?'on':''}">👦 ولد</button><button type="button" data-g="g" class="${KID.g==='g'?'on':''}">👧 بنت</button></div>
+   <p class="grq">في أي صف؟ <small>(اختياري)</small></p>
+   <div class="gpick grpick" role="group" aria-label="الصف"><button type="button" data-gr="k" class="${KID.gr==='k'?'on':''}">🌱 روضة • أول • ثاني</button><button type="button" data-gr="u" class="${KID.gr==='u'?'on':''}">📘 ثالث • رابع</button></div>
    <button class="pill g" type="submit" style="font-size:22px">هيا نبدأ ←</button>
    <button class="nmskip" type="button" id="nmskip">لاحقاً</button></form></section>`;
   const f=$('#nmf');
   f.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{KID.g=b.dataset.g;f.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b))}));
+  f.querySelectorAll('[data-gr]').forEach(b=>b.addEventListener('click',()=>{KID.gr=KID.gr===b.dataset.gr?'':b.dataset.gr;f.querySelectorAll('[data-gr]').forEach(x=>x.classList.toggle('on',x.dataset.gr===KID.gr))}));
   f.addEventListener('submit',e=>{e.preventDefault();const v=$('#kname').value.trim().slice(0,20);if(!v){$('#kname').focus();return}KID.name=v;KID.skip=false;saveKid();tone('win');location.hash=HW&&!hwDone()?'hw':'home';route()});
   $('#nmskip').addEventListener('click',()=>{KID.skip=true;saveKid();location.hash=HW&&!hwDone()?'hw':'home';route()});
 }
