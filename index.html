@@ -235,6 +235,8 @@ body:not(.tmode) .hero{min-height:0}
 .lt:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
 .lt small{position:absolute;bottom:6px;font-size:14px;font-weight:600;color:var(--soft)}
 .lt .ok{position:absolute;top:6px;inset-inline-start:8px;font-size:18px}
+.lt.lrn{background:#fff6d4;box-shadow:0 6px 0 #f1d98a}
+.lt.lrn .ok{width:26px;height:26px;border-radius:50%;background:#22c07a;color:#fff;font-size:15px;font-weight:900;display:grid;place-items:center;top:7px}
 .lt:nth-child(5n+1){color:var(--coral)}.lt:nth-child(5n+2){color:var(--blue)}.lt:nth-child(5n+3){color:var(--green)}.lt:nth-child(5n+4){color:var(--purple)}.lt:nth-child(5n){color:#f29a00}
 .card{background:var(--card);border-radius:30px;padding:20px;box-shadow:0 7px 0 var(--line)}
 .lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
@@ -271,6 +273,8 @@ body:not(.tmode) .hero{min-height:0}
 .gc>p+.lv{margin-top:auto}
 .gc>.lv{min-height:76px;align-items:stretch}
 .gc .gpaid{min-height:76px;font-size:17px}
+.gc.gclk{position:relative;cursor:pointer}.gclv{pointer-events:none}.gclv span{flex:1;display:grid;place-items:center;min-height:60px;border-radius:18px;background:rgba(255,255,255,.28);color:#fff;font-weight:800;font-size:18px;opacity:.85}.gcnote{align-self:center}.gc.gclk:active{transform:scale(.97)}
+.gcl{position:absolute;bottom:12px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.3);display:grid;place-items:center;font-size:19px}
 .gc h3{font-size:26px;display:flex;gap:10px;align-items:center}
 .gc h3 i{font-style:normal;font-size:38px}
 .gc p{margin:6px 0 12px;font-size:16px}
@@ -427,7 +431,7 @@ div.hwstep .hwgo{background:#c9d2e6}
 .skwhy ul{margin:0;padding-inline-start:22px;font-size:18px;line-height:1.9}
 .advw{border-radius:28px;padding:14px 16px 18px;margin-bottom:16px;box-shadow:0 6px 0 rgba(0,0,0,.08);position:relative}
 .advw h3{margin:0 0 6px;font-size:24px;color:var(--c)}.advw h3 small{font-size:14px;color:#7a879f;font-weight:700;margin-inline-start:6px}
-.advw.locked{filter:grayscale(.85);opacity:.6}
+.advw.locked{filter:saturate(.5);opacity:.78}
 .advw.locked .paysm{filter:none}
 .advpath{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:34px 4px 18px;position:relative}
 .advpath::before{content:'';position:absolute;inset-inline:24px;top:50%;border-top:6px dashed rgba(255,255,255,.9);z-index:0}
@@ -436,7 +440,7 @@ div.hwstep .hwgo{background:#c9d2e6}
 .advn b{font-size:clamp(17px,3.6vw,26px);font-weight:800;line-height:1}
 .advn i{position:absolute;bottom:-20px;font-style:normal;font-size:11px;white-space:nowrap;letter-spacing:-2px}
 .advn.done{background:var(--c);color:#fff}
-.advn.off{background:#eef1f6;border-color:#c9d2e3;color:#9aa6bd;box-shadow:none}
+.advn.off{background:rgba(255,255,255,.55);border-color:color-mix(in srgb,var(--c) 35%,#fff);color:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:none}
 .advn.boss{width:clamp(50px,11vw,76px);height:clamp(50px,11vw,76px);border-width:5px}
 .advn.boss b{font-size:clamp(24px,5vw,36px)}
 .advn.here{animation:advp 1.2s ease-in-out infinite}
@@ -445,9 +449,9 @@ div.hwstep .hwgo{background:#c9d2e6}
 .advowl{position:absolute;z-index:40;font-size:40px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
 .advowl.mv{transition:left .9s cubic-bezier(.5,-0.3,.4,1.3),top .9s}
 .album h3{margin:0 0 12px;font-size:22px}.albg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stk{background:#f3f5fa;border-radius:20px;padding:10px 4px;text-align:center;border:3px dashed #d5dbe8}
+.stk{background:rgba(140,150,170,.12);border-radius:20px;padding:10px 4px;text-align:center}
 .stk span{display:block;font-size:44px;line-height:1.2;filter:grayscale(1);opacity:.5}.stk small{font-size:13px;color:var(--soft);font-weight:700}
-.stk.got{background:#fff8e0;border:3px solid #ffc928}.stk.got span{filter:none;opacity:1}
+.stk.got{background:rgba(255,201,40,.28);transform:rotate(-3deg)}.stk.got:nth-child(even){transform:rotate(3deg)}.stk.got span{filter:none;opacity:1}
 .advres .won{font-size:46px;letter-spacing:4px}
 .hearts{font-size:22px;letter-spacing:-2px}
 @media(max-width:480px){.advw{padding-inline:10px}.advpath{padding:34px 0 18px;gap:2px}.advn{width:34px;height:34px;border-width:3px}.advn.boss{width:44px;height:44px}.advchest{font-size:26px}.advn i{font-size:9px}.advn:nth-child(even){transform:translateY(-12px)}.advn:nth-child(odd){transform:translateY(10px)}}
@@ -625,6 +629,39 @@ body:not(.onhome):not(.choosing) .credit .wafloat+br{display:none}
 .nhpb{height:12px;background:#ffffff55;border-radius:8px;overflow:hidden;max-width:420px}.nhpb i{display:block;height:100%;background:#ffe066;border-radius:8px;min-width:8px}
 .nhban small{display:block;margin-top:6px;font-weight:800;font-size:14px}
 .nhban-owl{font-size:clamp(56px,11vw,84px);animation:bob 2.4s ease-in-out infinite;line-height:1}
+.albh{text-align:center;background:rgba(255,201,40,.16);border-radius:28px;padding:16px 14px 12px;margin:6px auto 16px;max-width:680px}
+.albh h2{margin:0;font-size:clamp(26px,5vw,36px);color:#7a4a00}
+.albsl{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(6px,1.4vw,10px);margin:10px 0 8px}
+.albsl span{width:clamp(28px,5.5vw,40px);height:clamp(28px,5.5vw,40px);border-radius:10px;background:rgba(255,201,40,.22)}
+.albsl span.on{background:var(--c);transform:rotate(-4deg)}
+.albsl span.on:nth-child(even){transform:rotate(4deg)}
+.albh p{margin:0;font-weight:800;font-size:clamp(16px,3vw,19px);color:#8a5a00}
+.nhsub{font-size:13px;font-weight:700;color:var(--soft)}
+.nhalb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.6vw,22px);max-width:680px;margin:8px auto 24px}
+.nhstk{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:clamp(150px,26vw,200px);padding:18px 10px 14px;border-radius:26px;text-decoration:none;text-align:center;background:color-mix(in srgb,var(--c) 16%,transparent);border:none;box-shadow:none;transition:transform .2s}
+.nhstk:active{transform:scale(.96)}
+.nhalb,.albh{position:relative;z-index:2}.nhstk,.albh{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nhstk .nhs i{color:rgba(29,43,79,.28)}
+body.albpg{background:radial-gradient(rgba(255,255,255,.55) 2.5px,transparent 3.5px) 0 0/34px 34px,linear-gradient(160deg,#c4eeff 0%,#e6f9ff 40%,#fff9da 75%,#ffe8f1 100%);background-attachment:fixed}
+.nhstk{background:linear-gradient(color-mix(in srgb,var(--c) 18%,transparent),color-mix(in srgb,var(--c) 18%,transparent)),rgba(255,255,255,.62)}
+.nhstk.cur{background:linear-gradient(color-mix(in srgb,var(--c) 28%,transparent),color-mix(in srgb,var(--c) 28%,transparent)),rgba(255,255,255,.7)}
+.nhstk.dn{background:linear-gradient(color-mix(in srgb,var(--c) 48%,transparent),color-mix(in srgb,var(--c) 48%,transparent)),rgba(255,255,255,.6)}
+.nhstk.lk{background:rgba(255,255,255,.5)}
+.albh{background:linear-gradient(rgba(255,201,40,.2),rgba(255,201,40,.2)),rgba(255,255,255,.55)}
+.nhstk .nhem{font-size:clamp(46px,9vw,64px);line-height:1;filter:grayscale(.25);opacity:.85}
+.nhstk .nht{font-weight:800;font-size:clamp(15px,2.9vw,19px);color:var(--ink);background:none;box-shadow:none;padding:0;line-height:1.35}
+.nhno{position:absolute;top:10px;inset-inline-start:12px;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--c) 22%,transparent);color:color-mix(in srgb,var(--c) 75%,#000);font-weight:900;display:grid;place-items:center;font-size:16px}
+.nhstk.dn{background:color-mix(in srgb,var(--c) 42%,transparent);transform:rotate(var(--r))}
+.nhstk.dn .nhem{filter:drop-shadow(0 3px 0 rgba(0,0,0,.12));opacity:1}
+.nhstk.dn .nhs i{color:#ffffff99}.nhstk.dn .nhs i.on{color:#ffc928;text-shadow:0 1px 0 #c98a00}
+.nhok{position:absolute;top:-12px;inset-inline-end:-10px;width:40px;height:40px;border-radius:50%;background:#22c07a;color:#fff;font-size:22px;font-weight:900;display:grid;place-items:center}
+.nhstk.cur{background:color-mix(in srgb,var(--c) 26%,transparent);animation:nhpulse3 1.6s ease-in-out infinite}
+.nhstk.cur .nhem{filter:none;opacity:1}
+@keyframes nhpulse3{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 0%,transparent)}50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--c) 30%,transparent)}}
+.nhgo{background:var(--c);color:#fff;font-weight:800;font-size:15px;border-radius:14px;padding:4px 14px}
+.nhstk.lk{background:rgba(140,150,170,.14)}.nhstk.lk .nht{color:var(--soft)}.nhstk.lk .nhno{background:rgba(140,150,170,.18);color:#8a94a8}
+.nhstk .nhme{top:-26px;right:auto;inset-inline-end:-8px}
+.nhtro{text-align:center;font-size:clamp(24px,5vw,34px);font-weight:900;color:#e08a00;margin:-6px 0 24px}
 .nhmap{position:relative;max-width:620px;margin:0 auto 20px}
 .nhmap svg{position:absolute;inset:0;width:100%;height:100%}
 .nhst{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;width:min(46%,220px);text-align:center;z-index:1}
@@ -1023,7 +1060,7 @@ function home(){document.body.classList.add('onhome');
 
 function letters(){
   app.innerHTML=`${voiceWarn()}<div class="sec-h"><div><h2>الحروف العربية</h2><p>اضغط على أي حرف لتسمعه وتتعلّمه</p></div><span class="stars">✅ ${nLearned()} / 28</span></div>${freeNote()}
-  <div class="grid">${L.map((x,i)=>`<a class="lt${kidOpen(i)?'':' locked'}" href="#letter-${i+1}" style="text-decoration:none" aria-label="حرف ${esc(x.n)}${kidOpen(i)?'':'، مقفل'}">${learned(i)?'<span class="ok">⭐</span>':''}${kidOpen(i)?'':'<span class="lk">🔒</span>'}${x.c}<small>${esc(x.n)}</small></a>`).join('')}</div>`;
+  <div class="grid">${L.map((x,i)=>`<a class="lt${kidOpen(i)?'':' locked'}${learned(i)?' lrn':''}" href="#letter-${i+1}" style="text-decoration:none" aria-label="حرف ${esc(x.n)}${kidOpen(i)?'':'، مقفل'}">${learned(i)?'<span class="ok">✔</span>':''}${kidOpen(i)?'':'<span class="lk">🔒</span>'}${x.c}<small>${esc(x.n)}</small></a>`).join('')}</div>`;
 }
 
 let curH=null;
@@ -1049,8 +1086,8 @@ function letter(i){
 function games(){
   const nw=L.filter((_,i)=>weak(i)).length;
   app.innerHTML=`${voiceWarn()}<div class="sec-h"><div><h2>الألعاب</h2><p>اختر لعبة ومستوى. كل إجابة صحيحة من أول مرة = نجمة ⭐</p></div></div>${freeNote()}
-  <div class="games">${GAMES.map(g=>`<div class="gc" style="background:${g.bg}"><h3><i>${g.ic}</i>${g.t}</h3><p>${g.d}</p>
-   <div class="note">${gameFree(g.id)?lvNote(g.id):'🔒 في النسخة الكاملة'}</div><div class="lv">${!gameFree(g.id)?`<button class="lock paid gpaid" data-act="pay" aria-label="${g.t}، باشتراك">🔒 العب مع الاشتراك</button>`:LEVELS.map((l,li)=>{const b=P.best[g.id+li],u=unlocked(g.id,li),ok=passed(g.id,li);return u?`<button data-act="start" data-g="${g.id}" data-l="${li}">${ok?'✅ ':''}${l.t}<small>${b!=null?'⭐ '+b+'/'+QN:'جديد'}</small></button>`:`<button class="lock" disabled aria-label="${l.t} مقفل">🔒 ${l.t}<small>مقفل</small></button>`}).join('')}</div></div>`).join('')}
+  <div class="games">${GAMES.map(g=>!gameFree(g.id)?`<div class="gc gclk" style="background:${g.bg}" data-act="pay" role="button" tabindex="0" aria-label="${g.t}، مع الاشتراك"><h3><i>${g.ic}</i>${g.t}</h3><p>${g.d}</p><div class="note gcnote">🔒 مع الاشتراك</div><div class="lv gclv">${LEVELS.map(l=>`<span>${l.t}</span>`).join('')}</div></div>`:`<div class="gc" style="background:${g.bg}"><h3><i>${g.ic}</i>${g.t}</h3><p>${g.d}</p>
+   <div class="note">${lvNote(g.id)}</div><div class="lv">${LEVELS.map((l,li)=>{const b=P.best[g.id+li],u=unlocked(g.id,li),ok=passed(g.id,li);return u?`<button data-act="start" data-g="${g.id}" data-l="${li}">${ok?'✅ ':''}${l.t}<small>${b!=null?'⭐ '+b+'/'+QN:'جديد'}</small></button>`:`<button class="lock" disabled aria-label="${l.t} مقفل">🔒 ${l.t}<small>مقفل</small></button>`}).join('')}</div></div>`).join('')}
    <div class="gc" style="background:#ff5fa2"><h3><i>💪</i>تدريب على أخطائي</h3><p>${nw?`عندك ${nw} حروف تحتاج تدريباً`:'لا توجد أخطاء بعد. رائع!'}</p><div class="lv"><button data-act="start" data-g="practice" data-l="2" ${nw?'':'disabled style="opacity:.5"'}>ابدأ التدريب</button></div></div>
   </div>`;
 }
@@ -2598,7 +2635,7 @@ function advMap(){
    <h3>${W.ic} ${W.t} ${open?'':advPaid(w)?'<small>🔒 اهزم حارس العالم السابق</small>':'<button class="paysm" data-act="pay" style="vertical-align:middle">🔒 مع الاشتراك</button>'}</h3>
    <div class="advpath" data-w="${w}">${[...Array(AS)].map((_,s)=>{const st=P.adv.st[advK(w,s)]||0,op=advOpen(w,s),boss=s===AS-1,here=cur&&cur[0]===w&&cur[1]===s;
      return `<button class="advn${boss?' boss':''}${op?'':' off'}${st?' done':''}${here?' here':''}" data-adv="go" data-w="${w}" data-s="${s}" ${op?'':'disabled'} aria-label="المرحلة ${s+1}">
-      <b>${!op?'🔒':boss?'👑':s+1}</b><i>${st?'⭐'.repeat(st):''}</i></button>`}).join('')}
+      <b>${boss?'👑':s+1}</b><i>${st?'⭐'.repeat(st):''}</i></button>`}).join('')}
     <span class="advchest">${advPassed(w,AS-1)?W.stk[0]:'🎁'}</span></div></section>`}).join('')}
   <div class="card album"><h3>📒 ألبوم ملصقاتي</h3><div class="albg">${AW.map(W=>{const h=P.adv.stk.includes(W.stk[0]);return `<div class="stk${h?' got':''}"><span>${h?W.stk[0]:'❔'}</span><small>${h?W.stk[1]:W.ic+' '+W.t}</small></div>`}).join('')}</div></div>`;
   // البومة تمشي إلى المرحلة الجديدة
@@ -2844,10 +2881,13 @@ const IM_OPEN=true; /* مؤقتاً: قسم الإملاء كله مجاني */
 const imFree=id=>IM_OPEN||kidAll()||IM_FREE.includes(id);
 const imAll=()=>{const a=[];IM.forEach(t=>t.cats.forEach((c,ci)=>c.w.forEach(w=>a.push({w,t:t.id,c:ci}))));return a};
 P.im=P.im||{};
+const IM_EM={lam:'🌞',ta:'🍎',hmz:'🦁',alf:'🏥',xtra:'🤫'};
 function imHub(){
-  app.innerHTML=`<div class="sec-h"><div><h2>✏️ الإملاء</h2><p>للصف الثالث والرابع: اقرأ القاعدة، ثم تدرّب، ثم اكتب ما تسمع</p></div></div>${imFree('all')?'':`<div class="freebar">🎁 المجاني: اللام الشمسية والقمرية <button class="paysm" data-act="pay">🔓 افتح كل شيء${LAUNCH_PRICE?' بـ'+LAUNCH_PRICE+' ريال':''}</button></div>`}
-  <div class="skgrid">${IM.map(s=>`<a class="skc${imFree(s.id)?'':' lockd'}" href="#im-${s.id}" style="--c:${s.col}">${imFree(s.id)?'':'<span class="sklk">🔒</span>'}<i>${s.ic}</i><b>${s.t}</b>${P.im[s.id]!=null?`<em>⭐ ${P.im[s.id]} من ${QN}</em>`:''}</a>`).join('')}
-   <a class="skc${imFree('all')?'':' lockd'}" href="#imd-all" style="--c:#1d2b4f">${imFree('all')?'':'<span class="sklk">🔒</span>'}<i><span class="imbg">⭐</span></i><b>الإملاء الشامل</b><small>كلمات من كل القواعد</small>${P.im['d-all']!=null?`<em>⭐ ${P.im['d-all']} من ${QN}</em>`:''}</a></div>`}
+  const L=[...IM.map(s=>({id:s.id,k:s.id,href:'#im-'+s.id,col:s.col,t:s.t,em:IM_EM[s.id]||'⭐'})),{id:'all',k:'d-all',href:'#imd-all',col:'#1d2b4f',t:'الإملاء الشامل',sub:'اكتب ما تسمع من كل القواعد',em:'🎧'}];
+  const cur=L.findIndex(x=>P.im[x.k]==null&&imFree(x.id));
+  app.innerHTML=`${albHead('ألبوم الإملاء',L.map(x=>({col:x.col,dn:P.im[x.k]!=null})))}
+  ${imFree('all')?'':`<div class="freebar">🎁 المجاني: اللام الشمسية والقمرية <button class="paysm" data-act="pay">🔓 افتح كل شيء${LAUNCH_PRICE?' بـ'+LAUNCH_PRICE+' ريال':''}</button></div>`}
+  <div class="nhalb">${L.map((x,i)=>albCard({i,href:x.href,col:x.col,t:x.t,sub:x.sub,em:x.em,fr:imFree(x.id),dn:P.im[x.k]!=null,st:scStars(P.im[x.k]),cur:i===cur})).join('')}</div>`}
 function imPage(id){const s=IM.find(x=>x.id===id);if(!s){location.hash='imla';return}
   if(!imFree(id)){history.replaceState(null,'','#imla');imHub();paywall('kid');return}
   app.innerHTML=`<div class="sec-h"><a class="pill" href="#imla" style="text-decoration:none">→ الإملاء</a></div>
@@ -3246,15 +3286,19 @@ P.nh=P.nh||{};
 const nhSay=t=>t.replace(/[«»"]/g,'').replace(/___/g,'...');
 const NH_EM={kalima:'🧺',afal:'⏳',adad:'🍎',jins:'👫',damair:'💬',ishara:'👉',jarr:'🐦',jumla:'🧩'};
 const nhStars=id=>{const v=P.nh[id];return v==null?0:v>=9?3:v>=7?2:v>=4?1:0};
-function nhHub(){loadOne('nhw');const n=NH.length,H=100,done=NH.filter(s=>P.nh[s.id]!=null).length,cur=NH.findIndex(s=>P.nh[s.id]==null&&nhFree(s.id));
-  const pts=NH.map((_,i)=>({x:i%2?26:74,y:i*H+80}));let d=`M${pts[0].x} ${pts[0].y}`;for(let i=1;i<n;i++){const a=pts[i-1],b=pts[i],m=(a.y+b.y)/2;d+=` C${a.x} ${m},${b.x} ${m},${b.x} ${b.y}`}
-  const tot=NH.reduce((t,s)=>t+nhStars(s.id),0);
-  app.innerHTML=`<div class="nhban"><div><h2>🗺️ رحلة القواعد</h2><p>${done?`أنهيت ${done} من ${n} دروس، استمرّ يا بطل! 💪`:'ثمانية دروس ممتعة تنتظرك، هيا نبدأ! 🚀'}</p><div class="nhpb"><i style="width:${done/n*100}%"></i></div><small>⭐ ${tot} من ${n*3} نجمة</small></div><span class="nhban-owl">🦉</span></div>
+function albHead(t,items){const n=items.length,dn=items.filter(x=>x.dn).length;
+  return `<div class="albh"><h2>📒 ${t}</h2><div class="albsl">${items.map(x=>`<span class="${x.dn?'on':''}" style="--c:${x.col}"></span>`).join('')}</div>
+  <p>${dn===n?'أكملت الألبوم كله! أنت بطل 🏆':dn?`جمعت <b>${dn}</b> من <b>${n}</b> ملصقات، كمّل ألبومك! 💪`:'أكمل كل درس واجمع ملصقه في ألبومك ✨'}</p></div>`}
+function albCard(o){return `<a class="nhstk${o.fr?'':' lk'}${o.dn?' dn':''}${o.cur?' cur':''}" href="${o.href}" style="--c:${o.col};--r:${[-2,1.5,-1,2,-1.5,1,-2,1.5][o.i%8]}deg">
+    <span class="nhno">${o.i+1}</span>${o.cur?'<span class="nhme">🦉</span>':''}${o.dn?'<span class="nhok">✔</span>':''}
+    <span class="nhem">${o.fr?o.em:'🔒'}</span><span class="nht">${o.t}</span>${o.sub?`<small class="nhsub">${o.sub}</small>`:''}
+    <span class="nhs">${[0,1,2].map(k=>`<i class="${k<o.st?'on':''}">★</i>`).join('')}</span>${o.cur&&!o.dn?'<span class="nhgo">ابدأ ←</span>':''}</a>`}
+const scStars=v=>v==null?0:v>=9?3:v>=7?2:v>=4?1:0;
+function nhHub(){loadOne('nhw');const n=NH.length,cur=NH.findIndex(s=>P.nh[s.id]==null&&nhFree(s.id));
+  const items=NH.map(s=>({col:s.col,dn:P.nh[s.id]!=null}));
+  app.innerHTML=`${albHead('ألبوم القواعد',items)}
   ${nhFree('x')?'':`<div class="freebar">🎁 المجاني: الاسم والفعل والحرف <button class="paysm" data-act="pay">🔓 افتح كل شيء${LAUNCH_PRICE?' بـ'+LAUNCH_PRICE+' ريال':''}</button></div>`}
-  <div class="nhmap" style="height:${(n-1)*H+200}px"><svg viewBox="0 0 100 ${(n-1)*H+200}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#c9d6ea" stroke-width="6" stroke-dasharray="4 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-  ${NH.map((s,i)=>{const fr=nhFree(s.id),st=nhStars(s.id),dn=P.nh[s.id]!=null;return `<a class="nhst${fr?'':' lk'}${dn?' dn':''}${i===cur?' cur':''}" href="#nh-${s.id}" style="left:${pts[i].x}%;top:${pts[i].y}px;--c:${s.col}">
-    <span class="nhc">${i===cur?'<span class="nhme">🦉</span>':''}<i>${fr?NH_EM[s.id]:'🔒'}</i><b>${i+1}</b></span><span class="nht">${s.t}</span><span class="nhs">${[0,1,2].map(k=>`<i class="${k<st?'on':''}">★</i>`).join('')}</span></a>`}).join('')}
-  <div class="nhgoal" style="top:${(n-1)*H+150}px">🏆</div></div>`}
+  <div class="nhalb">${NH.map((s,i)=>albCard({i,href:'#nh-'+s.id,col:s.col,t:s.t,em:NH_EM[s.id],fr:nhFree(s.id),dn:P.nh[s.id]!=null,st:nhStars(s.id),cur:i===cur})).join('')}</div>`}
 function nhPage(id){loadOne('nhw');const s=NH.find(x=>x.id===id);if(!s){location.hash='nahw';return}
   if(!nhFree(id)){history.replaceState(null,'','#nahw');nhHub();paywall('kid');return}
   if(LS[s.id]){app.innerHTML=`<div class="sec-h"><a class="pill" href="#nahw" style="text-decoration:none">→ القواعد</a></div>`+lsPage(s);if(s.id==='jarr')jrMove('start',true);lsShow();return}
@@ -3345,7 +3389,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-act="role"]'))
 function route(){
   document.body.classList.remove('bdmode');
   document.body.classList.remove('onhome');
-  stopAll();document.querySelector('.modal')?.remove();let h=location.hash.slice(1);
+  stopAll();document.querySelector('.modal')?.remove();let h=location.hash.slice(1);document.body.classList.toggle('albpg',h==='nahw'||h==='imla');
   if(TEACHER_SOON&&ROLE==='teacher')setRole(null);
   if(h==='terms'){document.body.classList.remove('choosing');termsPage();updMode();window.scrollTo(0,0);return}
   if(/^hw=/.test(h)){const o=hwParse(h);
