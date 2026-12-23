@@ -171,6 +171,9 @@ body.choosing .top .stars,body.choosing .home,body.choosing .rolelink{display:no
 .pwprice{background:#fff8e0;border:3px dashed #ffc928;border-radius:20px;padding:10px;margin:6px auto 12px;display:grid;gap:2px}
 .pwprice s{color:#9aa6bd;font-size:18px}.pwprice b{font-size:34px;color:#1d2b4f}.pwprice em{font-style:normal;color:#d9661c;font-weight:800;font-size:15px}.pwprice small{color:#5b6b8c;font-size:14px;font-weight:700}
 .pwpay{font-size:22px;padding:14px 34px}
+#payf label{font-weight:700;font-size:18px;display:grid;gap:4px}
+#payf input{font:inherit;font-size:20px;font-weight:600;padding:12px 14px;border:3px solid #dfe5f2;border-radius:16px;width:100%;box-sizing:border-box;background:#fff}
+#payf input:focus{outline:none;border-color:#2f9bff}
 .pw h2{font-size:32px}
 .pwx{position:absolute;top:12px;inset-inline-start:12px;width:44px;height:44px;border-radius:50%;background:#eef1f8;font-size:20px}
 .pwl{list-style:none;padding:0;margin:12px auto;text-align:start;display:inline-block}
@@ -857,7 +860,10 @@ try{const v=JSON.parse(localStorage.getItem(SUB_KEY)||'null');if(v)SUB=Object.as
 function saveSub(){try{localStorage.setItem(SUB_KEY,JSON.stringify(SUB))}catch(e){}}
 const FREE_ALL=false;     // true = كل شيء مجاني بلا اشتراك
 /* ===== إعدادات البيع: عدّليها هنا ===== */
-const PAY_URL='';          // رابط صفحة الدفع من بوابة الدفع (ميسّر مثلاً)، ضعيه بين العلامتين
+const PAY_URL='';          // (قديم) رابط دفع ثابت، غير مستخدم مع الدفع التلقائي
+const PAY_API='https://huroofi-pay.huroofi.workers.dev'; // خادم الدفع التلقائي (طويق باي)
+const PAY_LIVE=false;      // true = الدفع التلقائي مفتوح للجميع. قبلها يشتغل فقط بالرابط التجريبي ?paytest=1
+const payOn=()=>{try{if(new URLSearchParams(location.search).get('paytest')==='1')localStorage.setItem('huroofi-paytest','1');return PAY_LIVE||localStorage.getItem('huroofi-paytest')==='1'}catch(e){return PAY_LIVE}};
 const PRICE=49,LAUNCH_PRICE=29; // السعر الأصلي، وسعر الإطلاق (ضعي 0 لإلغاء سعر الإطلاق)
 const TEACHER_SOON=true;  // خانة المعلم مغلقة حالياً (قريباً)
 const kidAll=()=>FREE_ALL||SUB.kid;
@@ -876,7 +882,7 @@ function paywall(kind){
    ${k?'':`<div class="pwprice">${LAUNCH_PRICE?`<s>${PRICE} ريال</s> <b>${LAUNCH_PRICE} ريال</b><em>🎉 سعر الإطلاق</em>`:`<b>${PRICE} ريال</b>`}<small>دفعة واحدة • مدى الحياة • بلا تجديد</small></div>
    <button class="pill g pwpay" data-act="payNow">💳 ادفع الآن</button>
    <p class="tip" style="margin:6px 0 0">مدى • Apple Pay • فيزا وماستركارد</p>
-   <p class="tip" style="margin:4px 0 12px">بعد الدفع يصلك <b>كود التفعيل</b>، اكتبه هنا 👇</p>`}
+   <p class="tip" style="margin:4px 0 12px">بعد الدفع يتفعّل كل شيء <b>تلقائياً</b> ✨<br>عندك كود تفعيل؟ اكتبه هنا 👇</p>`}
    <form class="tcode" id="pwf"><input id="pwc" autocomplete="off" autocapitalize="characters" placeholder="${k?'كود الاشتراك':'HRF-XXXX-XXXX'}" aria-label="كود الاشتراك"><button class="pill${k?' g':''}" type="submit">تفعيل</button></form>
    <p id="pwe" class="feedback try" style="font-size:17px;min-height:26px"></p>
    ${k?'':`<p class="tip" style="margin:0 0 6px"><a href="#terms">📄 الشروط وسياسة الاسترجاع</a> • <a href="https://wa.me/${CONTACT_WA}" target="_blank" rel="noopener">💬 للتواصل واتساب</a></p>`}
@@ -2626,8 +2632,79 @@ function advFinish(stars,adv,lost){
   if(got){confetti();tone('win');setTimeout(()=>say(boss?'أَحْسَنْت! أَنْتَ بَطَل!':PRAISE[rnd(PRAISE.length)]),400)}else{tone('try');setTimeout(()=>say('حَاوِلْ مَرَّةً أُخْرَى'),300)}
 }
 document.addEventListener('click',e=>{const p=e.target.closest('[data-act="payNow"]');if(!p)return;
-  if(PAY_URL){window.open(PAY_URL,'_blank','noopener');typeof track==='function'&&track('دفع-ضغط')}
+  typeof track==='function'&&track('دفع-ضغط');
+  if(PAY_API&&payOn()){payForm();return}
+  if(PAY_URL){window.open(PAY_URL,'_blank','noopener')}
   else{const e2=document.getElementById('pwe');if(e2){e2.className='feedback good';e2.textContent='رابط الدفع سيتوفر قريباً 🌟'}}});
+/* ===== الدفع التلقائي: نموذج ← فاتورة طويق باي ← رجوع ← تفعيل ===== */
+const ORD_KEY='huroofi-order-v1';
+const ordGet=()=>{try{return JSON.parse(localStorage.getItem(ORD_KEY)||'null')}catch(e){return null}};
+const ordSet=o=>{try{o?localStorage.setItem(ORD_KEY,JSON.stringify(o)):localStorage.removeItem(ORD_KEY)}catch(e){}};
+const enDig=t=>String(t).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
+function payModal(html){document.querySelector('.modal')?.remove();const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div class="card pw" role="dialog"><button class="pwx" data-act="closeModal" aria-label="إغلاق">✕</button>${html}</div>`;document.body.appendChild(m);return m}
+function payForm(){
+  const m=payModal(`<div style="font-size:54px">💳</div><h2>الدفع</h2>
+   <div class="pwprice"><b>${LAUNCH_PRICE||PRICE} ريال</b><small>دفعة واحدة • مدى الحياة</small></div>
+   <form id="payf" style="display:grid;gap:10px;text-align:start">
+    <label>اسم وليّ الأمر<input id="payn" autocomplete="name" required minlength="2" maxlength="60" placeholder="الاسم"></label>
+    <label>رقم الجوال<input id="payp" type="tel" inputmode="tel" autocomplete="tel" required style="direction:ltr;text-align:right" placeholder="05XXXXXXXX"></label>
+    <button class="pill g pwpay" type="submit" id="pays">متابعة للدفع ←</button></form>
+   <p id="paye" class="feedback try" style="font-size:17px;min-height:26px"></p>
+   <p class="tip" style="margin:0">مدى • Apple Pay • فيزا وماستركارد<br>الدفع آمن عبر <b>طويق باي</b>، وبعده يتفعّل كل شيء تلقائياً</p>
+   <p class="tip" style="margin:6px 0 0"><a href="#terms">📄 الشروط وسياسة الاسترجاع</a></p>`);
+  m.addEventListener('click',e=>{if(e.target===m)m.remove()});
+  m.querySelector('#payf').addEventListener('submit',async e=>{e.preventDefault();
+    const er=m.querySelector('#paye'),bt=m.querySelector('#pays');er.textContent='';
+    const name=m.querySelector('#payn').value.trim(),ph=enDig(m.querySelector('#payp').value).replace(/\D/g,'');
+    if(!/^(05\d{8}|5\d{8}|9665\d{8}|009665\d{8})$/.test(ph)){er.textContent='اكتب رقم جوال سعودي صحيح، مثل 05XXXXXXXX';return}
+    bt.disabled=true;bt.textContent='لحظة…';
+    try{const r=await fetch(PAY_API+'/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone:ph})});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok||!d.link)throw new Error(d.error||'تعذّر فتح صفحة الدفع، حاول مرة أخرى');
+      ordSet({oid:d.oid,key:d.key,t:Date.now()});typeof track==='function'&&track('دفع-فاتورة');
+      if(window.top!==window){const w=window.open(d.link,'_blank','noopener');if(!w)location.href=d.link}else location.href=d.link;
+    }catch(x){er.textContent=(x&&x.message&&!/fetch|network|Load failed/i.test(x.message))?x.message:'تأكد من الاتصال بالإنترنت وحاول مرة أخرى';bt.disabled=false;bt.textContent='متابعة للدفع ←'}});
+}
+function payDone(code){
+  SUB.kid=true;SUB.code=code;saveSub();ordSet(null);try{tone('win');confetti()}catch(e){}
+  typeof track==='function'&&track('دفع-تم');
+  const m=payModal(`<div style="font-size:60px">🎉</div><h2>تم الدفع وتفعّل كل شيء!</h2>
+   <p>هذا <b>كود التفعيل</b> الخاص بك، احفظه لو غيّرت الجهاز أو المتصفح:</p>
+   <div class="pwprice" style="direction:ltr;font-size:26px;font-weight:800;letter-spacing:1px;user-select:all">${code}</div>
+   <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="pill b" id="pdcp">📋 انسخ الكود</button><button class="pill g" data-act="closeModal">ابدأ اللعب ←</button></div>
+   <p class="tip" style="margin-top:10px">صوّر الشاشة أو انسخ الكود واحفظه في مكان آمن 🔐</p>`);
+  m.querySelector('#pdcp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(code);e.target.textContent='✅ تم النسخ'}catch(_){e.target.textContent='اضغط مطوّلاً على الكود لنسخه'}});
+  m.querySelector('[data-act="closeModal"]').addEventListener('click',()=>{m.remove();route()});
+}
+async function payCheck(fromReturn){
+  const o=ordGet();if(!o||!o.oid)return;
+  if(SUB.kid){ordSet(null);return}
+  if(!fromReturn&&Date.now()-(o.t||0)>3*864e5){ordSet(null);return}
+  let m=null;if(fromReturn)m=payModal(`<div style="font-size:54px">⏳</div><h2>نتأكد من الدفع…</h2><p id="pcs">لحظات قليلة، لا تقفل الصفحة</p>`);
+  const tries=fromReturn?30:1;
+  for(let i=0;i<tries;i++){
+    try{const r=await fetch(PAY_API+'/status?oid='+encodeURIComponent(o.oid)+'&k='+encodeURIComponent(o.key),{cache:'no-store'});
+      const d=await r.json().catch(()=>({}));
+      if(d.status==='paid'&&d.code){m&&m.remove();payDone(d.code);return}
+      if(d.status==='paid_no_code'||d.status==='mismatch'){break}
+      if(r.status===404){ordSet(null);break}
+    }catch(e){}
+    if(i<tries-1)await new Promise(r=>setTimeout(r,3000));
+  }
+  if(!fromReturn)return;
+  const wa='https://wa.me/'+CONTACT_WA+'?text='+encodeURIComponent('السلام عليكم، دفعت اشتراك حروفي الجميلة ولم يتفعّل. رقم الطلب: '+o.oid);
+  const m2=payModal(`<div style="font-size:54px">🕐</div><h2>لم يصلنا تأكيد الدفع بعد</h2>
+   <p>إذا أكملت الدفع، انتظر دقيقة واضغط «تحقّق مرة أخرى».<br>وإذا ما تمّ الدفع تقدر ترجع وتحاول من جديد.</p>
+   <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="pill g" id="pcr">🔄 تحقّق مرة أخرى</button><a class="pill b" style="text-decoration:none" href="${wa}" target="_blank" rel="noopener">💬 تواصل واتساب</a></div>
+   <p class="tip" style="margin-top:8px;direction:ltr">${o.oid}</p>`);
+  m2.querySelector('#pcr').addEventListener('click',()=>payCheck(true));
+}
+(function(){try{const u=new URL(location.href);const pid=u.searchParams.get('paid'),pk=u.searchParams.get('k');
+  if(pid&&pk){const o=ordGet();if(!o||o.oid!==pid)ordSet({oid:pid,key:pk,t:Date.now()});
+    u.searchParams.delete('paid');u.searchParams.delete('k');history.replaceState(null,'',u.pathname+u.search+u.hash);
+    setTimeout(()=>payCheck(true),600)}
+  else if(ordGet())setTimeout(()=>payCheck(false),1500)}catch(e){}})();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-adv]');if(!b||b.disabled)return;if(b.dataset.adv==='go')advStart(+b.dataset.w,+b.dataset.s)});
 if(location.hostname==='localhost')window.__T={get G(){return G},get SG(){return SG}};
 addEventListener('hashchange',()=>{if(location.hash!=='#adv')document.querySelectorAll('.advowl').forEach(o=>o.remove())});
