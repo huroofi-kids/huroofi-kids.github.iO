@@ -647,6 +647,7 @@ body.albpg{background:radial-gradient(rgba(255,255,255,.55) 2.5px,transparent 3.
 .nhstk.cur{background:linear-gradient(color-mix(in srgb,var(--c) 28%,transparent),color-mix(in srgb,var(--c) 28%,transparent)),rgba(255,255,255,.7)}
 .nhstk.dn{background:linear-gradient(color-mix(in srgb,var(--c) 48%,transparent),color-mix(in srgb,var(--c) 48%,transparent)),rgba(255,255,255,.6)}
 .nhstk.lk{background:rgba(255,255,255,.5)}
+.nhstk.lk .nhem{filter:grayscale(.6);opacity:.55}.nhlk{position:absolute;bottom:12px;inset-inline-end:14px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center;font-size:16px}
 .albh{background:linear-gradient(rgba(255,201,40,.2),rgba(255,201,40,.2)),rgba(255,255,255,.55)}
 .nhstk .nhem{font-size:clamp(46px,9vw,64px);line-height:1;filter:grayscale(.25);opacity:.85}
 .nhstk .nht{font-weight:800;font-size:clamp(15px,2.9vw,19px);color:var(--ink);background:none;box-shadow:none;padding:0;line-height:1.35}
@@ -2877,11 +2878,11 @@ const IM=[
   wrong:(w,c)=>{const s=strip(w);if(c===0)return [s.slice(0,-1)];const m={'هذا':'هاذا','هذه':'هاذه','ذلك':'ذالك','لكن':'لاكن','الله':'اللاه','الرحمن':'الرحمان','هؤلاء':'هاؤلاء','طه':'طاها'};return m[s]?[m[s]]:[]},
   hint:c=>c===0?'بعد واو الجماعة نكتب ألفاً لا تُنطق: كتبوا.':'هذه الكلمات فيها ألف نسمعها ولا نكتبها.'}];
 const IM_FREE=['lam'];
-const IM_OPEN=true; /* مؤقتاً: قسم الإملاء كله مجاني */
+const IM_OPEN=false; /* true = قسم الإملاء كله مجاني */
 const imFree=id=>IM_OPEN||kidAll()||IM_FREE.includes(id);
 const imAll=()=>{const a=[];IM.forEach(t=>t.cats.forEach((c,ci)=>c.w.forEach(w=>a.push({w,t:t.id,c:ci}))));return a};
 P.im=P.im||{};
-const IM_EM={lam:'🌞',ta:'🍎',hmz:'🦁',alf:'🏥',xtra:'🤫'};
+const IM_EM={lam:'🌞',ta:'🍎',hmz:'🦁',alf:'🪄',xtra:'🤫'};
 function imHub(){
   const L=[...IM.map(s=>({id:s.id,k:s.id,href:'#im-'+s.id,col:s.col,t:s.t,em:IM_EM[s.id]||'⭐'})),{id:'all',k:'d-all',href:'#imd-all',col:'#1d2b4f',t:'الإملاء الشامل',sub:'اكتب ما تسمع من كل القواعد',em:'🎧'}];
   const cur=L.findIndex(x=>P.im[x.k]==null&&imFree(x.id));
@@ -3279,7 +3280,7 @@ LS.jarr={cls:'jrscene',scene:()=>jrScene().replace(/^<div class="jrscene" id="jr
  ctl:()=>['على','في','من','إلى','عن'].map(k=>chip(k,{'على':'عَلَى','في':'فِي','من':'مِنْ','إلى':'إِلَى','عن':'عَنْ'}[k])).join(''),
  reset(){jrGo('start')},click(k,b){document.querySelectorAll('#lsctl .lsb').forEach(x=>x.classList.toggle('on',x===b));jrGo(k);lsCap(JR_TXT[k][0],JR_TXT[k][1])}};
 
-const NH_OPEN=true; /* مؤقتاً: قسم القواعد كله مجاني للمراجعة */
+const NH_OPEN=false; /* true = قسم القواعد كله مجاني */
 const NH_FREE=['kalima'];
 const nhFree=id=>NH_OPEN||kidAll()||NH_FREE.includes(id);
 P.nh=P.nh||{};
@@ -3291,7 +3292,7 @@ function albHead(t,items){const n=items.length,dn=items.filter(x=>x.dn).length;
   <p>${dn===n?'أكملت الألبوم كله! أنت بطل 🏆':dn?`جمعت <b>${dn}</b> من <b>${n}</b> ملصقات، كمّل ألبومك! 💪`:'أكمل كل درس واجمع ملصقه في ألبومك ✨'}</p></div>`}
 function albCard(o){return `<a class="nhstk${o.fr?'':' lk'}${o.dn?' dn':''}${o.cur?' cur':''}" href="${o.href}" style="--c:${o.col};--r:${[-2,1.5,-1,2,-1.5,1,-2,1.5][o.i%8]}deg">
     <span class="nhno">${o.i+1}</span>${o.cur?'<span class="nhme">🦉</span>':''}${o.dn?'<span class="nhok">✔</span>':''}
-    <span class="nhem">${o.fr?o.em:'🔒'}</span><span class="nht">${o.t}</span>${o.sub?`<small class="nhsub">${o.sub}</small>`:''}
+    ${o.fr?'':'<span class="nhlk">🔒</span>'}<span class="nhem">${o.em}</span><span class="nht">${o.t}</span>${o.sub?`<small class="nhsub">${o.sub}</small>`:''}
     <span class="nhs">${[0,1,2].map(k=>`<i class="${k<o.st?'on':''}">★</i>`).join('')}</span>${o.cur&&!o.dn?'<span class="nhgo">ابدأ ←</span>':''}</a>`}
 const scStars=v=>v==null?0:v>=9?3:v>=7?2:v>=4?1:0;
 function nhHub(){loadOne('nhw');const n=NH.length,cur=NH.findIndex(s=>P.nh[s.id]==null&&nhFree(s.id));
