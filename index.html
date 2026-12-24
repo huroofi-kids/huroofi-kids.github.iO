@@ -968,7 +968,7 @@ const FREE_ALL=false;     // true = كل شيء مجاني بلا اشتراك
 /* ===== إعدادات البيع: عدّليها هنا ===== */
 const PAY_URL='';          // (قديم) رابط دفع ثابت، غير مستخدم مع الدفع التلقائي
 const PAY_API='https://huroofi-pay.huroofi.workers.dev'; // خادم الدفع التلقائي (طويق باي)
-const PAY_LIVE=false;      // true = الدفع التلقائي مفتوح للجميع. قبلها يشتغل فقط بالرابط التجريبي ?paytest=1
+const PAY_LIVE=true;       // true = الدفع التلقائي مفتوح للجميع. قبلها يشتغل فقط بالرابط التجريبي ?paytest=1
 const payOn=()=>{try{if(new URLSearchParams(location.search).get('paytest')==='1')localStorage.setItem('huroofi-paytest','1');return PAY_LIVE||localStorage.getItem('huroofi-paytest')==='1'}catch(e){return PAY_LIVE}};
 const PRICE=49,LAUNCH_PRICE=29; // السعر الأصلي، وسعر الإطلاق (ضعي 0 لإلغاء سعر الإطلاق)
 const TEACHER_SOON=true;  // خانة المعلم مغلقة حالياً (قريباً)
@@ -2946,7 +2946,7 @@ const IM=[
   wrong:(w,c)=>{const s=strip(w);if(c===0)return [s.slice(0,-1)];const m={'هذا':'هاذا','هذه':'هاذه','ذلك':'ذالك','لكن':'لاكن','الله':'اللاه','الرحمن':'الرحمان','هؤلاء':'هاؤلاء','طه':'طاها'};return m[s]?[m[s]]:[]},
   hint:c=>c===0?'بعد واو الجماعة نكتب ألفاً لا تُنطق: كتبوا.':'هذه الكلمات فيها ألف نسمعها ولا نكتبها.'}];
 const IM_FREE=['lam'];
-const IM_OPEN=true; /* true = قسم الإملاء كله مجاني */
+const IM_OPEN=false; /* true = قسم الإملاء كله مجاني */
 const imFree=id=>IM_OPEN||kidAll()||IM_FREE.includes(id);
 const imAll=()=>{const a=[];IM.forEach(t=>t.cats.forEach((c,ci)=>c.w.forEach(w=>a.push({w,t:t.id,c:ci}))));return a};
 P.im=P.im||{};
@@ -3356,7 +3356,7 @@ LS.jarr={cls:'jrscene',scene:()=>jrScene().replace(/^<div class="jrscene" id="jr
  ctl:()=>['على','في','من','إلى','عن'].map(k=>chip(k,{'على':'عَلَى','في':'فِي','من':'مِنْ','إلى':'إِلَى','عن':'عَنْ'}[k])).join(''),
  reset(){jrGo('start')},click(k,b){document.querySelectorAll('#lsctl .lsb').forEach(x=>x.classList.toggle('on',x===b));jrGo(k);lsCap(JR_TXT[k][0],JR_TXT[k][1])}};
 
-const NH_OPEN=true; /* true = قسم القواعد كله مجاني */
+const NH_OPEN=false; /* true = قسم القواعد كله مجاني */
 const NH_FREE=['kalima'];
 const nhFree=id=>NH_OPEN||kidAll()||NH_FREE.includes(id);
 P.nh=P.nh||{};
