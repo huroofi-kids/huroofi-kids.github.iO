@@ -3676,7 +3676,7 @@ setTimeout(()=>{pickVoice();const h=location.hash;if(!document.querySelector('.m
 function start(d){load(d&&d.P?d:null);setMute(muted);window.claude?.hot?.snapshot?.(()=>({P,muted}));if(location.hash==='#play')location.hash='games';route()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 /* ============ خانة الألعاب (استراحة ممتعة، ما لها علاقة بالدروس) ============ */
-var FUN_MIN=(()=>{try{return new URLSearchParams(location.search).get('remind')==='1'?1:10}catch(e){return 10}})(); // دقائق اللعب قبل تذكير لالي
+var FUN_MIN=(()=>{try{return new URLSearchParams(location.search).get('remind')==='1'?1:30}catch(e){return 30}})(); // دقائق اللعب قبل تذكير لالي
 var nA=(n,one,two,pl,many)=>n===0?'0 '+many:n===1?one:n===2?two:n<=10?n+' '+pl:n+' '+many;
 var funGet=(k,d)=>{try{return JSON.parse(localStorage.getItem('huroofi-fun-'+k))??d}catch(e){return d}};
 var funSet=(k,v)=>{try{localStorage.setItem('huroofi-fun-'+k,JSON.stringify(v))}catch(e){}};
@@ -3807,7 +3807,7 @@ function funMem(lv){
   const pick=[...MEM_E].sort(()=>Math.random()-.5).slice(0,lv),cards=[...pick,...pick].sort(()=>Math.random()-.5);
   MG={lv,cards,open:[],done:new Set(),moves:0,lock:false};
   app.innerHTML=funBack()+`<div class="memtop"><span>🔄 المحاولات: <b id="memmv">0</b></span><button class="pill" data-fun="memlv" data-n="${lv}">🔀 من جديد</button></div>
-   <div class="memgrid c${lv===4?4:4}">${cards.map((e,i)=>`<button class="memc" data-fun="memc" data-i="${i}" aria-label="بطاقة"><span class="mf">❓</span><span class="mb">${e}</span></button>`).join('')}</div>`}
+   <div class="memgrid" style="${(()=>{const n=cards.length,ls=innerWidth>innerHeight&&innerWidth>=700,c=ls?(n<=8?4:n===12?6:8):4;return `--c:${c};--r:${n/c}`})()}">${cards.map((e,i)=>`<button class="memc" data-fun="memc" data-i="${i}" aria-label="بطاقة"><span class="mf">❓</span><span class="mb">${e}</span></button>`).join('')}</div>`}
 function memFlip(i){const g=MG;if(!g||g.lock||g.done.has(i)||g.open.includes(i))return;
   const el=document.querySelector(`.memc[data-i="${i}"]`);el.classList.add('fl');tap();g.open.push(i);
   if(g.open.length<2)return;g.moves++;$('#memmv').textContent=g.moves;const [a,b]=g.open;
@@ -3914,11 +3914,10 @@ function funSlide(n){funStop();if(n)SL_N=n;const N=SL_N,tot=N*N;
 function slPos(i,N){return `left:${(i%N)*100/N}%;top:${Math.floor(i/N)*100/N}%`}
 function slNb(i,N){const r=Math.floor(i/N),c=i%N,o=[];if(r>0)o.push(i-N);if(r<N-1)o.push(i+N);if(c>0)o.push(i-1);if(c<N-1)o.push(i+1);return o}
 function slDraw(){const g=SLG,N=g.N,url=slUrl(SL_PK);
-  app.innerHTML=funBack()+`<div class="card" style="text-align:center"><h2 style="margin:0 0 6px">🧩 لغز الصورة</h2>
+  app.innerHTML=funBack()+`<div class="card slcard" style="text-align:center"><h2 style="margin:0 0 6px">🧩 لغز الصورة</h2>
    <div class="clrpick">${Object.entries(DRAW).map(([k,v])=>`<button class="clrd${k===SL_PK?' on':''}" data-fun="slpic" data-k="${k}" aria-label="${v.t}">${v.ic}</button>`).join('')}</div>
-   <div class="memtop"><span>🔄 الحركات: <b id="slmv">${g.mv}</b></span><span class="row" style="gap:6px"><button class="pill${N===3?' g':''}" data-fun="slN" data-n="3">٣×٣</button><button class="pill${N===4?' g':''}" data-fun="slN" data-n="4">٤×٤</button></span></div>
-   <div class="slwrap"><div class="slbd${g.num?' num':''}" id="slbd" style="--n:${N}">${g.b.map((v,i)=>v===N*N-1?`<span class="slt emp" style="${slPos(i,N)}"></span>`:`<button class="slt" data-fun="slt" data-v="${v}" style="${slPos(i,N)};background-image:${url};background-position:${(v%N)*100/(N-1)}% ${Math.floor(v/N)*100/(N-1)}%" aria-label="قطعة ${v+1}"><em>${v+1}</em></button>`).join('')}</div>
-    <div class="slref" style="background-image:${url}" aria-label="الصورة كاملة"></div></div>
+   <div class="memtop sltop"><span>🔄 الحركات: <b id="slmv">${g.mv}</b></span><div class="slref" style="background-image:${url}" aria-label="الصورة كاملة"></div><span class="row" style="gap:6px"><button class="pill${N===3?' g':''}" data-fun="slN" data-n="3">٣×٣</button><button class="pill${N===4?' g':''}" data-fun="slN" data-n="4">٤×٤</button></span></div>
+   <div class="slwrap"><div class="slbd${g.num?' num':''}" id="slbd" style="--n:${N}">${g.b.map((v,i)=>v===N*N-1?`<span class="slt emp" style="${slPos(i,N)}"></span>`:`<button class="slt" data-fun="slt" data-v="${v}" style="${slPos(i,N)};background-image:${url};background-position:${(v%N)*100/(N-1)}% ${Math.floor(v/N)*100/(N-1)}%" aria-label="قطعة ${v+1}"><em>${v+1}</em></button>`).join('')}</div></div>
    <div class="row" style="justify-content:center;gap:8px;margin-top:10px"><button class="pill" data-fun="slnum">🔢 ${g.num?'إخفاء الأرقام':'مساعدة بالأرقام'}</button><button class="pill" data-fun="slN" data-n="${N}">🔀 خلط جديد</button></div>
    ${(()=>{const bs=funGet('slBest',{});return bs[N]?`<p class="tip">🏆 أفضل نتيجة (${N===3?'٣×٣':'٤×٤'}): ${nA(bs[N],'حركة واحدة','حركتين','حركات','حركة')}</p>`:''})()}</div>`}
 function slMove(v){const g=SLG;if(!g)return;const N=g.N,i=g.b.indexOf(v),e=g.b.indexOf(N*N-1);if(!slNb(e,N).includes(i))return;
@@ -3939,15 +3938,18 @@ var FUN_REM=['يَا بَطَلُ، لَقَدْ لَعِبْتَ كَثِيرً
 try{SPR_DUR.fun=13.48;CLIPS[FUN_REM[0]]=['fun',0,6.5];CLIPS[FUN_REM[1]]=['fun',6.8,6.68]}catch(e){}
 function funTime(v){try{if(v!=null){sessionStorage.setItem('huroofi-funT',String(v));return v}return +(sessionStorage.getItem('huroofi-funT')||0)}catch(e){return 0}}
 setInterval(()=>{if(!/^#fun/.test(location.hash)||document.hidden)return;const t=funTime()+5;funTime(t);
-  if(t>=FUN_MIN*60&&!document.querySelector('.modal')){funStop();funModal(`<div class="remowl">🦉</div><h2>${gx('يا بطل، لعبتَ كثيراً!','يا بطلة، لعبتِ كثيراً!')} 🎮</h2><p>يلا نتعلّم شيء جديد، وبعدها نعود للعب 😉</p>
-    <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="pill g" data-fun="remLearn" style="font-size:20px">📚 يلا نتعلّم</button><button class="pill" data-fun="remLater">⏰ دقيقتين بعد</button></div>`);
-    say(gx(FUN_REM[0],FUN_REM[1]))}},5000);
+  if(t>=FUN_MIN*60){funTime(0);funNudge()}},5000);
+/* تذكير لطيف: صوت لالي + فقاعة صغيرة تختفي وحدها، واللعب ما يتوقف */
+function funNudge(){document.querySelector('.funtoast')?.remove();const d=document.createElement('div');d.className='funtoast';d.setAttribute('role','status');
+  d.innerHTML=`<span class="remowl">🦉</span><span><b>${gx('يا بطل، لعبتَ كثيراً!','يا بطلة، لعبتِ كثيراً!')}</b><small>${gx('لمّا تخلّص','لمّا تخلّصين')} نتعلّم شيء جديد 📚</small></span>`;
+  document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),9000);setTimeout(()=>d.remove(),9600);
+  if(!muted)say(gx(FUN_REM[0],FUN_REM[1]))}
 
 /* ---------- الشريط السفلي: الدروس / الألعاب ---------- */
 (function(){const n=document.createElement('nav');n.className='tabbar';n.setAttribute('aria-label','التنقّل');
   n.innerHTML=`<a href="#home" data-tab="learn"><span>📚</span>الدروس</a><a href="#fun" data-tab="fun"><span>🎮</span>الألعاب</a>`;document.body.appendChild(n)})();
 function updTabs(){const h=location.hash.slice(1)||'home',kid=ROLE==='kid'&&!document.body.classList.contains('choosing')&&h!=='name';
-  document.body.classList.toggle('hastabs',kid);document.querySelectorAll('.tabbar a').forEach(a=>{const on=(a.dataset.tab==='fun')===/^fun/.test(h);a.classList.toggle('on',on);a.setAttribute('aria-current',on?'page':'false')})}
+  document.body.classList.toggle('hastabs',kid);document.body.classList.toggle('fungame',/^fun-/.test(h));document.querySelectorAll('.tabbar a').forEach(a=>{const on=(a.dataset.tab==='fun')===/^fun/.test(h);a.classList.toggle('on',on);a.setAttribute('aria-current',on?'page':'false')})}
 }
 </script>
 <script>
@@ -3965,7 +3967,8 @@ body.hastabs .tabbar{display:flex}
 .tabbar a{flex:1;max-width:260px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:900;font-size:clamp(18px,4vw,22px);color:#7a4a00;background:rgba(255,255,255,.35);border-radius:20px;padding:10px 8px}
 .tabbar a span{font-size:1.35em}.tabbar a.on{background:#fff;color:#1d2b4f;box-shadow:0 4px 0 #e0a800}
 body.choosing .tabbar,body.tmode .tabbar{display:none!important}
-@media(min-width:700px),(max-height:560px){body.hastabs{padding-bottom:72px}.tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));border-radius:22px;padding:5px;gap:5px;box-shadow:0 4px 0 #e0a800,0 6px 16px rgba(29,43,79,.18)}.tabbar a{flex:0 0 auto;font-size:16px;padding:7px 20px;border-radius:16px;gap:6px}.tabbar a span{font-size:1.2em}.tabbar a.on{box-shadow:none}}
+body.hastabs{padding-bottom:72px}.tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));border-radius:22px;padding:5px;gap:5px;box-shadow:0 4px 0 #e0a800,0 6px 16px rgba(29,43,79,.18)}.tabbar a{flex:0 0 auto;font-size:16px;padding:7px 20px;border-radius:16px;gap:6px}.tabbar a span{font-size:1.2em}.tabbar a.on{box-shadow:none}
+@media(max-width:699px){.tabbar a{font-size:15px;padding:6px 18px}}
 .funban{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#ff7a45,#ff5fa2);color:#fff;border-radius:28px;padding:16px 20px;margin:6px 0 16px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
 .funban h2{margin:0;color:#fff;font-size:clamp(26px,5vw,34px)}.funban p{margin:4px 0 0;font-weight:700;font-size:18px}
 .funowl{font-size:58px;animation:bob 1.6s ease-in-out infinite}
@@ -3995,8 +3998,41 @@ body.choosing .tabbar,body.tmode .tabbar{display:none!important}
 .pop-b::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:50px;background:#8a94a8}
 .pop-b i{font-style:normal;font-size:26px}
 .pop-b.bang{animation:none!important;transform:scale(1.5);opacity:0;transition:all .25s}
-@keyframes popup{from{transform:translateY(0)}to{transform:translateY(calc(-1 * min(62vh,560px) - 220px))}}
 .remowl{font-size:80px;animation:bob 1.4s ease-in-out infinite}
+.funtoast{position:fixed;top:calc(78px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(92vw,440px);background:#fff;color:#1d2b4f;text-decoration:none;border-radius:22px;padding:8px 16px 8px 12px;box-shadow:0 6px 18px rgba(29,43,79,.22);animation:toastin .35s ease-out;pointer-events:none}
+.funtoast .remowl{font-size:40px}.funtoast b{display:block;font-size:17px}.funtoast small{font-size:14px;font-weight:700;color:#5b6b8c}
+.funtoast.out{opacity:0;transform:translate(-50%,-12px);transition:all .5s}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+body.fungame{--av:calc(100vh - 196px)}
+@supports(height:100dvh){body.fungame{--av:calc(100dvh - 196px)}}
+@media(min-width:700px),(max-height:560px){body.fungame{--av:calc(100vh - 196px)}@supports(height:100dvh){body.fungame{--av:calc(100dvh - 196px)}}}
+body.fungame main#app{padding-top:10px;padding-bottom:0}
+body.fungame .credit{display:none}
+body.fungame main#app>.sec-h:first-child{margin:0 0 8px}
+body.fungame main#app>.sec-h:first-child .pill{padding:6px 16px;font-size:16px;min-height:40px}
+body.fungame .card{padding:12px 14px;margin-bottom:0}
+body.fungame .card h2{font-size:22px}
+body.fungame .memtop,body.fungame .poptop{margin-bottom:6px;font-size:19px}
+body.fungame .poparea{height:max(300px,calc(var(--av) - 44px))}
+body.fungame .memgrid{max-width:min(100%,calc((var(--av) - 58px - (var(--r) - 1) * 10px) * 3 / 4 * var(--c) / var(--r) + (var(--c) - 1) * 10px));grid-template-columns:repeat(var(--c),1fr)}
+body.fungame .clrsvg{width:min(100%,460px,max(200px,calc(var(--av) - 255px)));display:block;margin:0 auto}
+body.fungame .clrpal{gap:6px;margin-top:8px}
+body.fungame .clrcard>.row{margin-top:8px!important}
+body.fungame .slbd{width:min(84vw,400px,max(210px,calc(var(--av) - 250px)))}
+body.fungame .tip{display:none}
+body.fungame .sltop{flex-wrap:nowrap;gap:8px;font-size:16px}body.fungame .sltop>span{white-space:nowrap}body.fungame .sltop .pill,body.fungame .slcard>.row .pill{padding:6px 12px;font-size:15px;min-height:38px}body.fungame .slcard>.row{margin-top:8px!important}
+body.fungame .simbox{width:min(88vw,380px,max(220px,calc(var(--av) - 190px)))}
+body.fungame .simmsg{margin:4px 0}
+@media(orientation:landscape) and (min-width:700px){
+ body.fungame .clrcard{display:grid;grid-template-columns:auto minmax(260px,1fr);grid-template-areas:"svg pick" "svg pal" "svg btn";gap:10px 18px;align-content:start}
+ body.fungame .clrcard .clrpick{grid-area:pick;margin:0}body.fungame .clrcard .clrsvg{grid-area:svg;width:min(560px,calc(var(--av) - 30px))}
+ body.fungame .clrcard .clrpal{grid-area:pal;max-width:380px;width:100%;margin:0 auto;justify-self:stretch;align-self:start}body.fungame .clrcard>.row{grid-area:btn;align-self:start}
+ body.fungame .slcard{display:grid;grid-template-columns:auto minmax(260px,1fr);grid-template-areas:"brd ttl" "brd pick" "brd top" "brd btn";gap:8px 18px;align-content:start}
+ body.fungame .slcard>h2{grid-area:ttl}body.fungame .slcard>.clrpick{grid-area:pick;margin:0}body.fungame .slcard>.sltop{grid-area:top;align-self:start}body.fungame .slcard>.slwrap{grid-area:brd}body.fungame .slcard>.row{grid-area:btn;align-self:start;margin-top:0!important}
+ body.fungame .slbd{width:min(560px,calc(var(--av) - 30px))}
+ body.fungame .simbox{width:min(420px,calc(var(--av) - 170px))}
+}
+@keyframes popup{from{transform:translateY(0)}to{transform:translateY(calc(-100vh - 220px))}}
 .park{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(#8fd3ff 0,#c9ecff 46%,#9be08f 46%,#7fcf72 100%);padding:0 12px 18px;margin-top:4px;box-shadow:0 6px 0 rgba(0,0,0,.1)}
 .parksky{position:relative;height:200px}
 .ferris{position:absolute;left:-18px;top:58px;width:140px;opacity:.95}
@@ -4032,7 +4068,7 @@ body.choosing .tabbar,body.tmode .tabbar{display:none!important}
 .slt em{display:none;position:absolute;top:3px;right:5px;font-style:normal;font-weight:900;font-size:15px;background:rgba(255,255,255,.85);border-radius:8px;padding:0 6px}
 .slbd.num .slt em{display:block}
 .slbd.done .slt{border-color:transparent;border-radius:0}
-.slref{width:86px;aspect-ratio:1;border-radius:14px;background-size:cover;box-shadow:0 0 0 3px #fff,0 4px 10px rgba(0,0,0,.15)}
+.slref{width:54px;flex:0 0 auto;aspect-ratio:1;border-radius:14px;background-size:cover;box-shadow:0 0 0 3px #fff,0 4px 10px rgba(0,0,0,.15)}
 </style>
 </body>
 </html>
