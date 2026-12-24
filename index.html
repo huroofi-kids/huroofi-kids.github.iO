@@ -1117,8 +1117,8 @@ function home(){document.body.classList.add('onhome');
      
      <a class="bb" href="#write" style="text-decoration:none;background:#9c5cff"><i>✍️</i><div>اكتب الحروف<small>ارسم الحرف بإصبعك خطوة بخطوة</small></div></a>
      <a class="bb" href="#adv" style="text-decoration:none;background:linear-gradient(135deg,#22a35a,#1f8fe0)"><i>🗺️</i><div>رحلة لالي<small>مغامرة بالمراحل والكنوز</small></div></a>
-     <a class="bb b2" href="#games" style="text-decoration:none"><i>🎮</i><div>الألعاب<small>ست ألعاب بثلاثة مستويات</small></div></a>
-     <a class="bb" href="#board" style="text-decoration:none;background:#8b5a2b"><i>🖍️</i><div>السبورة<small>اكتب وارسم بإصبعك بحرّية</small></div></a>
+     <a class="bb b2" href="#games" style="text-decoration:none"><i>🎯</i><div>تحديات الحروف<small>ستة تحديات بثلاثة مستويات</small></div></a>
+     <a class="bb" href="#board" style="text-decoration:none;background:#8b5a2b"><i>🖍️</i><div>السبورة الذكية<small>اكتب وارسم بإصبعك بحرّية</small></div></a>
      <a class="bb" href="#skills" style="text-decoration:none;background:#14b8a6"><i>📖</i><div>مهارات القراءة<small>التنوين والشدّة والسكون والمدود</small></div></a>
     </div>`,UP=`<h3 class="lvh up"><span>📘</span> الصف الثالث والرابع</h3><div class="big-btns g2">
      <a class="bb" href="#imla" style="text-decoration:none;background:linear-gradient(135deg,#4f6bed,#9c5cff)"><i>✏️</i><div>الإملاء<small>قواعد الكتابة والإملاء المسموع</small></div></a>
@@ -1156,7 +1156,7 @@ function letter(i){
 
 function games(){
   const nw=L.filter((_,i)=>weak(i)).length;
-  app.innerHTML=`${voiceWarn()}<div class="sec-h"><div><h2>الألعاب</h2><p>اختر لعبة ومستوى. كل إجابة صحيحة من أول مرة = نجمة ⭐</p></div></div>${freeNote()}
+  app.innerHTML=`${voiceWarn()}<div class="sec-h"><div><h2>🎯 تحديات الحروف</h2><p>اختر تحدياً ومستوى. كل إجابة صحيحة من أول مرة = نجمة ⭐</p></div></div>${freeNote()}
   <div class="games">${GAMES.map(g=>!gameFree(g.id)?`<div class="gc gclk" style="background:${g.bg}" data-act="pay" role="button" tabindex="0" aria-label="${g.t}، مع الاشتراك"><h3><i>${g.ic}</i>${g.t}</h3><p>${g.d}</p><div class="note gcnote">🔒 مع الاشتراك</div><div class="lv gclv">${LEVELS.map(l=>`<span>${l.t}</span>`).join('')}</div></div>`:`<div class="gc" style="background:${g.bg}"><h3><i>${g.ic}</i>${g.t}</h3><p>${g.d}</p>
    <div class="note">${lvNote(g.id)}</div><div class="lv">${LEVELS.map((l,li)=>{const b=P.best[g.id+li],u=unlocked(g.id,li),ok=passed(g.id,li);return u?`<button data-act="start" data-g="${g.id}" data-l="${li}">${ok?'✅ ':''}${l.t}<small>${b!=null?'⭐ '+b+'/'+QN:'جديد'}</small></button>`:`<button class="lock" disabled aria-label="${l.t} مقفل">🔒 ${l.t}<small>مقفل</small></button>`}).join('')}</div></div>`).join('')}
    <div class="gc" style="background:#ff5fa2"><h3><i>💪</i>تدريب على أخطائي</h3><p>${nw?`عندك ${nw} حروف تحتاج تدريباً`:'لا توجد أخطاء بعد. رائع!'}</p><div class="lv"><button data-act="start" data-g="practice" data-l="2" ${nw?'':'disabled style="opacity:.5"'}>ابدأ التدريب</button></div></div>
@@ -1284,7 +1284,7 @@ function finish(){
   const s=G.stars;
   app.innerHTML=`<div class="card done"><div class="big">${s>=8?'🏆':s>=5?'🎉':'🌟'}</div><h2>${KID.name?kn()+'، ':''}${s>=8?(girl()?'بطلة الحروف!':'بطل الحروف!'):s>=5?'عمل رائع!':(girl()?'أحسنتِ المحاولة!':'أحسنت المحاولة!')}</h2>
   <div class="won" aria-label="${s} نجوم">${'⭐'.repeat(s)}${'☆'.repeat(QN-s)}</div><p>جمعت ${s} نجوم من ${QN}</p>${pr&&G.lv<2?(nowOpen&&!wasOpen?`<p style="font-size:22px;font-weight:800;color:var(--green)">🔓 فتحت مستوى «${LEVELS[G.lv+1].t}»!</p>`:!nowOpen?`<p>اجمع ${PASS} نجوم أو أكثر لتفتح المستوى التالي 💪</p>`:''):''}
-  ${kidAll()?'':`<div class="upsell"><b>🎁 في النسخة الكاملة أكثر!</b><span>4 ألعاب أخرى، وكل الحروف الـ28، ومهارات القراءة، ورحلة لالي كاملة</span><div class="uplet"><i>🎵 الحركات</i><i>🧩 أكمل الكلمة</i><i>🎧 الاستماع</i><i>📍 أين الحرف؟</i></div><button class="pill g" data-act="pay">🔓 افتح كل شيء</button></div>`}<div class="row"><button class="pill g" data-act="start" data-g="${G.type}" data-l="${G.lv}">🔁 العب مرة أخرى</button>${pr&&G.lv<2&&nowOpen?`<button class="pill b" data-act="start" data-g="${G.type}" data-l="${G.lv+1}">المستوى التالي ←</button>`:''}<a class="pill" href="#games" style="text-decoration:none">🎮 الألعاب</a></div></div>`;
+  ${kidAll()?'':`<div class="upsell"><b>🎁 في النسخة الكاملة أكثر!</b><span>4 تحديات أخرى، وكل الحروف الـ28، ومهارات القراءة، ورحلة لالي كاملة</span><div class="uplet"><i>🎵 الحركات</i><i>🧩 أكمل الكلمة</i><i>🎧 الاستماع</i><i>📍 أين الحرف؟</i></div><button class="pill g" data-act="pay">🔓 افتح كل شيء</button></div>`}<div class="row"><button class="pill g" data-act="start" data-g="${G.type}" data-l="${G.lv}">🔁 العب مرة أخرى</button>${pr&&G.lv<2&&nowOpen?`<button class="pill b" data-act="start" data-g="${G.type}" data-l="${G.lv+1}">المستوى التالي ←</button>`:''}<a class="pill" href="#games" style="text-decoration:none">🎮 الألعاب</a></div></div>`;
   confetti();tone('win');setTimeout(()=>say(s>=5?'أَحْسَنْت! أَكْمَلْتَ المُسْتَوَى، أَنْتَ بَطَل!':'أَحْسَنْت! هَيَّا نَلْعَبُ مَرَّةً أُخْرَى'),500);
 }
 
@@ -1298,14 +1298,14 @@ function progress(){
    <div class="st"><b style="color:var(--blue)">${28-n}</b><span>حرفاً لم أتعلّمها بعد</span></div>
    <div class="st"><b style="color:var(--green)">${P.correct}</b><span>إجابة صحيحة</span></div>
    <div class="st"><b style="color:#f29a00">${P.stars}</b><span>نجمة جمعتها</span></div>
-   <div class="st"><b style="color:var(--purple)">${m}</b><span>حرفاً أتقنتها في الألعاب</span></div>
+   <div class="st"><b style="color:var(--purple)">${m}</b><span>حرفاً أتقنتها في التحديات</span></div>
   </div>
   <div class="card"><h3 style="font-size:24px;margin-bottom:12px">حروفي</h3>
    <div class="mini">${L.map((x,i)=>`<a href="#letter-${i+1}" class="${mastered(i)?'m':learned(i)?'l':''}${weak(i)?' w':''}" aria-label="${esc(x.n)}">${x.c}</a>`).join('')}</div>
    <div class="legend"><span><i style="background:#eef1f8"></i>لم أتعلّمه</span><span><i style="background:#c9f5df"></i>تعلّمته</span><span><i style="background:var(--green)"></i>أتقنته</span><span><i style="background:var(--coral);border-radius:50%"></i>يحتاج تدريباً</span></div>
-   <p class="tip" style="text-align:start">«تعلّمته» = فتحت الحرف وسمعت حركاته الثلاث. «أتقنته» = 3 إجابات صحيحة عليه في الألعاب.</p>
+   <p class="tip" style="text-align:start">«تعلّمته» = فتحت الحرف وسمعت حركاته الثلاث. «أتقنته» = 3 إجابات صحيحة عليه في التحديات.</p>
   </div>
-  <div class="card" style="margin-top:18px"><h3 style="font-size:24px;margin-bottom:12px">مستوياتي في الألعاب</h3><div class="lvls">${GAMES.map(g=>`<div class="lvr"><span>${g.ic} ${g.t}</span>${LEVELS.map((l,li)=>{const b=P.best[g.id+li];return `<span class="b${passed(g.id,li)?' ok':unlocked(g.id,li)?' on':''}">${passed(g.id,li)?'✅':unlocked(g.id,li)?'▶':'🔒'} ${l.t}${b!=null?' ⭐'+b:''}</span>`}).join('')}</div>`).join('')}</div><p class="tip" style="text-align:start">✅ أكمله بـ ${PASS} نجوم أو أكثر • ▶ مفتوح • 🔒 مقفل حتى يُكمل الطفل المستوى الذي قبله. يُحفظ كل شيء على هذا الجهاز.</p></div>
+  <div class="card" style="margin-top:18px"><h3 style="font-size:24px;margin-bottom:12px">مستوياتي في تحديات الحروف</h3><div class="lvls">${GAMES.map(g=>`<div class="lvr"><span>${g.ic} ${g.t}</span>${LEVELS.map((l,li)=>{const b=P.best[g.id+li];return `<span class="b${passed(g.id,li)?' ok':unlocked(g.id,li)?' on':''}">${passed(g.id,li)?'✅':unlocked(g.id,li)?'▶':'🔒'} ${l.t}${b!=null?' ⭐'+b:''}</span>`}).join('')}</div>`).join('')}</div><p class="tip" style="text-align:start">✅ أكمله بـ ${PASS} نجوم أو أكثر • ▶ مفتوح • 🔒 مقفل حتى يُكمل الطفل المستوى الذي قبله. يُحفظ كل شيء على هذا الجهاز.</p></div>
   <div class="two">
    <div class="card"><h3>الحركات التي أتقنتها</h3><div class="hbars">${HK.map(h=>{const v=P.hr[h],p=Math.min(100,v/10*100);return `<div class="hb"><span style="color:${H[h].color}">${H[h].name}</span><div class="t"><div style="width:${p}%;background:${H[h].color}"></div></div><span>${v>=10?'✔ أتقنتها':v+'/10'}</span></div>`}).join('')}</div><p class="tip" style="text-align:start">تُتقَن الحركة بعشر إجابات صحيحة في لعبة الحركات.</p></div>
    <div class="card"><h3>أحتاج تدريباً على</h3>${w.length?`<div class="mini" style="margin-bottom:14px">${w.map(i=>`<a class="w" href="#letter-${i+1}">${L[i].c}</a>`).join('')}</div><button class="pill g" data-act="start" data-g="practice" data-l="2">💪 ابدأ التدريب الآن</button>`:'<p>لا توجد أخطاء حتى الآن. ممتاز! 🌟</p>'}</div>
@@ -2834,7 +2834,7 @@ function boardPage(){document.body.classList.add('bdmode');
    <button class="bdb" data-bd="save" title="حفظ" aria-label="حفظ صورة">📸</button>
    <button class="bdb red" data-bd="clear" title="مسح الكل" aria-label="مسح الكل">🗑️</button>
   </div>
-  <div class="bdwrap"><canvas id="bdc" aria-label="السبورة: اكتب بإصبعك"></canvas></div>`;
+  <div class="bdwrap"><canvas id="bdc" aria-label="السبورة الذكية: اكتب بإصبعك"></canvas></div>`;
   bdSetup()}
 function bdSetup(){const c=$('#bdc');if(!c)return;const ctx=c.getContext('2d');
   const fit=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);bdDraw()};
@@ -3017,7 +3017,7 @@ function imdPlay(){if(!ID)return;const back=ID.id==='all'?'#imla':'#im-'+ID.id;
   app.innerHTML=`<div class="play-top"><button class="ib" data-im="dquit" aria-label="خروج">✖</button><div class="bar"><div style="width:${ID.qi/QN*100}%"></div></div><span class="stars">⭐ ${ID.stars}</span></div>
   <div class="card imd">
    <div class="imdtop"><button class="spk" data-im="drep" aria-label="اسمع الكلمة">🔊</button><div><h2>اسمع الكلمة واكتبها</h2><small>${s.ic} ${s.t}</small></div>
-    <div class="immode"><button class="${ID.mode==='kb'?'on':''}" data-im="mode" data-m="kb">⌨️ لوحة الحروف</button><button class="${ID.mode==='bd'?'on':''}" data-im="mode" data-m="bd">✍️ السبورة</button></div></div>
+    <div class="immode"><button class="${ID.mode==='kb'?'on':''}" data-im="mode" data-m="kb">⌨️ لوحة الحروف</button><button class="${ID.mode==='bd'?'on':''}" data-im="mode" data-m="bd">✍️ السبورة الذكية</button></div></div>
    ${ID.mode==='kb'?`<div class="imtyped${ID.state?' '+ID.state:''}">${ID.typed||'<span class="ph">اكتب هنا…</span>'}</div>${res}
     ${ID.state==='ok'||ID.state==='bad'&&ID.tries>=2?`<div class="row"><button class="pill g" data-im="next">التالي ←</button></div>`:ID.state==='bad'?`<div class="row"><button class="pill b" data-im="retry">🔁 حاول مرة أخرى</button><button class="pill" data-im="next">التالي ←</button></div>`:
     `<div class="imkb">${KB.map(r=>`<div>${r.map(k=>`<button class="${k==='⌫'?'del':''}" data-im="key" data-k="${k}">${k}</button>`).join('')}</div>`).join('')}</div><div class="row"><button class="pill g" data-im="check">✔️ تحقّق</button></div>`}`
