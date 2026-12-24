@@ -123,7 +123,7 @@ body.choosing .top .stars,body.choosing .home,body.choosing .rolelink{display:no
 .nmcard input:focus{outline:none;border-color:var(--blue)}
 .gpick{display:flex;gap:10px}
 .grq{margin:4px 0 -4px;font-weight:800;font-size:18px;color:var(--ink)}.grq small{color:var(--soft);font-weight:600;font-size:14px}
-.grpick{flex-wrap:wrap;justify-content:center}.grpick button{font-size:17px}
+.gpick.grpick{display:inline-flex;flex-wrap:nowrap;justify-content:center;gap:4px;background:#f3f6fc;border-radius:16px;padding:4px}.gpick.grpick button{white-space:nowrap;font-size:15px;font-weight:700;color:#5b6b8c;background:transparent;border:none;min-height:40px;padding:6px 14px;border-radius:12px}.gpick.grpick button.on{background:#fff;color:#1d2b4f;border:none;box-shadow:0 2px 6px rgba(29,43,79,.12)}
 .hero2{margin:6px 0 10px}
 .h2card{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:10px;border-radius:28px;padding:14px 20px;background:linear-gradient(135deg,#fff3c4 0%,#ffe0ec 55%,#dff3ff 100%);box-shadow:0 8px 0 #f3d9a8,0 14px 30px rgba(255,160,80,.18);border:3px solid #fff}
 .h2card .fl{position:absolute;font-weight:800;opacity:.16;color:#ff7a45;font-size:58px;animation:flt 6s ease-in-out infinite;pointer-events:none}
@@ -3598,7 +3598,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-act="role"]'))
 function route(){
   document.body.classList.remove('bdmode');
   document.body.classList.remove('onhome');
-  stopAll();document.querySelector('.modal')?.remove();let h=location.hash.slice(1);document.body.classList.toggle('albpg',h==='nahw'||h==='imla');
+  typeof funStop==='function'&&funStop();stopAll();document.querySelector('.modal')?.remove();let h=location.hash.slice(1);document.body.classList.toggle('albpg',h==='nahw'||h==='imla');
   if(TEACHER_SOON&&ROLE==='teacher')setRole(null);
   if(h==='terms'){document.body.classList.remove('choosing');termsPage();updMode();window.scrollTo(0,0);return}
   if(/^hw=/.test(h)){const o=hwParse(h);
@@ -3633,8 +3633,9 @@ function route(){
   else if(h==='skq'){skPlay();if(SG&&SG.qi===0&&!SG.q.tries&&!SG.q.locked)setTimeout(()=>skSay(true),250)}
   else if(/^hwdone-\d+$/.test(h))hwDonePage(+h.slice(7));
   else if(h==='teacher'||/^t-(board|plans|sheets|games|hw)$/.test(h)){if(h!=='t-games')clearInterval(TB.timer);teacher(h)}
+  else if(/^fun(-[a-z]+)?$/.test(h)&&typeof funRoute==='function')funRoute(h);
   else home();
-  updStars();updMode();window.scrollTo(0,0);
+  updStars();updMode();typeof updTabs==='function'&&updTabs();window.scrollTo(0,0);
 }
 let lastLetter=0,audioUnlocked=false;
 function curLetter(){const m=location.hash.match(/^#letter-(\d+)$/);return m?+m[1]-1:0}
@@ -3674,6 +3675,279 @@ setTimeout(()=>{pickVoice();const h=location.hash;if(!document.querySelector('.m
 
 function start(d){load(d&&d.P?d:null);setMute(muted);window.claude?.hot?.snapshot?.(()=>({P,muted}));if(location.hash==='#play')location.hash='games';route()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+/* ============ خانة الألعاب (استراحة ممتعة، ما لها علاقة بالدروس) ============ */
+var FUN_MIN=(()=>{try{return new URLSearchParams(location.search).get('remind')==='1'?1:10}catch(e){return 10}})(); // دقائق اللعب قبل تذكير لالي
+var nA=(n,one,two,pl,many)=>n===0?'0 '+many:n===1?one:n===2?two:n<=10?n+' '+pl:n+' '+many;
+var funGet=(k,d)=>{try{return JSON.parse(localStorage.getItem('huroofi-fun-'+k))??d}catch(e){return d}};
+var funSet=(k,v)=>{try{localStorage.setItem('huroofi-fun-'+k,JSON.stringify(v))}catch(e){}};
+var FT=null; // مؤقّت اللعبة الحالية
+function funStop(){SMG=null;if(FT){clearInterval(FT.t);clearTimeout(FT.s);FT=null}document.querySelectorAll('.pop-b').forEach(b=>b.remove())}
+function funBack(){return `<div class="sec-h"><a class="pill" href="#fun" style="text-decoration:none">→ الألعاب</a></div>`}
+/* ---------- ١. التلوين ---------- */
+var PAL=['#ff4d4d','#ff9f1c','#ffd93d','#6bcb77','#22c07a','#4d96ff','#2f6fdd','#9c5cff','#ff5fa2','#8b5a2b','#ffffff','#1d2b4f'];
+var S='stroke="#1d2b4f" stroke-width="4" stroke-linejoin="round"';
+var DRAW={
+ owl:{t:'لالي',ic:'🦉',svg:`<rect data-r="bg" x="0" y="0" width="300" height="300" ${S}/>
+  <rect data-r="br" x="20" y="246" width="260" height="22" rx="10" ${S}/>
+  <path data-r="e1" d="M92 92 L80 40 L120 72Z" ${S}/><path data-r="e2" d="M208 92 L220 40 L180 72Z" ${S}/>
+  <ellipse data-r="bd" cx="150" cy="160" rx="88" ry="92" ${S}/>
+  <ellipse data-r="by" cx="150" cy="190" rx="52" ry="54" ${S}/>
+  <ellipse data-r="w1" cx="70" cy="175" rx="22" ry="50" ${S}/><ellipse data-r="w2" cx="230" cy="175" rx="22" ry="50" ${S}/>
+  <circle data-r="i1" cx="118" cy="125" r="30" ${S}/><circle data-r="i2" cx="182" cy="125" r="30" ${S}/>
+  <circle data-r="p1" cx="122" cy="128" r="12" ${S}/><circle data-r="p2" cx="178" cy="128" r="12" ${S}/>
+  <path data-r="bk" d="M138 152 L162 152 L150 172Z" ${S}/>
+  <ellipse data-r="f1" cx="125" cy="248" rx="18" ry="10" ${S}/><ellipse data-r="f2" cx="175" cy="248" rx="18" ry="10" ${S}/>`},
+ house:{t:'البيت',ic:'🏠',svg:`<rect data-r="sky" x="0" y="0" width="300" height="230" ${S}/>
+  <rect data-r="gr" x="0" y="230" width="300" height="70" ${S}/>
+  <circle data-r="sun" cx="245" cy="55" r="30" ${S}/>
+  <path data-r="cl" d="M40 70 a18 18 0 0 1 30 -12 a22 22 0 0 1 40 6 a16 16 0 0 1 4 30 h-70 a14 14 0 0 1 -4 -24Z" ${S}/>
+  <rect data-r="ch" x="180" y="88" width="24" height="44" ${S}/>
+  <path data-r="rf" d="M60 150 L150 80 L240 150Z" ${S}/>
+  <rect data-r="hs" x="78" y="150" width="144" height="100" ${S}/>
+  <rect data-r="dr" x="132" y="190" width="36" height="60" ${S}/>
+  <rect data-r="wn1" x="92" y="168" width="30" height="30" ${S}/><rect data-r="wn2" x="178" y="168" width="30" height="30" ${S}/>`},
+ fish:{t:'السمكة',ic:'🐟',svg:`<rect data-r="sea" x="0" y="0" width="300" height="300" ${S}/>
+  <path data-r="sw1" d="M40 300 C20 250 60 230 40 180 C60 210 70 250 60 300Z" ${S}/>
+  <path data-r="sw2" d="M250 300 C235 260 270 240 255 200 C275 230 280 265 270 300Z" ${S}/>
+  <path data-r="tl" d="M210 150 L270 105 L270 195Z" ${S}/>
+  <path data-r="fn" d="M120 105 Q150 60 185 108Z" ${S}/>
+  <ellipse data-r="fb" cx="145" cy="150" rx="80" ry="52" ${S}/>
+  <path data-r="st" d="M150 102 Q130 150 150 198" fill="none" ${S}/>
+  <circle data-r="ey" cx="100" cy="138" r="12" ${S}/>
+  <circle data-r="b1" cx="70" cy="70" r="12" ${S}/><circle data-r="b2" cx="95" cy="40" r="8" ${S}/><circle data-r="b3" cx="60" cy="30" r="6" ${S}/>`},
+ flower:{t:'الوردة',ic:'🌸',svg:`<rect data-r="bg" x="0" y="0" width="300" height="300" ${S}/>
+  <path data-r="pot" d="M100 230 L200 230 L185 292 L115 292Z" ${S}/>
+  <rect data-r="stm" x="144" y="140" width="12" height="92" ${S}/>
+  <ellipse data-r="lf1" cx="118" cy="190" rx="28" ry="12" transform="rotate(-30 118 190)" ${S}/>
+  <ellipse data-r="lf2" cx="182" cy="200" rx="28" ry="12" transform="rotate(30 182 200)" ${S}/>
+  ${[0,60,120,180,240,300].map((a,i)=>`<circle data-r="pt${i}" cx="${150+Math.round(38*Math.cos(a*Math.PI/180))}" cy="${100+Math.round(38*Math.sin(a*Math.PI/180))}" r="26" ${S}/>`).join('')}
+  <circle data-r="ctr" cx="150" cy="100" r="22" ${S}/>`},
+ car:{t:'السيارة',ic:'🚗',svg:`<rect data-r="sky" x="0" y="0" width="300" height="220" ${S}/>
+  <rect data-r="rd" x="0" y="220" width="300" height="80" ${S}/>
+  <rect data-r="ln1" x="20" y="262" width="50" height="10" rx="4" ${S}/><rect data-r="ln2" x="125" y="262" width="50" height="10" rx="4" ${S}/><rect data-r="ln3" x="230" y="262" width="50" height="10" rx="4" ${S}/>
+  <circle data-r="sun" cx="250" cy="50" r="26" ${S}/>
+  <path data-r="top" d="M90 150 L115 105 L195 105 L220 150Z" ${S}/>
+  <rect data-r="bdy" x="40" y="148" width="225" height="58" rx="22" ${S}/>
+  <path data-r="w1" d="M104 148 L121 116 L152 116 L152 148Z" ${S}/><path data-r="w2" d="M162 148 L162 116 L190 116 L207 148Z" ${S}/>
+  <circle data-r="lt" cx="252" cy="168" r="9" ${S}/>
+  <circle data-r="t1" cx="92" cy="208" r="26" ${S}/><circle data-r="t2" cx="212" cy="208" r="26" ${S}/>
+  <circle data-r="h1" cx="92" cy="208" r="10" ${S}/><circle data-r="h2" cx="212" cy="208" r="10" ${S}/>`},
+ rocket:{t:'الصاروخ',ic:'🚀',svg:`<rect data-r="sp" x="0" y="0" width="300" height="300" ${S}/>
+  <circle data-r="pl" cx="245" cy="245" r="40" ${S}/><circle data-r="mn" cx="55" cy="60" r="24" ${S}/>
+  <path data-r="s1" d="M60 200 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6Z" ${S}/><path data-r="s2" d="M240 70 l5 11 l11 5 l-11 5 l-5 11 l-5 -11 l-11 -5 l11 -5Z" ${S}/>
+  <path data-r="fl" d="M128 222 Q150 290 172 222Z" ${S}/>
+  <path data-r="fn1" d="M118 170 L88 228 L122 214Z" ${S}/><path data-r="fn2" d="M182 170 L212 228 L178 214Z" ${S}/>
+  <path data-r="bd" d="M150 30 C195 70 192 170 180 222 L120 222 C108 170 105 70 150 30Z" ${S}/>
+  <path data-r="nz" d="M150 30 C168 46 178 62 183 80 L117 80 C122 62 132 46 150 30Z" ${S}/>
+  <circle data-r="wd" cx="150" cy="125" r="22" ${S}/>`},
+ cat:{t:'القطة',ic:'🐱',svg:`<rect data-r="bg" x="0" y="0" width="300" height="300" ${S}/>
+  <path data-r="tl" d="M215 240 C280 230 280 150 245 140 C260 175 250 215 210 222Z" ${S}/>
+  <ellipse data-r="bd" cx="150" cy="225" rx="72" ry="55" ${S}/>
+  <path data-r="e1" d="M90 110 L85 40 L135 80Z" ${S}/><path data-r="e2" d="M210 110 L215 40 L165 80Z" ${S}/>
+  <path data-r="ei1" d="M97 95 L95 60 L120 82Z" ${S}/><path data-r="ei2" d="M203 95 L205 60 L180 82Z" ${S}/>
+  <circle data-r="hd" cx="150" cy="125" r="68" ${S}/>
+  <ellipse data-r="i1" cx="122" cy="118" rx="13" ry="17" ${S}/><ellipse data-r="i2" cx="178" cy="118" rx="13" ry="17" ${S}/>
+  <path data-r="ns" d="M140 145 L160 145 L150 157Z" ${S}/>
+  <ellipse data-r="pw1" cx="120" cy="275" rx="20" ry="12" ${S}/><ellipse data-r="pw2" cx="180" cy="275" rx="20" ry="12" ${S}/>`},
+ bfly:{t:'الفراشة',ic:'🦋',svg:`<rect data-r="bg" x="0" y="0" width="300" height="300" ${S}/>
+  <path data-r="w1" d="M145 140 C110 40 20 50 40 120 C50 150 100 150 145 145Z" ${S}/><path data-r="w2" d="M155 140 C190 40 280 50 260 120 C250 150 200 150 155 145Z" ${S}/>
+  <path data-r="w3" d="M145 150 C90 160 50 220 90 245 C120 260 140 210 145 160Z" ${S}/><path data-r="w4" d="M155 150 C210 160 250 220 210 245 C180 260 160 210 155 160Z" ${S}/>
+  <circle data-r="d1" cx="85" cy="105" r="16" ${S}/><circle data-r="d2" cx="215" cy="105" r="16" ${S}/>
+  <circle data-r="d3" cx="100" cy="215" r="11" ${S}/><circle data-r="d4" cx="200" cy="215" r="11" ${S}/>
+  <ellipse data-r="bd" cx="150" cy="160" rx="12" ry="70" ${S}/>
+  <circle data-r="hd" cx="150" cy="82" r="16" ${S}/>`},
+ tree:{t:'الشجرة',ic:'🌳',svg:`<rect data-r="sky" x="0" y="0" width="300" height="240" ${S}/>
+  <rect data-r="gr" x="0" y="240" width="300" height="60" ${S}/>
+  <path data-r="cl" d="M200 60 a16 16 0 0 1 28 -10 a20 20 0 0 1 36 6 a14 14 0 0 1 2 26 h-62 a12 12 0 0 1 -4 -22Z" ${S}/>
+  <path data-r="tr" d="M135 250 L140 160 L160 160 L165 250Z" ${S}/>
+  <circle data-r="l1" cx="150" cy="100" r="62" ${S}/><circle data-r="l2" cx="98" cy="140" r="40" ${S}/><circle data-r="l3" cx="202" cy="140" r="40" ${S}/>
+  <circle data-r="a1" cx="125" cy="90" r="11" ${S}/><circle data-r="a2" cx="175" cy="115" r="11" ${S}/><circle data-r="a3" cx="95" cy="145" r="11" ${S}/><circle data-r="a4" cx="205" cy="148" r="11" ${S}/>
+  <path data-r="fw" d="M40 262 l8 -8 l8 8 l-8 8Z" ${S}/><path data-r="fw2" d="M250 266 l8 -8 l8 8 l-8 8Z" ${S}/>`},
+ boat:{t:'القارب',ic:'⛵',svg:`<rect data-r="sky" x="0" y="0" width="300" height="200" ${S}/>
+  <path data-r="sea" d="M0 200 Q37 185 75 200 T150 200 T225 200 T300 200 V300 H0Z" ${S}/>
+  <circle data-r="sun" cx="60" cy="55" r="28" ${S}/>
+  <path data-r="b1" d="M215 70 q8 -10 16 0 q8 -10 16 0" fill="none" ${S}/>
+  <rect data-r="mst" x="146" y="40" width="8" height="150" ${S}/>
+  <path data-r="sl1" d="M146 48 L146 168 L70 168Z" ${S}/><path data-r="sl2" d="M154 70 L154 168 L218 168Z" ${S}/>
+  <path data-r="fg" d="M154 40 L185 50 L154 60Z" ${S}/>
+  <path data-r="hl" d="M55 180 L245 180 L215 225 L85 225Z" ${S}/>
+  <path data-r="wv" d="M0 255 Q37 240 75 255 T150 255 T225 255 T300 255 V300 H0Z" ${S}/>`},
+ ice:{t:'الآيسكريم',ic:'🍦',svg:`<rect data-r="bg" x="0" y="0" width="300" height="300" ${S}/>
+  <path data-r="cn" d="M100 150 L200 150 L150 285Z" ${S}/>
+  <path data-r="cl" d="M118 175 L182 175 M128 205 L172 205 M138 235 L162 235" fill="none" ${S}/>
+  <circle data-r="s1" cx="150" cy="120" r="52" ${S}/>
+  <circle data-r="s2" cx="112" cy="140" r="30" ${S}/><circle data-r="s3" cx="188" cy="140" r="30" ${S}/>
+  <path data-r="dr" d="M100 150 Q150 175 200 150 L200 160 Q150 185 100 160Z" ${S}/>
+  <circle data-r="ch" cx="150" cy="62" r="16" ${S}/>
+  <rect data-r="sp1" x="130" y="105" width="12" height="5" rx="2" ${S}/><rect data-r="sp2" x="162" y="120" width="12" height="5" rx="2" ${S}/><rect data-r="sp3" x="145" y="140" width="12" height="5" rx="2" ${S}/>`},
+ castle:{t:'القلعة',ic:'🏰',svg:`<rect data-r="sky" x="0" y="0" width="300" height="250" ${S}/>
+  <rect data-r="gr" x="0" y="250" width="300" height="50" ${S}/>
+  <path data-r="t1r" d="M40 110 L70 50 L100 110Z" ${S}/><path data-r="t2r" d="M200 110 L230 50 L260 110Z" ${S}/>
+  <rect data-r="t1" x="45" y="110" width="50" height="140" ${S}/><rect data-r="t2" x="205" y="110" width="50" height="140" ${S}/>
+  <path data-r="wl" d="M95 140 L95 125 L115 125 L115 140 L135 140 L135 125 L165 125 L165 140 L185 140 L185 125 L205 125 L205 250 L95 250Z" ${S}/>
+  <path data-r="dr" d="M128 250 L128 205 Q150 180 172 205 L172 250Z" ${S}/>
+  <rect data-r="wn1" x="60" y="140" width="20" height="28" rx="10" ${S}/><rect data-r="wn2" x="220" y="140" width="20" height="28" rx="10" ${S}/>
+  <path data-r="fg1" d="M70 50 L70 25 L92 33 L70 41" ${S}/><path data-r="fg2" d="M230 50 L230 25 L252 33 L230 41" ${S}/>`}};
+var CLR={d:'owl',c:PAL[0]};
+function funColor(){
+  const d=DRAW[CLR.d],saved=funGet('color-'+CLR.d,{});
+  app.innerHTML=funBack()+`<div class="card clrcard"><div class="clrpick">${Object.entries(DRAW).map(([k,v])=>`<button class="clrd${k===CLR.d?' on':''}" data-fun="draw" data-k="${k}" aria-label="${v.t}">${v.ic}</button>`).join('')}</div>
+   <svg class="clrsvg" id="clrsvg" viewBox="0 0 300 300" role="img" aria-label="رسمة ${d.t} للتلوين">${d.svg}</svg>
+   <div class="clrpal">${PAL.map(c=>`<button class="clrc${c===CLR.c?' on':''}" data-fun="col" data-c="${c}" style="--c:${c}" aria-label="لون"></button>`).join('')}</div>
+   <div class="row" style="justify-content:center;gap:8px;margin-top:10px"><button class="pill" data-fun="clr0">🧽 امسح الكل</button><button class="pill g" data-fun="clrok">🌟 خلصت!</button></div></div>`;
+  document.querySelectorAll('#clrsvg [data-r]').forEach(e=>e.setAttribute('fill',saved[e.dataset.r]||'#fff'));
+}
+/* ---------- ٢. الذاكرة ---------- */
+var MEM_E=['🐶','🐱','🐰','🦁','🐸','🐵','🐼','🐯','🦊','🐮','🐧','🐢'];
+var MG=null;
+function funMem(lv){
+  if(lv==null){app.innerHTML=funBack()+`<div class="card" style="text-align:center"><div style="font-size:60px">🃏</div><h2>لعبة الذاكرة</h2><p>${gx('اقلب بطاقتين، وإذا تطابقت الصورتان تبقى مفتوحة!','اقلبي بطاقتين، وإذا تطابقت الصورتان تبقى مفتوحة!')}</p>
+   <div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap">${[['سهل',4,'🙂'],['متوسط',6,'😎'],['صعب',8,'🤯']].map(([t,n,e])=>`<button class="pill ${n===4?'g':n===6?'b':''}" data-fun="memlv" data-n="${n}" style="font-size:22px;padding:14px 26px">${e} ${t}</button>`).join('')}</div>
+   ${(()=>{const b=funGet('memBest',{});return Object.keys(b).length?`<p class="tip" style="margin-top:12px">🏆 أفضل نتيجة: ${[4,6,8].filter(n=>b[n]).map(n=>`${n===4?'سهل':n===6?'متوسط':'صعب'} ${nA(b[n],'محاولة واحدة','محاولتين','محاولات','محاولة')}`).join(' • ')}</p>`:''})()}</div>`;return}
+  const pick=[...MEM_E].sort(()=>Math.random()-.5).slice(0,lv),cards=[...pick,...pick].sort(()=>Math.random()-.5);
+  MG={lv,cards,open:[],done:new Set(),moves:0,lock:false};
+  app.innerHTML=funBack()+`<div class="memtop"><span>🔄 المحاولات: <b id="memmv">0</b></span><button class="pill" data-fun="memlv" data-n="${lv}">🔀 من جديد</button></div>
+   <div class="memgrid c${lv===4?4:4}">${cards.map((e,i)=>`<button class="memc" data-fun="memc" data-i="${i}" aria-label="بطاقة"><span class="mf">❓</span><span class="mb">${e}</span></button>`).join('')}</div>`}
+function memFlip(i){const g=MG;if(!g||g.lock||g.done.has(i)||g.open.includes(i))return;
+  const el=document.querySelector(`.memc[data-i="${i}"]`);el.classList.add('fl');tap();g.open.push(i);
+  if(g.open.length<2)return;g.moves++;$('#memmv').textContent=g.moves;const [a,b]=g.open;
+  if(g.cards[a]===g.cards[b]){g.done.add(a);g.done.add(b);g.open=[];setTimeout(()=>{[a,b].forEach(k=>document.querySelector(`.memc[data-i="${k}"]`).classList.add('ok'));tone('good')},300);
+    if(g.done.size===g.cards.length)setTimeout(()=>{confetti();tone('win');const best=funGet('memBest',{});const nb=!best[g.lv]||g.moves<best[g.lv];if(nb){best[g.lv]=g.moves;funSet('memBest',best)}
+      funModal(`<div style="font-size:60px">🏆</div><h2>${gx('أحسنت!','أحسنتِ!')}</h2><p>${gx('طابقت','طابقتِ')} كل الصور في <b>${nA(g.moves,'محاولة واحدة','محاولتين','محاولات','محاولة')}</b>${nb?' 🎉 أفضل نتيجة لك!':''}</p><div class="row" style="justify-content:center;gap:8px"><button class="pill g" data-fun="memlv" data-n="${g.lv}">🔀 مرة ثانية</button><a class="pill" href="#fun" style="text-decoration:none">🎮 لعبة ثانية</a></div>`)},700)}
+  else{g.lock=true;setTimeout(()=>{[a,b].forEach(k=>document.querySelector(`.memc[data-i="${k}"]`)?.classList.remove('fl'));g.open=[];g.lock=false},900)}}
+/* ---------- ٣. فقّع البالونات ---------- */
+var BAL_C=['#ff4d4d','#ff9f1c','#ffd93d','#6bcb77','#4d96ff','#9c5cff','#ff5fa2'];
+function funPop(){funStop();
+  app.innerHTML=funBack()+`<div class="poptop"><span>🎈 <b id="popsc">0</b></span><span>⏱️ <b id="poptm">30</b></span></div>
+  <div class="poparea" id="poparea"><div class="popstart" id="popst"><div style="font-size:64px">🎈</div><h2>فقّع البالونات!</h2><p>${gx('اضغط على البالونات قبل ما تطير','اضغطي على البالونات قبل ما تطير')} • ⭐ الذهبي بـ3</p>
+  ${funGet('popBest',0)?`<p class="tip">🏆 أفضل نتيجة: ${funGet('popBest',0)}</p>`:''}<button class="pill g" data-fun="popgo" style="font-size:24px;padding:14px 34px">▶️ ابدأ</button></div></div>`}
+function popStart(){funStop();const ar=$('#poparea'),st=$('#popst');if(!ar)return;st&&st.remove();let sc=0,tm=30;$('#popsc').textContent=0;$('#poptm').textContent=30;
+  FT={sc:0};
+  const spawn=()=>{if(!FT)return;const b=document.createElement('button');const gold=Math.random()<.08;b.className='pop-b'+(gold?' gold':'');b.setAttribute('aria-label','بالون');
+    const c=gold?'#ffc928':BAL_C[Math.floor(Math.random()*BAL_C.length)],sz=58+Math.random()*30,dur=3.6+Math.random()*2.6;
+    b.style.cssText=`--c:${c};width:${sz}px;height:${sz*1.2}px;left:${4+Math.random()*82}%;animation-duration:${dur}s`;if(gold)b.innerHTML='<i>⭐</i>';
+    b.addEventListener('pointerdown',ev=>{ev.preventDefault();if(b.classList.contains('bang'))return;b.classList.add('bang');sc+=gold?3:1;FT&&(FT.sc=sc);$('#popsc').textContent=sc;(gold?tone('win'):tap('pop'));setTimeout(()=>b.remove(),260)});
+    b.addEventListener('animationend',()=>b.remove());ar.appendChild(b);FT.s=setTimeout(spawn,420+Math.random()*420)};
+  spawn();
+  FT.t=setInterval(()=>{tm--;const e=$('#poptm');if(e)e.textContent=tm;if(tm<=0){const s=FT?FT.sc:sc;funStop();const best=funGet('popBest',0),nb=s>best;if(nb)funSet('popBest',s);confetti();tone('win');
+    funModal(`<div style="font-size:60px">🎈</div><h2>${gx('رائع!','رائعة!')}</h2><p>${gx('فقّعت','فقّعتِ')} <b>${nA(s,'بالون واحد','بالونين','بالونات','بالون')}</b>${nb&&s?' 🎉 أفضل نتيجة لك!':''}</p><div class="row" style="justify-content:center;gap:8px"><button class="pill g" data-fun="popagain">🔁 مرة ثانية</button><a class="pill" href="#fun" style="text-decoration:none">🎮 لعبة ثانية</a></div>`)}},1000)}
+function funModal(html){document.querySelector('.modal')?.remove();const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card pw" role="dialog">${html}</div>`;document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.closest('a,[data-fun]'))m.remove()})}
+
+function funRoute(h){funStop();if(h==='fun')return funHub();const k=h.slice(4);if(!FUN.some(g=>g.id===k)||!funFree(k))return funHub();typeof track==='function'&&track('ترفيه-'+k);({color:funColor,mem:()=>funMem(),pop:funPop,simon:funSimon,slide:()=>funSlide()})[k]()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fun]');if(!b)return;const a=b.dataset.fun;
+  if(a==='draw'){CLR.d=b.dataset.k;funColor();tap()}
+  else if(a==='col'){CLR.c=b.dataset.c;document.querySelectorAll('.clrc').forEach(x=>x.classList.toggle('on',x===b));tap()}
+  else if(a==='clr0'){funSet('color-'+CLR.d,{});funColor()}
+  else if(a==='clrok'){confetti();tone('win');funModal(`<div style="font-size:60px">🖼️</div><h2>${gx('رسمة جميلة يا فنان!','رسمة جميلة يا فنانة!')}</h2><p>محفوظة، ${gx('ترجع لها متى ما تبي','ترجعين لها متى ما تبين')}</p><div class="row" style="justify-content:center;gap:8px"><button class="pill g" data-fun="nextdraw">🎨 رسمة ثانية</button><a class="pill" href="#fun" style="text-decoration:none">🎮 لعبة ثانية</a></div>`)}
+  else if(a==='nextdraw'){const ks=Object.keys(DRAW);CLR.d=ks[(ks.indexOf(CLR.d)+1)%ks.length];funColor()}
+  else if(a==='memlv')funMem(+b.dataset.n);
+  else if(a==='memc')memFlip(+b.dataset.i);
+  else if(a==='popgo')popStart();
+  else if(a==='popagain'){funPop();setTimeout(popStart,50)}
+  else if(a==='remLearn'){funTime(0);document.querySelector('.modal')?.remove();location.hash='home'}
+  else if(a==='remLater'){funTime(Math.max(0,(FUN_MIN-2)*60));document.querySelector('.modal')?.remove()}
+});
+document.addEventListener('pointerdown',e=>{const r=e.target.closest('#clrsvg [data-r]');if(!r)return;r.setAttribute('fill',CLR.c);const s=funGet('color-'+CLR.d,{});s[r.dataset.r]=CLR.c;funSet('color-'+CLR.d,s);tap()});
+
+
+/* ---------- قائمة الألعاب (مدينة ملاهي لالي) ---------- */
+var FUN=[
+  {id:'pop',ic:'🎈',t:'فقّع البالونات',st:1,bg:'#2f9bff'},
+  {id:'color',ic:'🎨',t:'لوّن',st:1,bg:'#ff7a45'},
+  {id:'mem',ic:'🃏',t:'الذاكرة',st:2,bg:'#9c5cff'},
+  {id:'simon',ic:'🧠',t:'تذكّر التسلسل',st:3,bg:'#22c07a'},
+  {id:'slide',ic:'🧩',t:'لغز الصورة',st:3,bg:'#ff5fa2'}];
+var FUN_FREE=['pop'];
+var FUN_OPEN=false; // true = كل الألعاب مفتوحة للتجربة
+var funFree=id=>FUN_OPEN||FUN_FREE.includes(id)||(typeof kidAll==='function'&&kidAll());
+function funHub(){
+  app.innerHTML=`<div class="park">
+   <div class="parksky"><svg class="ferris" viewBox="0 0 200 200" aria-hidden="true"><g class="whl"><circle cx="100" cy="90" r="70" fill="none" stroke="#fff" stroke-width="5"/>${[0,45,90,135].map(a=>`<line x1="100" y1="90" x2="${100+70*Math.cos(a*Math.PI/180)}" y2="${90+70*Math.sin(a*Math.PI/180)}" stroke="#fff" stroke-width="3"/><line x1="100" y1="90" x2="${100-70*Math.cos(a*Math.PI/180)}" y2="${90-70*Math.sin(a*Math.PI/180)}" stroke="#fff" stroke-width="3"/>`).join('')}${[0,45,90,135,180,225,270,315].map((a,i)=>`<circle cx="${100+70*Math.cos(a*Math.PI/180)}" cy="${90+70*Math.sin(a*Math.PI/180)}" r="11" fill="${['#ff4d4d','#ffd93d','#4d96ff','#6bcb77'][i%4]}" stroke="#fff" stroke-width="3"/>`).join('')}</g><path d="M100 90 L65 195 M100 90 L135 195" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+    <div class="parkttl"><span class="funowl">🦉</span><div><h2>🎟️ مدينة ألعاب لالي</h2><p>${gx('اختر لعبتك','اختاري لعبتك')} 🎉</p></div></div>
+    <span class="flag f1">🚩</span><span class="flag f2">🎪</span></div>
+   <div class="booths">${FUN.map(g=>{const ok=funFree(g.id);return `<${ok?`a href="#fun-${g.id}"`:'div data-act="pay" role="button" tabindex="0"'} class="booth${ok?'':' lk'}" style="--c:${g.bg}" aria-label="${g.t}${ok?'':'، مع الاشتراك'}">
+     <span class="awn"></span><span class="bic">${g.ic}</span><b>${g.t}</b><span class="bst" aria-label="الصعوبة">${'⭐'.repeat(g.st)}<i>${'⭐'.repeat(3-g.st)}</i></span>${ok?'':'<span class="blk">🔒 مع الاشتراك</span>'}</${ok?'a':'div'}>`}).join('')}</div>
+   <div class="parkgr"></div></div>`}
+
+/* ---------- ٤. تذكّر التسلسل ---------- */
+var SIM_P=[{c:'#ff4d4d',f:330,s:'●'},{c:'#4d96ff',f:440,s:'■'},{c:'#ffd93d',f:554,s:'▲'},{c:'#22c07a',f:659,s:'★'}];
+var SMG=null;
+function simTone(f,d){if(muted)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+function funSimon(){funStop();SMG=null;
+  app.innerHTML=funBack()+`<div class="card" style="text-align:center"><h2 style="margin:0">🧠 تذكّر التسلسل</h2>
+   <p id="simmsg" class="simmsg">${gx('شوف الألوان وهي تضوي، وبعدها أعدها بنفس الترتيب','شوفي الألوان وهي تضوي، وبعدها أعيديها بنفس الترتيب')}</p>
+   <div class="simbox">${SIM_P.map((p,i)=>`<button class="simp" data-fun="simp" data-i="${i}" style="--c:${p.c}" aria-label="زر ${i+1}" disabled>${p.s}</button>`).join('')}<div class="simc"><b id="simlv">0</b><small>الجولة</small></div></div>
+   <div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button class="pill g" data-fun="simgo" id="simgo" style="font-size:22px;padding:12px 30px">▶️ ابدأ</button></div>
+   ${funGet('simBest',0)?`<p class="tip">🏆 أفضل نتيجة: ${nA(funGet('simBest',0),'جولة واحدة','جولتين','جولات','جولة')}</p>`:''}</div>`}
+function simFlash(i,d){const b=document.querySelector(`.simp[data-i="${i}"]`);if(!b)return;b.classList.add('lit');simTone(SIM_P[i].f,d/1000);setTimeout(()=>b.classList.remove('lit'),d)}
+function simPlay(){const g=SMG;if(!g)return;g.lock=true;g.pos=0;document.querySelectorAll('.simp').forEach(b=>b.disabled=true);$('#simlv').textContent=g.seq.length;
+  $('#simmsg').textContent='👀 '+gx('ركّز…','ركّزي…');const sp=Math.max(320,650-g.seq.length*25);
+  g.seq.forEach((k,j)=>setTimeout(()=>SMG===g&&simFlash(k,sp*.7),600+j*sp));
+  setTimeout(()=>{if(SMG!==g)return;g.lock=false;document.querySelectorAll('.simp').forEach(b=>b.disabled=false);$('#simmsg').textContent='👆 '+gx('دورك!','دورك!')},600+g.seq.length*sp)}
+function simNext(){SMG.seq.push(Math.floor(Math.random()*4));simPlay()}
+function simPress(i){const g=SMG;if(!g||g.lock)return;simFlash(i,250);
+  if(g.seq[g.pos]!==i){g.lock=true;const s=g.seq.length-1,best=funGet('simBest',0),nb=s>best;if(nb)funSet('simBest',s);tone('try');
+    setTimeout(()=>{if(s>0)confetti();funModal(`<div style="font-size:60px">🧠</div><h2>${s>=5?gx('ذاكرة قوية!','ذاكرة قوية!'):gx('محاولة حلوة!','محاولة حلوة!')}</h2><p>${gx('وصلت','وصلتِ')} <b>${nA(s,'جولة واحدة','جولتين','جولات','جولة')}</b>${nb&&s?' 🎉 أفضل نتيجة لك!':''}</p><div class="row" style="justify-content:center;gap:8px"><button class="pill g" data-fun="simgo">🔁 مرة ثانية</button><a class="pill" href="#fun" style="text-decoration:none">🎮 لعبة ثانية</a></div>`)},500);return}
+  g.pos++;if(g.pos===g.seq.length){g.lock=true;$('#simmsg').textContent='✅ '+gx('ممتاز!','ممتازة!');setTimeout(()=>SMG===g&&simNext(),900)}}
+
+/* ---------- ٥. لغز الصورة المنزلقة ---------- */
+var SL_PIC={owl:{bg:'#bfe6ff',br:'#8b5a2b',e1:'#c46a2b',e2:'#c46a2b',bd:'#ff9f45',by:'#ffe0b3',w1:'#e07a2b',w2:'#e07a2b',i1:'#fff',i2:'#fff',p1:'#1d2b4f',p2:'#1d2b4f',bk:'#ffd93d',f1:'#ffd93d',f2:'#ffd93d'},
+ house:{sky:'#bfe6ff',gr:'#6bcb77',sun:'#ffd93d',cl:'#fff',ch:'#8b5a2b',rf:'#ff4d4d',hs:'#ffe9a8',dr:'#8b5a2b',wn1:'#4d96ff',wn2:'#4d96ff'},
+ fish:{sea:'#4d96ff',sw1:'#22c07a',sw2:'#22c07a',tl:'#ff9f1c',fn:'#ff9f1c',fb:'#ffd93d',st:'none',ey:'#1d2b4f',b1:'#bfe6ff',b2:'#bfe6ff',b3:'#bfe6ff'},
+ flower:{bg:'#fff5d6',pot:'#c46a2b',stm:'#22c07a',lf1:'#6bcb77',lf2:'#6bcb77',pt0:'#ff5fa2',pt1:'#ff5fa2',pt2:'#ff5fa2',pt3:'#ff5fa2',pt4:'#ff5fa2',pt5:'#ff5fa2',ctr:'#ffd93d'},
+ car:{sky:'#bfe6ff',rd:'#8a94a8',ln1:'#fff',ln2:'#fff',ln3:'#fff',sun:'#ffd93d',top:'#ff4d4d',bdy:'#ff4d4d',w1:'#d9f1ff',w2:'#d9f1ff',lt:'#ffd93d',t1:'#1d2b4f',t2:'#1d2b4f',h1:'#d5dbe8',h2:'#d5dbe8'},
+ rocket:{sp:'#1d2b4f',pl:'#9c5cff',mn:'#fff5d6',s1:'#ffd93d',s2:'#ffd93d',fl:'#ff9f1c',fn1:'#ff4d4d',fn2:'#ff4d4d',bd:'#f1f3f8',nz:'#ff4d4d',wd:'#4d96ff'},
+ cat:{bg:'#ffe9f2',tl:'#ff9f1c',bd:'#ff9f1c',e1:'#ff9f1c',e2:'#ff9f1c',ei1:'#ffb3c7',ei2:'#ffb3c7',hd:'#ffb347',i1:'#22c07a',i2:'#22c07a',ns:'#ff5fa2',pw1:'#fff',pw2:'#fff'},
+ bfly:{bg:'#e3f9ec',w1:'#9c5cff',w2:'#9c5cff',w3:'#ff5fa2',w4:'#ff5fa2',d1:'#ffd93d',d2:'#ffd93d',d3:'#fff',d4:'#fff',bd:'#1d2b4f',hd:'#1d2b4f'},
+ tree:{sky:'#bfe6ff',gr:'#6bcb77',cl:'#fff',tr:'#8b5a2b',l1:'#22c07a',l2:'#22c07a',l3:'#22c07a',a1:'#ff4d4d',a2:'#ff4d4d',a3:'#ff4d4d',a4:'#ff4d4d',fw:'#ffd93d',fw2:'#ff5fa2'},
+ boat:{sky:'#ffe9a8',sea:'#4d96ff',sun:'#ff9f1c',b1:'none',mst:'#8b5a2b',sl1:'#fff',sl2:'#ff4d4d',fg:'#ffd93d',hl:'#8b5a2b',wv:'#2f6fdd'},
+ ice:{bg:'#ffe9f2',cn:'#e0a35a',cl:'none',s1:'#ff9fc0',s2:'#fff5d6',s3:'#8b5a2b',dr:'#ff5fa2',ch:'#ff4d4d',sp1:'#4d96ff',sp2:'#ffd93d',sp3:'#22c07a'},
+ castle:{sky:'#bfe6ff',gr:'#6bcb77',t1r:'#9c5cff',t2r:'#9c5cff',t1:'#d5dbe8',t2:'#d5dbe8',wl:'#f1f3f8',dr:'#8b5a2b',wn1:'#4d96ff',wn2:'#4d96ff',fg1:'#ff4d4d',fg2:'#ff4d4d'}};
+var SLG=null,SL_PK='owl',SL_N=3;
+function slUrl(k){const fill=SL_PIC[k];let svg=DRAW[k].svg.replace(/fill="none" /g,'').replace(/data-r="([a-z0-9]+)"/g,(m,r)=>`fill="${fill[r]||'#fff'}"`);
+  return "url('data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">${svg}</svg>`).replace(/'/g,'%27')+"')"}
+function funSlide(n){funStop();if(n)SL_N=n;const N=SL_N,tot=N*N;
+  let b=[...Array(tot).keys()];let e=tot-1,last=-1; // خلط بحركات صحيحة فيكون اللغز قابل للحل دائماً
+  for(let s=0;s<(N===3?80:200);s++){const nb=slNb(e,N).filter(x=>x!==last);const m=nb[Math.floor(Math.random()*nb.length)];[b[e],b[m]]=[b[m],b[e]];last=e;e=m}
+  if(b.every((v,i)=>v===i))return funSlide(N);
+  SLG={N,b,mv:0,num:SLG?SLG.num:false};slDraw()}
+function slPos(i,N){return `left:${(i%N)*100/N}%;top:${Math.floor(i/N)*100/N}%`}
+function slNb(i,N){const r=Math.floor(i/N),c=i%N,o=[];if(r>0)o.push(i-N);if(r<N-1)o.push(i+N);if(c>0)o.push(i-1);if(c<N-1)o.push(i+1);return o}
+function slDraw(){const g=SLG,N=g.N,url=slUrl(SL_PK);
+  app.innerHTML=funBack()+`<div class="card" style="text-align:center"><h2 style="margin:0 0 6px">🧩 لغز الصورة</h2>
+   <div class="clrpick">${Object.entries(DRAW).map(([k,v])=>`<button class="clrd${k===SL_PK?' on':''}" data-fun="slpic" data-k="${k}" aria-label="${v.t}">${v.ic}</button>`).join('')}</div>
+   <div class="memtop"><span>🔄 الحركات: <b id="slmv">${g.mv}</b></span><span class="row" style="gap:6px"><button class="pill${N===3?' g':''}" data-fun="slN" data-n="3">٣×٣</button><button class="pill${N===4?' g':''}" data-fun="slN" data-n="4">٤×٤</button></span></div>
+   <div class="slwrap"><div class="slbd${g.num?' num':''}" id="slbd" style="--n:${N}">${g.b.map((v,i)=>v===N*N-1?`<span class="slt emp" style="${slPos(i,N)}"></span>`:`<button class="slt" data-fun="slt" data-v="${v}" style="${slPos(i,N)};background-image:${url};background-position:${(v%N)*100/(N-1)}% ${Math.floor(v/N)*100/(N-1)}%" aria-label="قطعة ${v+1}"><em>${v+1}</em></button>`).join('')}</div>
+    <div class="slref" style="background-image:${url}" aria-label="الصورة كاملة"></div></div>
+   <div class="row" style="justify-content:center;gap:8px;margin-top:10px"><button class="pill" data-fun="slnum">🔢 ${g.num?'إخفاء الأرقام':'مساعدة بالأرقام'}</button><button class="pill" data-fun="slN" data-n="${N}">🔀 خلط جديد</button></div>
+   ${(()=>{const bs=funGet('slBest',{});return bs[N]?`<p class="tip">🏆 أفضل نتيجة (${N===3?'٣×٣':'٤×٤'}): ${nA(bs[N],'حركة واحدة','حركتين','حركات','حركة')}</p>`:''})()}</div>`}
+function slMove(v){const g=SLG;if(!g)return;const N=g.N,i=g.b.indexOf(v),e=g.b.indexOf(N*N-1);if(!slNb(e,N).includes(i))return;
+  [g.b[i],g.b[e]]=[g.b[e],g.b[i]];g.mv++;tap();
+  const t=document.querySelector(`.slt[data-v="${v}"]`),em=document.querySelector('.slt.emp');t.style.cssText=t.style.cssText.replace(/left:[^;]+;\s*top:[^;]+;/,slPos(e,N)+';');em.style.cssText=slPos(i,N);$('#slmv').textContent=g.mv;
+  if(g.b.every((x,k)=>x===k)){document.getElementById('slbd').classList.add('done');const L=N*N-1;em.className='slt';em.style.cssText=slPos(L,N)+`;background-image:${slUrl(SL_PK)};background-position:100% 100%`;const bs=funGet('slBest',{}),nb=!bs[N]||g.mv<bs[N];if(nb){bs[N]=g.mv;funSet('slBest',bs)}
+    setTimeout(()=>{confetti();tone('win');funModal(`<div style="font-size:60px">🧩</div><h2>${gx('عبقري!','عبقرية!')}</h2><p>${gx('رجّعت','رجّعتِ')} الصورة في <b>${nA(g.mv,'حركة واحدة','حركتين','حركات','حركة')}</b>${nb?' 🎉 أفضل نتيجة لك!':''}</p><div class="row" style="justify-content:center;gap:8px"><button class="pill g" data-fun="slN" data-n="${N}">🔀 لغز جديد</button>${N===3?'<button class="pill b" data-fun="slN" data-n="4">💪 جرّب ٤×٤</button>':''}<a class="pill" href="#fun" style="text-decoration:none">🎮 لعبة ثانية</a></div>`)},500)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fun]');if(!b)return;const a=b.dataset.fun;
+  if(a==='simgo'){document.querySelector('.modal')?.remove();if(!$('.simbox'))funSimon();SMG={seq:[],pos:0,lock:true};$('#simgo').style.visibility='hidden';simNext()}
+  else if(a==='simp')simPress(+b.dataset.i);
+  else if(a==='slt')slMove(+b.dataset.v);
+  else if(a==='slN')funSlide(+b.dataset.n);
+  else if(a==='slpic'){SL_PK=b.dataset.k;funSlide()}
+  else if(a==='slnum'){SLG.num=!SLG.num;slDraw()}});
+
+/* ---------- تذكير لالي بعد وقت اللعب ---------- */
+var FUN_REM=['يَا بَطَلُ، لَقَدْ لَعِبْتَ كَثِيرًا! هَيَّا نَتَعَلَّمُ شَيْئًا جَدِيدًا، وَبَعْدَهَا نَعُودُ لِلَّعِبِ.','يَا بَطَلَةُ، لَقَدْ لَعِبْتِي كَثِيرًا! هَيَّا نَتَعَلَّمُ شَيْئًا جَدِيدًا، وَبَعْدَهَا نَعُودُ لِلَّعِبِ.'];
+try{SPR_DUR.fun=13.48;CLIPS[FUN_REM[0]]=['fun',0,6.5];CLIPS[FUN_REM[1]]=['fun',6.8,6.68]}catch(e){}
+function funTime(v){try{if(v!=null){sessionStorage.setItem('huroofi-funT',String(v));return v}return +(sessionStorage.getItem('huroofi-funT')||0)}catch(e){return 0}}
+setInterval(()=>{if(!/^#fun/.test(location.hash)||document.hidden)return;const t=funTime()+5;funTime(t);
+  if(t>=FUN_MIN*60&&!document.querySelector('.modal')){funStop();funModal(`<div class="remowl">🦉</div><h2>${gx('يا بطل، لعبتَ كثيراً!','يا بطلة، لعبتِ كثيراً!')} 🎮</h2><p>يلا نتعلّم شيء جديد، وبعدها نعود للعب 😉</p>
+    <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="pill g" data-fun="remLearn" style="font-size:20px">📚 يلا نتعلّم</button><button class="pill" data-fun="remLater">⏰ دقيقتين بعد</button></div>`);
+    say(gx(FUN_REM[0],FUN_REM[1]))}},5000);
+
+/* ---------- الشريط السفلي: الدروس / الألعاب ---------- */
+(function(){const n=document.createElement('nav');n.className='tabbar';n.setAttribute('aria-label','التنقّل');
+  n.innerHTML=`<a href="#home" data-tab="learn"><span>📚</span>الدروس</a><a href="#fun" data-tab="fun"><span>🎮</span>الألعاب</a>`;document.body.appendChild(n)})();
+function updTabs(){const h=location.hash.slice(1)||'home',kid=ROLE==='kid'&&!document.body.classList.contains('choosing')&&h!=='name';
+  document.body.classList.toggle('hastabs',kid);document.querySelectorAll('.tabbar a').forEach(a=>{const on=(a.dataset.tab==='fun')===/^fun/.test(h);a.classList.toggle('on',on);a.setAttribute('aria-current',on?'page':'false')})}
 }
 </script>
 <script>
@@ -3684,5 +3958,80 @@ if(!/^(localhost|127\.)/.test(location.hostname)){
 }
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<style id="funcss">
+body.hastabs{padding-bottom:96px}
+.tabbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#ffc928;box-shadow:0 -4px 0 #e0a800;padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:10px;justify-content:center}
+body.hastabs .tabbar{display:flex}
+.tabbar a{flex:1;max-width:260px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:900;font-size:clamp(18px,4vw,22px);color:#7a4a00;background:rgba(255,255,255,.35);border-radius:20px;padding:10px 8px}
+.tabbar a span{font-size:1.35em}.tabbar a.on{background:#fff;color:#1d2b4f;box-shadow:0 4px 0 #e0a800}
+body.choosing .tabbar,body.tmode .tabbar{display:none!important}
+.funban{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#ff7a45,#ff5fa2);color:#fff;border-radius:28px;padding:16px 20px;margin:6px 0 16px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.funban h2{margin:0;color:#fff;font-size:clamp(26px,5vw,34px)}.funban p{margin:4px 0 0;font-weight:700;font-size:18px}
+.funowl{font-size:58px;animation:bob 1.6s ease-in-out infinite}
+.funlist{display:grid;gap:14px}
+.funcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:var(--c);color:#fff;text-decoration:none;border-radius:28px;padding:22px 14px;box-shadow:0 7px 0 rgba(0,0,0,.18);transition:transform .15s}
+.funcard:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.funcard .funic{font-size:64px;line-height:1.1}.funcard b{font-size:clamp(24px,5vw,30px)}.funcard small{font-size:17px;font-weight:700;opacity:.92}
+@media(min-width:700px){.funlist{grid-template-columns:repeat(3,1fr)}}
+.clrcard{text-align:center}
+.clrpick{display:flex;gap:8px;margin:0 -6px 10px;padding:4px 6px 8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.clrpick::-webkit-scrollbar{display:none}.clrpick .clrd{flex:0 0 auto;scroll-snap-align:start;width:56px;height:56px;font-size:30px}
+@media(min-width:700px){.clrpick{flex-wrap:wrap;justify-content:center;overflow:visible}}
+.clrd{font-size:34px;width:62px;height:62px;border-radius:18px;border:none;background:#f1f3f8;cursor:pointer}.clrd.on{background:#ffe9a8;box-shadow:0 0 0 3px #ffc928}
+.clrsvg{width:min(100%,460px);aspect-ratio:1;border-radius:22px;background:#fff;touch-action:manipulation}
+.clrsvg [data-r]{cursor:pointer;transition:fill .15s}
+.clrpal{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:460px;margin:12px auto 0}
+.clrc{aspect-ratio:1;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 0 2px #d5dbe8;cursor:pointer}.clrc.on{box-shadow:0 0 0 4px #1d2b4f;transform:scale(1.1)}
+.memtop,.poptop{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:22px;margin:0 4px 10px}
+.memgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px;margin:0 auto}
+.memc{position:relative;aspect-ratio:3/4;border:none;background:none;padding:0;cursor:pointer;perspective:600px}
+.memc span{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;backface-visibility:hidden;transition:transform .4s;font-size:clamp(34px,8vw,52px)}
+.memc .mf{background:#9c5cff;color:#fff;box-shadow:0 5px 0 #7a3fe0}.memc .mb{background:#fff;transform:rotateY(180deg);box-shadow:0 5px 0 #d5dbe8}
+.memc.fl .mf{transform:rotateY(180deg)}.memc.fl .mb{transform:rotateY(0)}
+.memc.ok .mb{background:#e3f9ec;box-shadow:0 5px 0 #22c07a}
+.poparea{position:relative;height:min(62vh,560px);border-radius:26px;overflow:hidden;background:linear-gradient(#bfe6ff,#e8f6ff);touch-action:manipulation}
+.popstart{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px}
+.pop-b{position:absolute;bottom:-160px;border:none;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 30%,#ffffffaa 0 12%,transparent 13%),var(--c);cursor:pointer;animation:popup linear forwards;padding:0}
+.pop-b::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:50px;background:#8a94a8}
+.pop-b i{font-style:normal;font-size:26px}
+.pop-b.bang{animation:none!important;transform:scale(1.5);opacity:0;transition:all .25s}
+@keyframes popup{from{transform:translateY(0)}to{transform:translateY(calc(-1 * min(62vh,560px) - 220px))}}
+.remowl{font-size:80px;animation:bob 1.4s ease-in-out infinite}
+.park{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(#8fd3ff 0,#c9ecff 46%,#9be08f 46%,#7fcf72 100%);padding:0 12px 18px;margin-top:4px;box-shadow:0 6px 0 rgba(0,0,0,.1)}
+.parksky{position:relative;height:200px}
+.ferris{position:absolute;left:-18px;top:58px;width:140px;opacity:.95}
+.ferris .whl{transform-origin:100px 90px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.parkttl{position:absolute;right:10px;top:14px;max-width:calc(100% - 20px);display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);border-radius:22px;padding:10px 14px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.parkttl h2{margin:0;font-size:clamp(20px,4.6vw,28px)}.parkttl p{margin:2px 0 0;font-weight:700}
+.parkttl .funowl{font-size:44px}
+.flag{position:absolute;font-size:30px}.f1{right:16%;bottom:6px}.f2{left:46%;bottom:0;font-size:46px}
+.booths{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 12px;position:relative;z-index:1}
+@media(min-width:700px){.booths{grid-template-columns:repeat(5,1fr)}.parksky{height:210px}.ferris{width:200px;left:10px}}
+.booth{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:#1d2b4f;background:#fffaf0;border-radius:0 0 22px 22px;padding:40px 8px 12px;margin-top:10px;box-shadow:0 6px 0 rgba(0,0,0,.15);cursor:pointer;transition:transform .15s}
+.booth:active{transform:translateY(4px)}
+.booth .awn{position:absolute;top:-10px;left:-6px;right:-6px;height:36px;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,var(--c) 0 20px,#fff 20px 40px);box-shadow:0 4px 0 rgba(0,0,0,.08);-webkit-mask:radial-gradient(circle at 10px 36px,transparent 9px,#000 10px) 0 0/20px 100%;mask:radial-gradient(circle at 10px 36px,transparent 9px,#000 10px) 0 0/20px 100%}
+.booth .bic{font-size:52px;line-height:1.15}
+.booth b{font-size:clamp(17px,4vw,20px);text-align:center}
+.bst{font-size:13px;letter-spacing:1px}.bst i{font-style:normal;filter:grayscale(1);opacity:.3}
+.booth.lk .bic,.booth.lk b{opacity:.55}
+.blk{font-size:13px;font-weight:800;background:#1d2b4f;color:#fff;border-radius:20px;padding:3px 10px;margin-top:2px}
+.parkgr{height:8px}
+.simmsg{font-weight:800;font-size:20px;min-height:30px}
+.simbox{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(88vw,380px);aspect-ratio:1;margin:8px auto}
+.simp{border:none;border-radius:28px;background:var(--c);opacity:.45;font-size:44px;color:rgba(255,255,255,.9);cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:opacity .1s,transform .1s}
+.simp:nth-child(1){border-top-right-radius:50%}.simp:nth-child(2){border-top-left-radius:50%}.simp:nth-child(3){border-bottom-right-radius:50%}.simp:nth-child(4){border-bottom-left-radius:50%}
+.simp.lit{opacity:1;transform:scale(1.05);box-shadow:0 0 28px var(--c)}
+.simp:disabled{cursor:default}
+.simc{position:absolute;inset:34%;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 0 #d5dbe8}
+.simc b{font-size:34px;line-height:1}.simc small{font-weight:700}
+.slwrap{display:flex;gap:12px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.slbd{position:relative;width:min(84vw,380px);aspect-ratio:1;background:#1d2b4f;border-radius:18px;overflow:hidden;touch-action:manipulation}
+.slt{position:absolute;width:calc(100% / var(--n));height:calc(100% / var(--n));border:2px solid #1d2b4f;border-radius:10px;background-size:calc(var(--n) * 100%);padding:0;cursor:pointer;transition:left .15s,top .15s}
+.slt.emp{background:transparent;border:none;cursor:default}
+.slt em{display:none;position:absolute;top:3px;right:5px;font-style:normal;font-weight:900;font-size:15px;background:rgba(255,255,255,.85);border-radius:8px;padding:0 6px}
+.slbd.num .slt em{display:block}
+.slbd.done .slt{border-color:transparent;border-radius:0}
+.slref{width:86px;aspect-ratio:1;border-radius:14px;background-size:cover;box-shadow:0 0 0 3px #fff,0 4px 10px rgba(0,0,0,.15)}
+</style>
 </body>
 </html>
