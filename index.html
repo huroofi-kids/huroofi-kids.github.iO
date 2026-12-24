@@ -2844,7 +2844,7 @@ function bdSetup(){const c=$('#bdc');if(!c)return;const ctx=c.getContext('2d');
   c.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];ev.forEach(x=>cur.p.push(pt(x)));bdDraw()});
   const end=()=>{cur=null};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
   const sz=()=>{const hd=document.querySelector('.top');if(hd)document.documentElement.style.setProperty('--hdr',(hd.offsetHeight+6)+'px');const t=c.getBoundingClientRect().top+scrollY;c.style.height=Math.max(260,innerHeight-t-10)+'px';fit()};
-  sz();const rs=()=>{if(!document.getElementById('bdc'))return removeEventListener('resize',rs);sz()};addEventListener('resize',rs)}
+  sz();setTimeout(()=>document.getElementById('bdc')&&sz(),400);const rs=()=>{if(!document.getElementById('bdc'))return removeEventListener('resize',rs);sz()};addEventListener('resize',rs)}
 function bdDraw(){const c=$('#bdc');if(!c)return;const ctx=c.getContext('2d'),d=devicePixelRatio||1,W=c.width/d,H=c.height/d;
   ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
   if(BD.bg==='lines'){const g=Math.max(70,H/5);ctx.strokeStyle='#cfe0f5';ctx.lineWidth=2;for(let y=g;y<H;y+=g){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}}
@@ -3966,7 +3966,7 @@ body.hastabs{padding-bottom:96px}
 body.hastabs .tabbar{display:flex}
 .tabbar a{flex:1;max-width:260px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:900;font-size:clamp(18px,4vw,22px);color:#7a4a00;background:rgba(255,255,255,.35);border-radius:20px;padding:10px 8px}
 .tabbar a span{font-size:1.35em}.tabbar a.on{background:#fff;color:#1d2b4f;box-shadow:0 4px 0 #e0a800}
-body.choosing .tabbar,body.tmode .tabbar{display:none!important}
+body.choosing .tabbar,body.tmode .tabbar,body.bdmode .tabbar{display:none!important}body.bdmode.hastabs{padding-bottom:0!important}
 body.hastabs{padding-bottom:72px}.tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));border-radius:22px;padding:5px;gap:5px;box-shadow:0 4px 0 #e0a800,0 6px 16px rgba(29,43,79,.18)}.tabbar a{flex:0 0 auto;font-size:16px;padding:7px 20px;border-radius:16px;gap:6px}.tabbar a span{font-size:1.2em}.tabbar a.on{box-shadow:none}
 @media(max-width:699px){.tabbar a{font-size:15px;padding:6px 18px}}
 .funban{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#ff7a45,#ff5fa2);color:#fff;border-radius:28px;padding:16px 20px;margin:6px 0 16px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
