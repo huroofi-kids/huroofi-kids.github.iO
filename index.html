@@ -3965,6 +3965,7 @@ body.hastabs .tabbar{display:flex}
 .tabbar a{flex:1;max-width:260px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:900;font-size:clamp(18px,4vw,22px);color:#7a4a00;background:rgba(255,255,255,.35);border-radius:20px;padding:10px 8px}
 .tabbar a span{font-size:1.35em}.tabbar a.on{background:#fff;color:#1d2b4f;box-shadow:0 4px 0 #e0a800}
 body.choosing .tabbar,body.tmode .tabbar{display:none!important}
+@media(min-width:700px),(max-height:560px){body.hastabs{padding-bottom:72px}.tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));border-radius:22px;padding:5px;gap:5px;box-shadow:0 4px 0 #e0a800,0 6px 16px rgba(29,43,79,.18)}.tabbar a{flex:0 0 auto;font-size:16px;padding:7px 20px;border-radius:16px;gap:6px}.tabbar a span{font-size:1.2em}.tabbar a.on{box-shadow:none}}
 .funban{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#ff7a45,#ff5fa2);color:#fff;border-radius:28px;padding:16px 20px;margin:6px 0 16px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
 .funban h2{margin:0;color:#fff;font-size:clamp(26px,5vw,34px)}.funban p{margin:4px 0 0;font-weight:700;font-size:18px}
 .funowl{font-size:58px;animation:bob 1.6s ease-in-out infinite}
