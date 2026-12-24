@@ -996,7 +996,9 @@ function paywall(kind){
   document.body.appendChild(m);
   m.addEventListener('click',e=>{if(e.target===m)m.remove()});
   m.querySelector('#pwf').addEventListener('submit',async e=>{e.preventDefault();const raw=m.querySelector('#pwc').value;let h='',hs='';try{h=await sha(raw);hs=await saleHash(raw)}catch(_){}
-    if(TEACH_CODES.includes(h)){SUB.teacher=true}else if(KID_CODES.includes(h)||SALE_CODES.has(hs)){SUB.kid=true;SUB.code=raw.trim().toUpperCase()}else{m.querySelector('#pwe').textContent='الكود غير صحيح، تأكد منه وحاول مرة أخرى';return}
+    if(TEACH_CODES.includes(h)){SUB.teacher=true}else if(KID_CODES.includes(h)||SALE_CODES.has(hs)){
+      if(SALE_CODES.has(hs)){const a=await devActivate(raw);if(a==='limit'){m.querySelector('#pwe').innerHTML='هذا الكود مفعّل على جهازين من قبل 📱📱<br>لو غيّرت جهازك، <a href="https://wa.me/'+CONTACT_WA+'?text='+encodeURIComponent('السلام عليكم، أبي أفعّل كود حروفي الجميلة على جهاز جديد: '+raw.trim().toUpperCase())+'" target="_blank" rel="noopener">تواصل معنا واتساب</a>';return}}
+      SUB.kid=true;SUB.code=raw.trim().toUpperCase()}else{m.querySelector('#pwe').textContent='الكود غير صحيح، تأكد منه وحاول مرة أخرى';return}
     saveSub();m.remove();tone('win');confetti();route()});
 }
 function freeNote(){return kidAll()?'':`<div class="freebar">🎁 النسخة المجانية: أول ${FREE_LETTERS} حروف <button class="paysm" data-act="pay">🔓 افتح كل شيء${LAUNCH_PRICE?' بـ'+LAUNCH_PRICE+' ريال':''}</button></div>`}
@@ -2746,6 +2748,8 @@ document.addEventListener('click',e=>{const p=e.target.closest('[data-act="payNo
 const ORD_KEY='huroofi-order-v1';
 const ordGet=()=>{try{return JSON.parse(localStorage.getItem(ORD_KEY)||'null')}catch(e){return null}};
 const ordSet=o=>{try{o?localStorage.setItem(ORD_KEY,JSON.stringify(o)):localStorage.removeItem(ORD_KEY)}catch(e){}};
+function devId(){try{let d=localStorage.getItem('huroofi-dev');if(!d){d=[...crypto.getRandomValues(new Uint8Array(10))].map(b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('huroofi-dev',d)}return d}catch(e){return 'nodev'+Date.now().toString(36)}}
+async function devActivate(code){try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),6000);const r=await fetch(PAY_API+'/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:String(code).trim(),dev:devId()}),signal:ctl.signal});clearTimeout(t);if(r.status===409)return 'limit';return 'ok'}catch(e){return 'ok'}}
 const enDig=t=>String(t).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
 function payModal(html){document.querySelector('.modal')?.remove();const m=document.createElement('div');m.className='modal';
   m.innerHTML=`<div class="card pw" role="dialog"><button class="pwx" data-act="closeModal" aria-label="إغلاق">✕</button>${html}</div>`;document.body.appendChild(m);return m}
@@ -2773,10 +2777,10 @@ function payForm(){
     }catch(x){er.textContent=(x&&x.message&&!/fetch|network|Load failed/i.test(x.message))?x.message:'تأكد من الاتصال بالإنترنت وحاول مرة أخرى';bt.disabled=false;bt.textContent='متابعة للدفع ←'}});
 }
 function payDone(code){
-  SUB.kid=true;SUB.code=code;saveSub();ordSet(null);try{tone('win');confetti()}catch(e){}
+  SUB.kid=true;SUB.code=code;saveSub();ordSet(null);devActivate(code);try{tone('win');confetti()}catch(e){}
   typeof track==='function'&&track('دفع-تم');
   const m=payModal(`<div style="font-size:60px">🎉</div><h2>تم الدفع وتفعّل كل شيء!</h2>
-   <p>هذا <b>كود التفعيل</b> الخاص بك، احفظه لو غيّرت الجهاز أو المتصفح:</p>
+   <p>هذا <b>كود التفعيل</b> الخاص بك، يعمل على <b>جهازين</b>. احفظه لتفعّل به جهازك الثاني:</p>
    <div class="pwprice" style="direction:ltr;font-size:26px;font-weight:800;letter-spacing:1px;user-select:all">${code}</div>
    <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="pill b" id="pdcp">📋 انسخ الكود</button><button class="pill g" data-act="closeModal">ابدأ اللعب ←</button></div>
    <p class="tip" style="margin-top:10px">صوّر الشاشة أو انسخ الكود واحفظه في مكان آمن 🔐</p>`);
@@ -2899,7 +2903,7 @@ function termsPage(){
    <ul><li>جزء من المحتوى مجاني للتجربة دون أي دفع.</li>
    <li>فتح المحتوى كاملاً بدفعة واحدة: <b>${PRICE} ريالاً</b>${LAUNCH_PRICE?`، وسعر الإطلاق الحالي <b>${LAUNCH_PRICE} ريالاً</b>`:''}. السعر شامل، ولا يوجد اشتراك متجدد أو خصم تلقائي.</li>
    <li>طرق الدفع: مدى، وApple Pay، وفيزا، وماستركارد، عبر بوابة دفع إلكتروني سعودية مرخّصة. لا يحفظ التطبيق أي بيانات بطاقات.</li>
-   <li>بعد الدفع يحصل العميل على <b>كود تفعيل رقمي</b> يُدخله في التطبيق فيُفتح المحتوى كاملاً على ذلك الجهاز مدى الحياة. لا يوجد منتج مادي ولا شحن.</li></ul>
+   <li>بعد الدفع يحصل العميل على <b>كود تفعيل رقمي</b> يُدخله في التطبيق فيُفتح المحتوى كاملاً مدى الحياة، ويعمل الكود الواحد على جهازين (مثل جوال وآيباد). لا يوجد منتج مادي ولا شحن.</li></ul>
    <h3>سياسة الاسترجاع</h3>
    <ul><li>يحق للعميل طلب استرداد المبلغ كاملاً خلال <b>${REFUND_DAYS} أيام</b> من تاريخ الشراء، بشرط <b>عدم استخدام كود التفعيل</b>.</li>
    <li>إذا ظهرت مشكلة تقنية تمنع عمل التطبيق ولم نستطع حلّها، يُسترد المبلغ كاملاً حتى بعد التفعيل.</li>
