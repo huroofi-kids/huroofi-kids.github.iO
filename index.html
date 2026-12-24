@@ -1022,7 +1022,7 @@ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function ac(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();return actx}
 const SPR_DUR={names:27.48,syl:70.03,words:105.69,phr:85.71,skl:285.44,iml:89.6,lal:78.89,nhw:593.48,spl:257.8}; // إذا كان ملف الصوت قديماً لا يطابق الكود، نستخدم صوت الجهاز بدل كلمة خاطئة
 const LOADP={};
-function loadOne(n,tries=3){if(SPR[n])return Promise.resolve(true);if(LOADP[n])return LOADP[n];LOADP[n]=(async()=>{for(let t=0;t<tries;t++){try{const c=ac();const r=await fetch('sound-'+n+'.mp3?v=68',{cache:t?'reload':'no-cache'});if(!r.ok)throw 0;const b=await r.arrayBuffer();const buf=await new Promise((ok,no)=>c.decodeAudioData(b,ok,no));if(Math.abs(buf.duration-SPR_DUR[n])>1.5){console.warn('stale sprite',n,buf.duration);continue}SPR[n]=buf;sprOk=true;return true}catch(e){await new Promise(r=>setTimeout(r,800))}}delete LOADP[n];return false})();return LOADP[n]}
+function loadOne(n,tries=3){if(SPR[n])return Promise.resolve(true);if(LOADP[n])return LOADP[n];LOADP[n]=(async()=>{for(let t=0;t<tries;t++){try{const c=ac();const r=await fetch('sound-'+n+'.mp3?v=69',{cache:t?'reload':'no-cache'});if(!r.ok)throw 0;const b=await r.arrayBuffer();const buf=await new Promise((ok,no)=>c.decodeAudioData(b,ok,no));if(Math.abs(buf.duration-SPR_DUR[n])>1.5){console.warn('stale sprite',n,buf.duration);continue}SPR[n]=buf;sprOk=true;return true}catch(e){await new Promise(r=>setTimeout(r,800))}}delete LOADP[n];return false})();return LOADP[n]}
 async function loadSprites(){for(const n of ['phr','lal','names','words','syl','skl','iml'])await loadOne(n);sprOk=Object.keys(SPR).length>0}
 loadSprites();
 /* فتح الصوت على الآيفون والآيباد: أي لمسة في الصفحة تشغّل مقطعاً صامتاً قصيراً فيُفتح الصوت */
@@ -4172,7 +4172,7 @@ STORY_DATA.truth={spr:'stru',L:['هَيَّا نَسْمَعُ قِصَّةَ ي
  'طَاخْ! انْكَسَرَ الكُوبُ!',
  'جَاءَتْ أُمُّهُ وَسَأَلَتْ: مَنْ كَسَرَ الكُوبَ؟ مَاذَا يَقُولُ يُوسُفُ؟',
  'أَنَا يَا أُمِّي، أَنَا آسِفٌ.',
- 'أَحْسَنْتَ يَا يُوسُفُ لِأَنَّكَ صَدَقْتَ! الصِّدْقُ يُحِبُّهُ اللهُ.',
+ 'أَحْسَنْتَ يَا يُوسُفُ، لِأَنَّكَ قُلْتَ الصِّدْقَ! وَالصِّدْقُ يُحِبُّهُ اللهُ.',
  'وَتَعَاوَنَ يُوسُفُ مَعَ أُمِّهِ فِي تَنْظِيفِ المَكَانِ. هَيَّا نُسَاعِدُهُمَا!',
  'سُؤَالٌ: إِذَا أَخْطَأْنَا، مَاذَا نَفْعَلُ؟ نَقُولُ الصِّدْقَ، أَمْ نَخْتَبِئُ؟',
  'أَحْسَنْتَ يَا بَطَلُ! حَصَلْتَ عَلَى مُلْصَقِ الصِّدْقِ.',
@@ -4188,7 +4188,7 @@ STORY_DATA.truth.sc=[
  {bg:`${CT_LIVING}<div class="ctsun2"></div>`,line:()=>KID&&KID.g==='g'?9:8,who:'la',end:1,cast:()=>`<div class="ctc la cthop" style="left:8%;bottom:30%">${CT_LA}</div><div class="ctc yu cthop2" style="right:8%;bottom:6%">${CT_YU}</div><span class="ctstk">💎<b>⭐</b></span>`}];
 try{SPR_DUR.sdua=67.6;[[0, 4.75], [5.61, 2.8], [61.69, 5.9], [14.72, 3.16], [18.34, 5.32], [24.23, 5.08], [29.74, 1.27], [31.34, 1.89], [33.79, 2.65], [36.82, 2.55], [39.99, 5.96], [46.45, 6.06], [52.99, 3.91], [57.33, 4.06]].forEach((c,i)=>{CLIPS[STORY_DATA.dua.L[i]]=['sdua',c[0],c[1]]})}catch(e){}
 try{SPR_DUR.ssal=46.52;[[0, 3.23], [4.11, 4.99], [10.11, 1.9], [12.4, 3.08], [15.93, 4.91], [21.46, 7.1], [29.17, 1.85], [31.58, 6.71], [38.87, 3.59], [42.77, 3.75]].forEach((c,i)=>{CLIPS[STORY_DATA.salam.L[i]]=['ssal',c[0],c[1]]})}catch(e){}
-try{SPR_DUR.stru=42.37;[[0, 3.06], [3.68, 4.35], [8.45, 2.2], [11.26, 4.62], [16.46, 2.19], [19.12, 4.21], [23.92, 4.77], [29.22, 5.42], [35.11, 3.3], [38.8, 3.62]].forEach((c,i)=>{CLIPS[STORY_DATA.truth.L[i]]=['stru',c[0],c[1]]})}catch(e){}
+try{SPR_DUR.stru=47.78;[[0, 3.06], [3.68, 4.35], [8.45, 2.2], [11.26, 4.62], [16.46, 2.19], [42.67, 5.1], [23.92, 4.77], [29.22, 5.42], [35.11, 3.3], [38.8, 3.62]].forEach((c,i)=>{CLIPS[STORY_DATA.truth.L[i]]=['stru',c[0],c[1]]})}catch(e){}
 var CT_CUR=STORY_DATA.food;
 function ctUse(id){const d=STORY_DATA[id]||STORY_DATA.food;CT_CUR=d;ST_L=d.L;CT_SC=d.sc}
 
