@@ -1022,7 +1022,7 @@ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function ac(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();return actx}
 const SPR_DUR={names:27.48,syl:70.03,words:105.69,phr:85.71,skl:285.44,iml:89.6,lal:78.89,nhw:593.48,spl:257.8}; // إذا كان ملف الصوت قديماً لا يطابق الكود، نستخدم صوت الجهاز بدل كلمة خاطئة
 const LOADP={};
-function loadOne(n,tries=3){if(SPR[n])return Promise.resolve(true);if(LOADP[n])return LOADP[n];LOADP[n]=(async()=>{for(let t=0;t<tries;t++){try{const c=ac();const r=await fetch('sound-'+n+'.mp3?v=67',{cache:t?'reload':'no-cache'});if(!r.ok)throw 0;const b=await r.arrayBuffer();const buf=await new Promise((ok,no)=>c.decodeAudioData(b,ok,no));if(Math.abs(buf.duration-SPR_DUR[n])>1.5){console.warn('stale sprite',n,buf.duration);continue}SPR[n]=buf;sprOk=true;return true}catch(e){await new Promise(r=>setTimeout(r,800))}}delete LOADP[n];return false})();return LOADP[n]}
+function loadOne(n,tries=3){if(SPR[n])return Promise.resolve(true);if(LOADP[n])return LOADP[n];LOADP[n]=(async()=>{for(let t=0;t<tries;t++){try{const c=ac();const r=await fetch('sound-'+n+'.mp3?v=68',{cache:t?'reload':'no-cache'});if(!r.ok)throw 0;const b=await r.arrayBuffer();const buf=await new Promise((ok,no)=>c.decodeAudioData(b,ok,no));if(Math.abs(buf.duration-SPR_DUR[n])>1.5){console.warn('stale sprite',n,buf.duration);continue}SPR[n]=buf;sprOk=true;return true}catch(e){await new Promise(r=>setTimeout(r,800))}}delete LOADP[n];return false})();return LOADP[n]}
 async function loadSprites(){for(const n of ['phr','lal','names','words','syl','skl','iml'])await loadOne(n);sprOk=Object.keys(SPR).length>0}
 loadSprites();
 /* فتح الصوت على الآيفون والآيباد: أي لمسة في الصفحة تشغّل مقطعاً صامتاً قصيراً فيُفتح الصوت */
@@ -3835,7 +3835,7 @@ function popStart(){funStop();const ar=$('#poparea'),st=$('#popst');if(!ar)retur
     funModal(`<div style="font-size:60px">🎈</div><h2>${gx('رائع!','رائعة!')}</h2><p>${gx('فقّعت','فقّعتِ')} <b>${nA(s,'بالون واحد','بالونين','بالونات','بالون')}</b>${nb&&s?' 🎉 أفضل نتيجة لك!':''}</p><div class="row" style="justify-content:center;gap:8px"><button class="pill g" data-fun="popagain">🔁 مرة ثانية</button><a class="pill" href="#fun" style="text-decoration:none">🎮 لعبة ثانية</a></div>`)}},1000)}
 function funModal(html){document.querySelector('.modal')?.remove();const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card pw" role="dialog">${html}</div>`;document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.closest('a,[data-fun]'))m.remove()})}
 
-function funRoute(h){funStop();if(h==='fun')return funHub();const k=h.slice(4);if(!FUN.some(g=>g.id===k)||!funFree(k))return funHub();typeof track==='function'&&track('ترفيه-'+k);({color:funColor,mem:()=>funMem(),pop:funPop,simon:funSimon,slide:()=>funSlide()})[k]()}
+function funRoute(h){if(typeof FUN==='undefined'||!FUN){setTimeout(route,0);return}funStop();if(h==='fun')return funHub();const k=h.slice(4);if(!FUN.some(g=>g.id===k)||!funFree(k))return funHub();typeof track==='function'&&track('ترفيه-'+k);({color:funColor,mem:()=>funMem(),pop:funPop,simon:funSimon,slide:()=>funSlide()})[k]()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fun]');if(!b)return;const a=b.dataset.fun;
   if(a==='draw'){CLR.d=b.dataset.k;funColor();tap()}
   else if(a==='col'){CLR.c=b.dataset.c;document.querySelectorAll('.clrc').forEach(x=>x.classList.toggle('on',x===b));tap()}
@@ -3965,12 +3965,12 @@ var ST_L=['مَرْحَبًا يَا أَصْدِقَاءُ! أَنَا لَال
 'أَحْسَنْتَ يَا بَطَلُ! حَصَلْتَ عَلَى مُلْصَقِ آدَابِ الطَّعَامِ.',
 'أَحْسَنْتِي يَا بَطَلَةُ! حَصَلْتِي عَلَى مُلْصَقِ آدَابِ الطَّعَامِ.'];
 try{SPR_DUR.sto=75.07;ST_L.forEach((t,i)=>{CLIPS[t]=['sto',[0.0, 9.8, 15.84, 20.14, 22.1, 28.58, 35.25, 41.23, 44.72, 51.53, 57.42, 63.16, 64.64, 66.77, 71.08][i],[8.7, 5.05, 3.58, 1.02, 5.75, 5.92, 5.27, 3.18, 6.1, 5.2, 5.2, 1.06, 1.51, 3.8, 4.0][i]]})}catch(e){}
-var ST_SHOW=i=>i===14?'أَحْسَنْتِ يَا بَطَلَةُ! حَصَلْتِ عَلَى مُلْصَقِ آدَابِ الطَّعَامِ.':ST_L[i]; // الكتابة على الشاشة بالفصحى
+var ST_SHOW=i=>(typeof CT_CUR!=='undefined'&&CT_CUR&&CT_CUR.show&&CT_CUR.show[i])||ST_L[i]; // الكتابة على الشاشة بالفصحى
 var STORIES=[
  {id:'food',ic:'🍽️',t:'آداب الطعام',c:'#ff9f1c',free:true},
- {id:'dua',ic:'🤲',t:'أدعية يومي',c:'#22c07a',soon:true},
- {id:'salam',ic:'👋',t:'السلام',c:'#4d96ff',soon:true},
- {id:'truth',ic:'💎',t:'الصدق',c:'#9c5cff',soon:true}];
+ {id:'dua',ic:'🤲',t:'أدعية يومي',c:'#22c07a'},
+ {id:'salam',ic:'👋',t:'السلام',c:'#4d96ff'},
+ {id:'truth',ic:'💎',t:'الصدق',c:'#9c5cff'}];
 var stGot=()=>{try{return JSON.parse(localStorage.getItem('huroofi-story'))||{}}catch(e){return {}}};
 var STG=null;
 function storyHub(){const got=stGot();
@@ -3999,9 +3999,9 @@ var ST_FOOD=[
   ch:[{h:'🤲<small>بِسْمِ اللهِ</small>',ok:1},{h:'🌙<small>تُصْبِحُ عَلَى خَيْرٍ</small>'}]},
  {bg:'#fff0f6',end:1,t:()=>KID&&KID.g==='g'?14:13,art:()=>`<span class="stowl stbig">🦉</span><span class="ststicker">🍽️</span><span class="stfx s1">🎉</span><span class="stfx s2">⭐</span>`}];
 
-function storyPlay(id){if(id!=='food'){location.hash='story';return}
+function storyPlay(id){if(!STORY_DATA[id]){location.hash='story';return}
   const st=STORIES.find(s=>s.id===id);if(!st.free&&!kidAll()){location.hash='story';return}
-  STG=null;ctPlay()}
+  STG=null;ctPlay(id)}
 function stFanfare(){if(muted)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const x=actx,t0=x.currentTime;
   for(let i=0;i<10;i++){const o=x.createOscillator(),g=x.createGain();o.type='square';o.frequency.value=110+i*6;const t=t0+i*.07;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g).connect(x.destination);o.start(t);o.stop(t+.07)}
   [523,659,784,1047].forEach((f,i)=>{const o=x.createOscillator(),g=x.createGain();o.type='triangle';o.frequency.value=f;const t=t0+.8+i*.13;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+(i===3?.7:.25));o.connect(g).connect(x.destination);o.start(t);o.stop(t+.8)})}catch(e){}}
@@ -4029,7 +4029,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!
   else if(a==='hand'&&!g.ok){if(b.dataset.ok){b.classList.add('ok');$('.stsp2')?.classList.add('fly');tone('good');say(ST_L[11]);stDone()}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500);$('.sthand.rt')?.classList.add('glow2');tone('try');say(ST_L[12])}}
   else if(a==='pl'&&!g.ok){if(b.dataset.ok){b.classList.add('ok');tone('good');say(ST_L[11]);stDone()}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500);tone('try');say(ST_L[12])}}
   else if(a==='ch'&&!g.ok){const c=s.ch[+b.dataset.k];if(c.ok){b.classList.add('ok');tone('good');say(ST_L[11]);stDone()}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500);tone('try');say(ST_L[12])}}});
-function storyRoute(h){STG=null;if(h==='story')return storyHub();storyPlay(h.slice(6))}
+function storyRoute(h){if(typeof CT_SC==='undefined'||!CT_SC||!STORIES){setTimeout(route,0);return}STG=null;if(h==='story')return storyHub();storyPlay(h.slice(6))}
 
 
 /* ============ وضع الكرتون (تجربة) ============ */
@@ -4072,12 +4072,13 @@ var CT_SC=[
  {bg:`<div class="ctsoft b"></div>`,line:10,who:'la',act:'ch',cast:()=>`<div class="ctc la" style="left:50%;margin-left:min(-14vw,-12vh);top:24%">${CT_LA}</div><div class="ctchs"><button class="ctch" data-ct="ch" data-ok="1">🤲<small>بِسْمِ اللهِ</small></button><button class="ctch" data-ct="ch">🌙<small>تُصْبِحُ عَلَى خَيْرٍ</small></button></div>`},
  {bg:`${CT_KITCHEN}<div class="ctsun2"></div>`,line:()=>KID&&KID.g==='g'?14:13,who:'la',end:1,cast:()=>`<div class="ctc la cthop" style="left:8%;bottom:30%">${CT_LA}</div><div class="ctc yu cthop2" style="right:8%;bottom:6%">${CT_YU}</div><span class="ctstk">🍽️<b>⭐</b></span>`}];
 var ctL=s=>typeof s.line==='function'?s.line():s.line;
-function ctPlay(id){try{loadOne('sto')}catch(e){}CTG={i:0,done:false,id:id||'food'};typeof track==='function'&&track('قصة-'+CTG.id);ctScene()}
+function ctPlay(id){ctUse(id||'food');try{loadOne(CT_CUR.spr)}catch(e){}CTG={i:0,done:false,id:id||'food'};typeof track==='function'&&track('قصة-'+CTG.id);ctScene()}
 function ctScene(){const g=CTG,s=CT_SC[g.i],L=ctL(s);g.done=false;clearTimeout(g.nag);
   app.innerHTML=`<div class="ctstage" id="ctst">${s.bg}${s.cast()}
    <div class="ctbub ${s.who}" id="ctbub"><p id="ctcap">${ST_SHOW(L)}</p></div>
    <div class="ctprog"><i style="width:${Math.round(g.i/(CT_SC.length-1)*100)}%"></i></div>
    <a class="ctx" href="#story" aria-label="خروج">✖</a><button class="ctre" data-ct="re" aria-label="أعد">🔊</button>
+   ${s.btn?`<button class="ctbig${s.btnL?' bl':''}" data-ct="${s.act}" aria-label="اضغط">${s.btn.replace(/^([^<]+)/,'<b>$1</b>')}<i>👆</i></button>`:''}
    ${s.end?`<div class="ctendb" hidden><button class="pill g" data-ct="again">🔁 القصة من جديد</button><a class="pill b" href="#story" style="text-decoration:none">📖 القصص</a></div>`:''}</div>`;
   if(s.end){const gt=stGot();gt[g.id]=1;try{localStorage.setItem('huroofi-story',JSON.stringify(gt))}catch(e){}setTimeout(()=>{confetti();tone('win')},400);typeof track==='function'&&track('قصة-انتهت-'+g.id)}
   const st=$('#ctst');setTimeout(()=>{if(CTG===g&&CT_SC[g.i]===s)ctSay(s.who,L,()=>{if(CTG!==g||CT_SC[g.i]!==s)return;
@@ -4089,8 +4090,8 @@ function ctSay(who,L,done){const el=document.querySelector('.ctc.'+who);el&&el.c
   setTimeout(fin,1800+ST_L[L].length*95);say(ST_L[L],fin)}
 function ctAuto(g,s){setTimeout(()=>{if(CTG===g&&CT_SC[g.i]===s&&g.i<CT_SC.length-1){g.i++;ctScene()}},1300)}
 function ctNag(g,s){g.nag=setTimeout(()=>{if(CTG!==g||CT_SC[g.i]!==s||g.done)return;$('#ctst')?.classList.add('nag');ctSay(s.who,ctL(s),()=>ctNag(g,s))},10000)}
-function ctOk(g,s,b){g.done=true;clearTimeout(g.nag);const st=$('#ctst');st.classList.remove('waiting','nag');b&&b.classList.add('ok');tone('good');ctBurst(b);ctSay(s.who,11,()=>ctAuto(g,s))}
-function ctNo(b){b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500);tone('try');const s=CT_SC[CTG.i];ctSay(s.who,12)}
+function ctOk(g,s,b){g.done=true;clearTimeout(g.nag);const st=$('#ctst');st.classList.remove('waiting','nag');b&&b.classList.add('ok');tone('good');ctBurst(b);ctSay(s.who,ST_L.indexOf(OK_T),()=>{if(s.after!=null){const w=s.afterWho||'yu';$('#ctbub').className='ctbub '+w+' show';$('#ctcap').textContent=ST_SHOW(s.after);ctSay(w,s.after,()=>ctAuto(g,s))}else ctAuto(g,s)})}
+function ctNo(b){b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500);tone('try');const s=CT_SC[CTG.i];ctSay(s.who,ST_L.indexOf(NO_T))}
 function ctBurst(b){if(!b)return;const r=b.getBoundingClientRect(),st=$('#ctst');for(let i=0;i<10;i++){const x=document.createElement('span');x.className='ctspark';x.textContent=['✨','⭐','🌟'][i%3];const a=i/10*Math.PI*2;x.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;--dx:${Math.cos(a)*110}px;--dy:${Math.sin(a)*110}px`;st.appendChild(x);setTimeout(()=>x.remove(),900)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b||!CTG)return;const g=CTG,s=CT_SC[g.i],a=b.dataset.ct;
   if(a==='re')ctSay(s.who,s.showL&&g.done?s.sayL:ctL(s));
@@ -4098,9 +4099,98 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!
   else if(g.done)return;
   else if(a==='tap'){b.classList.add('on');const st=$('#ctst');st.classList.add('wet');for(let i=0;i<10;i++){const x=document.createElement('span');x.className='ctbb';x.textContent='🫧';x.style.cssText=`left:${46+Math.random()*22}%;animation-delay:${.3+i*.18}s`;st.appendChild(x)}
     document.querySelector('.ctc.yu')?.classList.add('wash');setTimeout(()=>ctOk(g,s,null),900);g.done=true}
-  else if(a==='say'){g.done=true;clearTimeout(g.nag);$('#ctst').classList.remove('waiting','nag');b.classList.add('ok');ctBurst(b);tone('good');if(s.showL)$('#ctcap').textContent=ST_L[s.showL];
-    $('#ctbub').className='ctbub yu show';ctSay('yu',s.sayL,()=>ctAuto(g,s))}
+  else if(a==='say'){g.done=true;clearTimeout(g.nag);$('#ctst').classList.remove('waiting','nag');b.classList.add('ok');ctBurst(b);tone('good');$('#ctcap').textContent=ST_SHOW(s.sayL);
+    const sw=s.sayWho||'yu';$('#ctbub').className='ctbub '+sw+' show';ctSay(sw,s.sayL,()=>ctAuto(g,s))}
+  else if(a==='fx'){g.done=true;clearTimeout(g.nag);$('#ctst').classList.remove('waiting','nag');b.classList.add('ok');ctBurst(b);tone('good');s.fx($('#ctst'));if(s.fxL!=null)setTimeout(()=>{if(CTG!==g)return;$('#ctcap').textContent=ST_SHOW(s.fxL);ctSay(s.who,s.fxL,()=>ctAuto(g,s))},700);else setTimeout(()=>CTG===g&&ctOk(g,s,null),800)}
   else if(a==='hand'||a==='pl'||a==='ch'){if(b.dataset.ok){if(a==='hand')$('.ctspoon')?.classList.add('fly');ctOk(g,s,b)}else{ctNo(b);if(a==='hand')$('.cthand.rt')?.classList.add('glow2')}}});
+
+
+/* ============ قصص إضافية: أدعية يومي، السلام، الصدق ============ */
+var CT_FR=CT_YU.replace(/#3b2a1e/g,'#141414').replace(/#f2c196/g,'#d9a06a').replace('fill="#fff" stroke="#1d2b4f" stroke-width="5" stroke-linejoin="round"/>','fill="#cfe7ff" stroke="#1d2b4f" stroke-width="5" stroke-linejoin="round"/>');
+var CT_MO=`<svg viewBox="0 0 200 300" aria-hidden="true"><g class="ctbody"><path d="M45 175 Q100 150 155 175 L172 292 L28 292Z" fill="#9c5cff" stroke="#1d2b4f" stroke-width="5" stroke-linejoin="round"/></g>
+ <g class="cthead"><path d="M28 120 Q24 24 100 22 Q176 24 172 120 Q170 178 100 182 Q30 178 28 120Z" fill="#ff8fb8" stroke="#1d2b4f" stroke-width="5"/>
+ <ellipse cx="100" cy="108" rx="50" ry="56" fill="#f2c196" stroke="#1d2b4f" stroke-width="4"/>
+ <g class="cteye"><ellipse cx="80" cy="104" rx="8" ry="10" fill="#1d2b4f"/><ellipse cx="120" cy="104" rx="8" ry="10" fill="#1d2b4f"/><circle cx="83" cy="100" r="3" fill="#fff"/><circle cx="123" cy="100" r="3" fill="#fff"/></g>
+ <ellipse cx="68" cy="124" rx="9" ry="5" fill="#ff9fb0" opacity=".7"/><ellipse cx="132" cy="124" rx="9" ry="5" fill="#ff9fb0" opacity=".7"/>
+ <path class="ctsmile" d="M86 130 Q100 142 114 130" fill="none" stroke="#1d2b4f" stroke-width="5" stroke-linecap="round"/>
+ <ellipse class="ctmouth" cx="100" cy="134" rx="10" ry="8" fill="#8a2b2b" stroke="#1d2b4f" stroke-width="4"/></g></svg>`;
+var CT_BED=(night)=>`<div class="ctwall${night?' nt':''}"></div><div class="ctwin${night?' nt':''}"><span>${night?'🌙':'☀️'}</span></div>${night?'<span class="ctstar s1">✨</span><span class="ctstar s2">⭐</span><span class="ctstar s3">✨</span>':''}<div class="ctfloor"></div><div class="ctbed"><div class="ctpillow"></div></div>`;
+var CT_DOOR=`<div class="ctwall"></div><div class="ctfloor"></div><div class="ctdoor"><i></i></div><span class="ctplant">🪴</span>`;
+var CT_YARD=`<div class="ctsky"></div><div class="ctgrass"></div><span class="ctschool">🏫</span><span class="cttree">🌳</span><span class="ctcloud c1">☁️</span><span class="ctcloud c2">☁️</span>`;
+var CT_LIVING=`<div class="ctwall"></div><div class="ctwin"><span>☀️</span></div><div class="ctfloor"></div><div class="ctsofa"></div><div class="ctlowtbl"></div>`;
+var STORY_DATA={food:{L:ST_L,sc:CT_SC,spr:'sto',show:{14:'أَحْسَنْتِ يَا بَطَلَةُ! حَصَلْتِ عَلَى مُلْصَقِ آدَابِ الطَّعَامِ.'}}};
+var OK_T='مُمْتَازٌ!',NO_T='لِنُحَاوِلْ مَرَّةً أُخْرَى.';
+/* ١. أدعية يومي */
+STORY_DATA.dua={spr:'sdua',L:['صَبَاحُ الخَيْرِ يَا أَصْدِقَاءُ! هَيَّا نَتَعَلَّمُ مَعَ يُوسُفَ أَدْعِيَةَ يَوْمِهِ!',
+ 'اسْتَيْقَظَ يُوسُفُ مِنْ نَوْمِهِ، وَقَالَ:',
+ 'الحَمْدُ للهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ.',
+ 'وَعِنْدَ خُرُوجِهِ مِنَ البَيْتِ إِلَى المَدْرَسَةِ، يَقُولُ:',
+ 'بِسْمِ اللهِ، تَوَكَّلْتُ عَلَى اللهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ.',
+ 'وَعِنْدَمَا يَرْجِعُ إِلَى البَيْتِ، يَقُولُ: بِسْمِ اللهِ، وَيُسَلِّمُ عَلَى أَهْلِهِ.',
+ 'السَّلَامُ عَلَيْكُمْ!',
+ 'وَعَلَيْكُمُ السَّلَامُ يَا يُوسُفُ!',
+ 'وَفِي اللَّيْلِ، قَبْلَ أَنْ يَنَامَ، يَقُولُ:',
+ 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.',
+ 'سُؤَالٌ: مَاذَا نَقُولُ عِنْدَمَا نَسْتَيْقِظُ؟ الحَمْدُ للهِ، أَمْ تُصْبِحُ عَلَى خَيْرٍ؟',
+ 'سُؤَالٌ: مَاذَا نَقُولُ عِنْدَ دُخُولِ البَيْتِ؟ السَّلَامُ عَلَيْكُمْ، أَمْ نَدْخُلُ بِصَمْتٍ؟',
+ 'أَحْسَنْتَ يَا بَطَلُ! حَصَلْتَ عَلَى مُلْصَقِ أَدْعِيَةِ يَوْمِي.',
+ 'أَحْسَنْتِي يَا بَطَلَةُ! حَصَلْتِي عَلَى مُلْصَقِ أَدْعِيَةِ يَوْمِي.',OK_T,NO_T],
+ show:{13:'أَحْسَنْتِ يَا بَطَلَةُ! حَصَلْتِ عَلَى مُلْصَقِ أَدْعِيَةِ يَوْمِي.'}};
+STORY_DATA.dua.sc=[
+ {bg:CT_BED(0),line:0,who:'la',cast:()=>`<div class="ctc la in-fly" style="left:8%;bottom:48%">${CT_LA}</div><div class="ctc yu inbed" style="right:16%;bottom:16%">${CT_YU}</div><div class="ctblanket"></div><span class="ctzz">💤</span>`},
+ {bg:CT_BED(0),line:1,who:'la',act:'say',sayL:2,btnL:1,btn:'☀️🤲<small>الحَمْدُ للهِ</small>',cast:()=>`<div class="ctc la" style="left:5%;bottom:50%">${CT_LA}</div><div class="ctc yu wake" style="right:16%;bottom:16%">${CT_YU}</div><div class="ctblanket down"></div>`},
+ {bg:CT_DOOR,line:3,who:'la',act:'say',sayL:4,btn:'🚪🤲<small>بِسْمِ اللهِ</small>',cast:()=>`<div class="ctc la" style="left:5%;bottom:52%">${CT_LA}</div><div class="ctc yu" style="left:38%;bottom:10%">${CT_YU}</div><span class="ctbag">🎒</span>`},
+ {bg:CT_DOOR,line:5,who:'la',act:'say',sayL:6,btn:'👋<small>السَّلَامُ عَلَيْكُمْ</small>',cast:()=>`<div class="ctc yu in-walk" style="left:30%;bottom:10%">${CT_YU}</div><div class="ctc mo" style="right:4%;bottom:10%">${CT_MO}</div><div class="ctc la" style="left:4%;bottom:56%">${CT_LA}</div>`},
+ {bg:CT_DOOR,line:7,who:'mo',cast:()=>`<div class="ctc yu" style="left:30%;bottom:10%">${CT_YU}</div><div class="ctc mo hop1" style="right:4%;bottom:10%">${CT_MO}</div><span class="ctheart">💗</span>`},
+ {bg:CT_BED(1),line:8,who:'la',act:'say',sayL:9,btnL:1,btn:'🌙🤲<small>بِاسْمِكَ اللَّهُمَّ</small>',cast:()=>`<div class="ctc la" style="left:5%;bottom:50%">${CT_LA}</div><div class="ctc yu inbed" style="right:16%;bottom:16%">${CT_YU}</div><div class="ctblanket"></div>`},
+ {bg:`<div class="ctsoft b"></div>`,line:10,who:'la',act:'ch',cast:()=>`<div class="ctc la" style="left:50%;margin-left:min(-14vw,-12vh);top:24%">${CT_LA}</div><div class="ctchs"><button class="ctch" data-ct="ch" data-ok="1">☀️🤲<small>الحَمْدُ للهِ</small></button><button class="ctch" data-ct="ch">🌙<small>تُصْبِحُ عَلَى خَيْرٍ</small></button></div>`},
+ {bg:`<div class="ctsoft b"></div>`,line:11,who:'la',act:'ch',cast:()=>`<div class="ctc la" style="left:50%;margin-left:min(-14vw,-12vh);top:24%">${CT_LA}</div><div class="ctchs"><button class="ctch" data-ct="ch" data-ok="1">👋<small>السَّلَامُ عَلَيْكُمْ</small></button><button class="ctch" data-ct="ch">🤐<small>نَدْخُلُ بِصَمْتٍ</small></button></div>`},
+ {bg:`${CT_KITCHEN}<div class="ctsun2"></div>`,line:()=>KID&&KID.g==='g'?13:12,who:'la',end:1,cast:()=>`<div class="ctc la cthop" style="left:8%;bottom:30%">${CT_LA}</div><div class="ctc yu cthop2" style="right:8%;bottom:6%">${CT_YU}</div><span class="ctstk">🤲<b>⭐</b></span>`}];
+/* ٢. السلام */
+STORY_DATA.salam={spr:'ssal',L:['هَيَّا نَتَعَلَّمُ مَعَ يُوسُفَ آدَابَ السَّلَامِ!',
+ 'ذَهَبَ يُوسُفُ إِلَى المَدْرَسَةِ، فَرَأَى صَدِيقَهُ سَالِمًا. مَاذَا يَقُولُ لَهُ؟',
+ 'السَّلَامُ عَلَيْكُمْ يَا سَالِمُ!',
+ 'وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ يَا يُوسُفُ!',
+ 'وَنُسَلِّمُ عَلَى أَصْدِقَائِنَا بِابْتِسَامَةٍ، وَنُصَافِحُهُمْ. هَيَّا نُصَافِحُ!',
+ 'وَالصَّغِيرُ يُسَلِّمُ عَلَى الكَبِيرِ. رَأَى يُوسُفُ جَدَّهُ، فَمَنْ يُسَلِّمُ أَوَّلًا؟ يُوسُفُ، أَمِ الجَدُّ؟',
+ 'السَّلَامُ عَلَيْكُمْ يَا جَدِّي!',
+ 'سُؤَالٌ: بِمَاذَا نَرُدُّ عَلَى مَنْ قَالَ: السَّلَامُ عَلَيْكُمْ؟ وَعَلَيْكُمُ السَّلَامُ، أَمْ صَبَاحُ الخَيْرِ؟',
+ 'أَحْسَنْتَ يَا بَطَلُ! حَصَلْتَ عَلَى مُلْصَقِ السَّلَامِ.',
+ 'أَحْسَنْتِي يَا بَطَلَةُ! حَصَلْتِي عَلَى مُلْصَقِ السَّلَامِ.',OK_T,NO_T],
+ show:{9:'أَحْسَنْتِ يَا بَطَلَةُ! حَصَلْتِ عَلَى مُلْصَقِ السَّلَامِ.'}};
+STORY_DATA.salam.sc=[
+ {bg:CT_YARD,line:0,who:'la',cast:()=>`<div class="ctc la in-fly" style="left:10%;bottom:46%">${CT_LA}</div><div class="ctc yu in-walk" style="right:10%;bottom:6%">${CT_YU}</div>`},
+ {bg:CT_YARD,line:1,who:'la',act:'say',sayL:2,btn:'👋<small>السَّلَامُ عَلَيْكُمْ</small>',cast:()=>`<div class="ctc la" style="left:4%;bottom:56%">${CT_LA}</div><div class="ctc yu" style="left:6%;bottom:6%">${CT_YU}</div><div class="ctc fr in-walk" style="right:6%;bottom:6%">${CT_FR}</div>`},
+ {bg:CT_YARD,line:3,who:'fr',cast:()=>`<div class="ctc yu" style="left:6%;bottom:6%">${CT_YU}</div><div class="ctc fr hop1" style="right:6%;bottom:6%">${CT_FR}</div><span class="ctheart">😊</span>`},
+ {bg:CT_YARD,line:4,who:'la',act:'fx',btn:'🤝<small>نُصَافِحُ</small>',fx:st=>{st.querySelector('.ctc.yu')?.classList.add('mvR');st.querySelector('.ctc.fr')?.classList.add('mvL');const h=document.createElement('span');h.className='cthand2';h.textContent='🤝';st.appendChild(h)},cast:()=>`<div class="ctc la" style="left:4%;bottom:56%">${CT_LA}</div><div class="ctc yu" style="left:6%;bottom:6%">${CT_YU}</div><div class="ctc fr" style="right:6%;bottom:6%">${CT_FR}</div>`},
+ {bg:CT_YARD,line:5,who:'la',act:'ch',after:6,cast:()=>`<div class="ctc la" style="left:4%;top:30%">${CT_LA}</div><span class="ctbench"></span><span class="ctgp">👴</span><div class="ctchs"><button class="ctch" data-ct="ch" data-ok="1">👦<small>يُوسُفُ (الصَّغِيرُ)</small></button><button class="ctch" data-ct="ch">👴<small>الجَدُّ (الكَبِيرُ)</small></button></div>`},
+ {bg:`<div class="ctsoft b"></div>`,line:7,who:'la',act:'ch',cast:()=>`<div class="ctc la" style="left:50%;margin-left:min(-14vw,-12vh);top:24%">${CT_LA}</div><div class="ctchs"><button class="ctch" data-ct="ch" data-ok="1">🤲<small>وَعَلَيْكُمُ السَّلَامُ</small></button><button class="ctch" data-ct="ch">☀️<small>صَبَاحُ الخَيْرِ</small></button></div>`},
+ {bg:`${CT_YARD}<div class="ctsun2"></div>`,line:()=>KID&&KID.g==='g'?9:8,who:'la',end:1,cast:()=>`<div class="ctc la cthop" style="left:8%;bottom:34%">${CT_LA}</div><div class="ctc yu cthop2" style="right:6%;bottom:6%">${CT_YU}</div><span class="ctstk">👋<b>⭐</b></span>`}];
+/* ٣. الصدق */
+STORY_DATA.truth={spr:'stru',L:['هَيَّا نَسْمَعُ قِصَّةَ يُوسُفَ وَالكُوبِ المَكْسُورِ!',
+ 'كَانَ يُوسُفُ يَلْعَبُ بِالكُرَةِ فِي البَيْتِ. هَيَّا نَرْكُلُ الكُرَةَ!',
+ 'طَاخْ! انْكَسَرَ الكُوبُ!',
+ 'جَاءَتْ أُمُّهُ وَسَأَلَتْ: مَنْ كَسَرَ الكُوبَ؟ مَاذَا يَقُولُ يُوسُفُ؟',
+ 'أَنَا يَا أُمِّي، أَنَا آسِفٌ.',
+ 'أَحْسَنْتَ يَا يُوسُفُ لِأَنَّكَ صَدَقْتَ! الصِّدْقُ يُحِبُّهُ اللهُ.',
+ 'وَتَعَاوَنَ يُوسُفُ مَعَ أُمِّهِ فِي تَنْظِيفِ المَكَانِ. هَيَّا نُسَاعِدُهُمَا!',
+ 'سُؤَالٌ: إِذَا أَخْطَأْنَا، مَاذَا نَفْعَلُ؟ نَقُولُ الصِّدْقَ، أَمْ نَخْتَبِئُ؟',
+ 'أَحْسَنْتَ يَا بَطَلُ! حَصَلْتَ عَلَى مُلْصَقِ الصِّدْقِ.',
+ 'أَحْسَنْتِي يَا بَطَلَةُ! حَصَلْتِي عَلَى مُلْصَقِ الصِّدْقِ.',OK_T,NO_T],
+ show:{9:'أَحْسَنْتِ يَا بَطَلَةُ! حَصَلْتِ عَلَى مُلْصَقِ الصِّدْقِ.'}};
+STORY_DATA.truth.sc=[
+ {bg:CT_LIVING,line:0,who:'la',cast:()=>`<div class="ctc la in-fly" style="left:8%;bottom:48%">${CT_LA}</div><div class="ctc yu in-walk" style="right:8%;bottom:6%">${CT_YU}</div><span class="ctcup">🥛</span>`},
+ {bg:CT_LIVING,line:1,who:'la',act:'fx',fxL:2,btn:'⚽<small>اركل الكرة</small>',fx:st=>{st.querySelector('.ctball')?.classList.add('go');setTimeout(()=>{const c=st.querySelector('.ctcup');if(c){c.textContent='💥';c.classList.add('brk')}const s=document.createElement('span');s.className='ctshards';s.textContent='🔸🔹🔸';st.appendChild(s);tone('try')},650)},cast:()=>`<div class="ctc la" style="left:4%;bottom:56%">${CT_LA}</div><div class="ctc yu" style="right:8%;bottom:6%">${CT_YU}</div><span class="ctball">⚽</span><span class="ctcup">🥛</span>`},
+ {bg:CT_LIVING,line:3,who:'la',act:'ch',after:4,afterWho:'yu',cast:()=>`<div class="ctc yu sad" style="right:6%;bottom:6%">${CT_YU}</div><div class="ctc mo in-walk" style="left:6%;bottom:6%">${CT_MO}</div><span class="ctshards">🔸🔹🔸</span><div class="ctchs"><button class="ctch" data-ct="ch" data-ok="1">🙋<small>أَنَا، آسِفٌ يَا أُمِّي</small></button><button class="ctch" data-ct="ch">🙈<small>لَا أَعْرِفُ</small></button></div>`},
+ {bg:CT_LIVING,line:5,who:'mo',cast:()=>`<div class="ctc yu" style="right:6%;bottom:6%">${CT_YU}</div><div class="ctc mo hop1" style="left:6%;bottom:6%">${CT_MO}</div><span class="ctheart">💗</span><span class="ctshards">🔸🔹🔸</span>`},
+ {bg:CT_LIVING,line:6,who:'la',act:'fx',btn:'🧹<small>نُنَظِّفُ</small>',fx:st=>{st.querySelectorAll('.ctshards').forEach(x=>x.classList.add('gone'));st.querySelector('.ctc.yu')?.classList.add('wash')},cast:()=>`<div class="ctc la" style="left:42%;bottom:56%">${CT_LA}</div><div class="ctc yu" style="right:6%;bottom:6%">${CT_YU}</div><div class="ctc mo" style="left:6%;bottom:6%">${CT_MO}</div><span class="ctshards">🔸🔹🔸</span>`},
+ {bg:`<div class="ctsoft b"></div>`,line:7,who:'la',act:'ch',cast:()=>`<div class="ctc la" style="left:50%;margin-left:min(-14vw,-12vh);top:24%">${CT_LA}</div><div class="ctchs"><button class="ctch" data-ct="ch" data-ok="1">🙋<small>نَقُولُ الصِّدْقَ</small></button><button class="ctch" data-ct="ch">🙈<small>نَخْتَبِئُ</small></button></div>`},
+ {bg:`${CT_LIVING}<div class="ctsun2"></div>`,line:()=>KID&&KID.g==='g'?9:8,who:'la',end:1,cast:()=>`<div class="ctc la cthop" style="left:8%;bottom:30%">${CT_LA}</div><div class="ctc yu cthop2" style="right:8%;bottom:6%">${CT_YU}</div><span class="ctstk">💎<b>⭐</b></span>`}];
+try{SPR_DUR.sdua=67.6;[[0, 4.75], [5.61, 2.8], [61.69, 5.9], [14.72, 3.16], [18.34, 5.32], [24.23, 5.08], [29.74, 1.27], [31.34, 1.89], [33.79, 2.65], [36.82, 2.55], [39.99, 5.96], [46.45, 6.06], [52.99, 3.91], [57.33, 4.06]].forEach((c,i)=>{CLIPS[STORY_DATA.dua.L[i]]=['sdua',c[0],c[1]]})}catch(e){}
+try{SPR_DUR.ssal=46.52;[[0, 3.23], [4.11, 4.99], [10.11, 1.9], [12.4, 3.08], [15.93, 4.91], [21.46, 7.1], [29.17, 1.85], [31.58, 6.71], [38.87, 3.59], [42.77, 3.75]].forEach((c,i)=>{CLIPS[STORY_DATA.salam.L[i]]=['ssal',c[0],c[1]]})}catch(e){}
+try{SPR_DUR.stru=42.37;[[0, 3.06], [3.68, 4.35], [8.45, 2.2], [11.26, 4.62], [16.46, 2.19], [19.12, 4.21], [23.92, 4.77], [29.22, 5.42], [35.11, 3.3], [38.8, 3.62]].forEach((c,i)=>{CLIPS[STORY_DATA.truth.L[i]]=['stru',c[0],c[1]]})}catch(e){}
+var CT_CUR=STORY_DATA.food;
+function ctUse(id){const d=STORY_DATA[id]||STORY_DATA.food;CT_CUR=d;ST_L=d.L;CT_SC=d.sc}
 
 /* ---------- الشريط السفلي: الدروس / الألعاب ---------- */
 (function(){const n=document.createElement('nav');n.className='tabbar';n.setAttribute('aria-label','التنقّل');
@@ -4293,6 +4383,43 @@ body.hastabs{padding-bottom:72px}.tabbar{left:50%;right:auto;transform:translate
 .ctsoap{left:22%;bottom:24%;z-index:5;font-size:min(9vw,7vh)}
 .ctbb{bottom:26%;z-index:6;font-size:min(8vw,5vh);opacity:0;animation:bubup 2.6s ease-out forwards}
 .ctend .ctc{z-index:3}
+.ctwall.nt{background:linear-gradient(#1f2b5c,#2f3f7a)}.ctwall.nt::after{background:#3c4c8c}
+.ctwin.nt{background:linear-gradient(#0e1638,#24346e)}
+.ctstar{z-index:2;font-size:min(7vw,5vh);animation:tw 1.6s infinite}.ctstar.s1{left:10%;top:12%}.ctstar.s2{right:12%;top:20%;animation-delay:.5s}.ctstar.s3{left:72%;top:8%;animation-delay:1s}
+.ctbed{right:4%;bottom:6%;width:min(62vw,46vh);height:24%;z-index:2;background:#b5763a;border-radius:26px 26px 10px 10px;border-top:16px solid #d99a55}
+.ctpillow{position:absolute;right:6%;top:-34%;width:34%;height:42%;background:#fff;border-radius:40px;border:5px solid #d5dbe8}
+.ctblanket{right:4%;bottom:12%;width:min(62vw,46vh);height:17%;z-index:4;background:repeating-linear-gradient(45deg,#4d96ff 0 22px,#6aa8ff 22px 44px);border-radius:40px 40px 14px 14px;border:6px solid #1d2b4f;transition:transform .8s}
+.ctblanket.down{transform:translateY(40%)}
+.ctc.inbed{z-index:3;bottom:16%!important}.ctc.wake{z-index:3;animation:stretch 1.2s .3s ease-in-out both}
+@keyframes stretch{0%{transform:translateY(40px)}60%{transform:translateY(-20px) scaleY(1.05)}100%{transform:none}}
+.ctzz{right:12%;top:30%;z-index:5;font-size:min(10vw,7vh);animation:tw 1.4s infinite}
+.ctdoor{left:58%;bottom:20%;width:min(28vw,20vh);height:52%;z-index:1;background:linear-gradient(90deg,#a86e35,#c88a4a);border:10px solid #8b5a2b;border-radius:18px 18px 0 0}
+.ctdoor i{position:absolute;left:12%;top:50%;width:18px;height:18px;border-radius:50%;background:#ffd93d;border:4px solid #8b5a2b}
+.ctplant{right:4%;bottom:20%;z-index:2;font-size:min(14vw,10vh)}
+.ctbag{left:28%;bottom:30%;z-index:5;font-size:min(12vw,8vh);animation:hover 1.6s infinite}
+.ctsky{inset:0 0 30% 0;background:linear-gradient(#8fd3ff,#d9f1ff)}
+.ctgrass{left:0;right:0;bottom:0;height:30%;background:linear-gradient(#7fcf72,#5cb85c)}
+.ctschool{left:50%;bottom:26%;transform:translateX(-50%);font-size:min(46vw,30vh);z-index:1}
+.cttree{left:2%;bottom:24%;font-size:min(30vw,20vh);z-index:1}
+.ctcloud{font-size:min(16vw,10vh);opacity:.95;animation:drift2 18s linear infinite}.ctcloud.c1{top:8%;left:10%}.ctcloud.c2{top:16%;left:60%;animation-delay:-9s}
+@keyframes drift2{50%{transform:translateX(40px)}}
+.ctsofa{left:4%;bottom:18%;width:min(60vw,44vh);height:20%;z-index:1;background:#ff8fb8;border-radius:40px 40px 18px 18px;border:6px solid #1d2b4f;box-shadow:inset 0 -30px 0 rgba(0,0,0,.08)}
+.ctlowtbl{left:30%;bottom:18%;width:min(26vw,18vh);height:12%;z-index:1;background:#b5763a;border-radius:14px;border-top:10px solid #d99a55}
+.ctcup{left:calc(30% + min(9vw,6vh));bottom:30%;z-index:2;font-size:min(12vw,8vh);transition:transform .3s}
+.ctcup.brk{transform:scale(1.4)}
+.ctball{left:58%;bottom:6%;z-index:5;font-size:min(13vw,9vh)}
+.ctball.go{animation:kick .7s ease-in forwards}@keyframes kick{to{left:34%;bottom:30%;transform:rotate(-540deg)}}
+.ctshards{left:30%;bottom:16%;z-index:3;font-size:min(7vw,5vh);letter-spacing:6px;transition:opacity .6s,transform .6s}
+.ctshards.gone{opacity:0;transform:scale(.3)}
+.ctheart{left:46%;top:34%;z-index:6;font-size:min(16vw,11vh);animation:stin .6s .4s both,hover 1.4s 1s infinite}
+.ctbench{right:6%;bottom:18%;width:min(40vw,28vh);height:6%;z-index:1;background:#b5763a;border-radius:10px;box-shadow:0 30px 0 -8px #8b5a2b}
+.ctgp{right:12%;bottom:22%;z-index:2;font-size:min(26vw,18vh)}
+.cthand2{left:50%;bottom:34%;z-index:6;transform:translateX(-50%);font-size:min(22vw,15vh);animation:stin .5s .6s both}
+.ctc.mvR{transition:transform .7s;transform:translateX(min(14vw,10vh))}.ctc.mvL{transition:transform .7s;transform:translateX(max(-14vw,-10vh))}
+.ctc.hop1{animation:jump .6s 2}
+.ctc.sad .ctsmile{transform:translateY(8px) scaleY(-1);transform-box:fill-box;transform-origin:center}
+.ctc.fr,.ctc.mo{width:min(36vw,32vh)}
+.ctbig.bl{right:auto;left:5%;bottom:22%}
 .cttable{left:-5%;right:-5%;bottom:0;height:26%;z-index:4;background:linear-gradient(#d99a55,#b5763a);border-top:10px solid #e8b06a;border-radius:24px 24px 0 0;box-shadow:0 -6px 0 rgba(0,0,0,.06)}
 .ctdish{left:50%;bottom:12%;z-index:5;transform:translateX(-50%);font-size:min(14vw,10vh);animation:stin .6s .2s both}
 .ctdish::after{content:"〰";position:absolute;left:30%;top:-40%;font-size:.5em;color:#fff;opacity:.8;animation:steam 1.6s infinite}
