@@ -4073,7 +4073,7 @@ var CT_SC=[
  {bg:`${CT_KITCHEN}<div class="ctsun2"></div>`,line:()=>KID&&KID.g==='g'?14:13,who:'la',end:1,cast:()=>`<div class="ctc la cthop" style="left:8%;bottom:30%">${CT_LA}</div><div class="ctc yu cthop2" style="right:8%;bottom:6%">${CT_YU}</div><span class="ctstk">🍽️<b>⭐</b></span>`}];
 var ctL=s=>typeof s.line==='function'?s.line():s.line;
 function ctPlay(id){ctUse(id||'food');try{loadOne(CT_CUR.spr)}catch(e){}CTG={i:0,done:false,id:id||'food'};typeof track==='function'&&track('قصة-'+CTG.id);ctScene()}
-function ctScene(){const g=CTG,s=CT_SC[g.i],L=ctL(s);g.done=false;clearTimeout(g.nag);
+function ctScene(){const g=CTG,s=CT_SC[g.i],L=ctL(s);g.done=false;clearTimeout(g.nag);CT_SPK=null;
   app.innerHTML=`<div class="ctstage" id="ctst">${s.bg}${s.cast()}
    <div class="ctbub ${s.who}" id="ctbub"><p id="ctcap">${ST_SHOW(L)}</p></div>
    <div class="ctprog"><i style="width:${Math.round(g.i/(CT_SC.length-1)*100)}%"></i></div>
@@ -4083,15 +4083,18 @@ function ctScene(){const g=CTG,s=CT_SC[g.i],L=ctL(s);g.done=false;clearTimeout(g
   if(s.end){const gt=stGot();gt[g.id]=1;try{localStorage.setItem('huroofi-story',JSON.stringify(gt))}catch(e){}setTimeout(()=>{confetti();tone('win')},400);typeof track==='function'&&track('قصة-انتهت-'+g.id)}
   const st=$('#ctst');setTimeout(()=>{if(CTG===g&&CT_SC[g.i]===s)ctSay(s.who,L,()=>{if(CTG!==g||CT_SC[g.i]!==s)return;
     if(s.end){const e=document.querySelector('.ctendb');if(e)e.hidden=false}
-    else if(!s.act)ctAuto(g,s);else{st.classList.add('waiting');ctNag(g,s)}})},s===CT_SC[0]?700:500)}
+    else if(!s.act)ctAuto(g,s);else if(!g.done){st.classList.add('waiting');ctNag(g,s)}})},s===CT_SC[0]?700:500)}
 /* الصوت مع حدّ أقصى للانتظار، فالقصة تمشي حتى لو صوت الجهاز ما اشتغل */
+var CT_SPK=null;
 function ctSay(who,L,done){const el=document.querySelector('.ctc.'+who);el&&el.classList.add('talk');const b=$('#ctbub');b&&b.classList.add('show');
-  let f=false;const fin=()=>{if(f)return;f=true;el&&el.classList.remove('talk');done&&done()};
-  setTimeout(fin,1800+ST_L[L].length*95);say(ST_L[L],fin)}
+  const rec={q:null};CT_SPK=rec;let f=false;const fin=()=>{if(f)return;f=true;el&&el.classList.remove('talk');if(CT_SPK===rec)CT_SPK=null;done&&done();if(rec.q){const q=rec.q;rec.q=null;q()}};
+  const c=typeof CLIPS!=='undefined'&&CLIPS[ST_L[L]];setTimeout(fin,c?c[2]*1000+1500:1800+ST_L[L].length*95);say(ST_L[L],fin)}
+/* إذا ضغط الطفل والراوي يتكلم: نكمل الجملة أولاً ثم نرد عليه */
+function ctFree(fn){if(CT_SPK)CT_SPK.q=fn;else fn()}
 function ctAuto(g,s){setTimeout(()=>{if(CTG===g&&CT_SC[g.i]===s&&g.i<CT_SC.length-1){g.i++;ctScene()}},1300)}
 function ctNag(g,s){g.nag=setTimeout(()=>{if(CTG!==g||CT_SC[g.i]!==s||g.done)return;$('#ctst')?.classList.add('nag');ctSay(s.who,ctL(s),()=>ctNag(g,s))},10000)}
-function ctOk(g,s,b){g.done=true;clearTimeout(g.nag);const st=$('#ctst');st.classList.remove('waiting','nag');b&&b.classList.add('ok');tone('good');ctBurst(b);ctSay(s.who,ST_L.indexOf(OK_T),()=>{if(s.after!=null){const w=s.afterWho||'yu';$('#ctbub').className='ctbub '+w+' show';$('#ctcap').textContent=ST_SHOW(s.after);ctSay(w,s.after,()=>ctAuto(g,s))}else ctAuto(g,s)})}
-function ctNo(b){b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500);tone('try');const s=CT_SC[CTG.i];ctSay(s.who,ST_L.indexOf(NO_T))}
+function ctOk(g,s,b){g.done=true;clearTimeout(g.nag);const st=$('#ctst');st.classList.remove('waiting','nag');b&&b.classList.add('ok');tone('good');ctBurst(b);ctFree(()=>{if(CTG!==g)return;ctSay(s.who,ST_L.indexOf(OK_T),()=>{if(s.after!=null){const w=s.afterWho||'yu';$('#ctbub').className='ctbub '+w+' show';$('#ctcap').textContent=ST_SHOW(s.after);ctSay(w,s.after,()=>ctAuto(g,s))}else ctAuto(g,s)})})}
+function ctNo(b){b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500);tone('try');const s=CT_SC[CTG.i];if(!CT_SPK)ctSay(s.who,ST_L.indexOf(NO_T))}
 function ctBurst(b){if(!b)return;const r=b.getBoundingClientRect(),st=$('#ctst');for(let i=0;i<10;i++){const x=document.createElement('span');x.className='ctspark';x.textContent=['✨','⭐','🌟'][i%3];const a=i/10*Math.PI*2;x.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;--dx:${Math.cos(a)*110}px;--dy:${Math.sin(a)*110}px`;st.appendChild(x);setTimeout(()=>x.remove(),900)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b||!CTG)return;const g=CTG,s=CT_SC[g.i],a=b.dataset.ct;
   if(a==='re')ctSay(s.who,s.showL&&g.done?s.sayL:ctL(s));
@@ -4099,9 +4102,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!
   else if(g.done)return;
   else if(a==='tap'){b.classList.add('on');const st=$('#ctst');st.classList.add('wet');for(let i=0;i<10;i++){const x=document.createElement('span');x.className='ctbb';x.textContent='🫧';x.style.cssText=`left:${46+Math.random()*22}%;animation-delay:${.3+i*.18}s`;st.appendChild(x)}
     document.querySelector('.ctc.yu')?.classList.add('wash');setTimeout(()=>ctOk(g,s,null),900);g.done=true}
-  else if(a==='say'){g.done=true;clearTimeout(g.nag);$('#ctst').classList.remove('waiting','nag');b.classList.add('ok');ctBurst(b);tone('good');$('#ctcap').textContent=ST_SHOW(s.sayL);
-    const sw=s.sayWho||'yu';$('#ctbub').className='ctbub '+sw+' show';ctSay(sw,s.sayL,()=>ctAuto(g,s))}
-  else if(a==='fx'){g.done=true;clearTimeout(g.nag);$('#ctst').classList.remove('waiting','nag');b.classList.add('ok');ctBurst(b);tone('good');s.fx($('#ctst'));if(s.fxL!=null)setTimeout(()=>{if(CTG!==g)return;$('#ctcap').textContent=ST_SHOW(s.fxL);ctSay(s.who,s.fxL,()=>ctAuto(g,s))},700);else setTimeout(()=>CTG===g&&ctOk(g,s,null),800)}
+  else if(a==='say'){g.done=true;clearTimeout(g.nag);$('#ctst').classList.remove('waiting','nag');b.classList.add('ok');ctBurst(b);tone('good');ctFree(()=>{if(CTG!==g)return;$('#ctcap').textContent=ST_SHOW(s.sayL);
+    const sw=s.sayWho||'yu';$('#ctbub').className='ctbub '+sw+' show';ctSay(sw,s.sayL,()=>ctAuto(g,s))})}
+  else if(a==='fx'){g.done=true;clearTimeout(g.nag);$('#ctst').classList.remove('waiting','nag');b.classList.add('ok');ctBurst(b);tone('good');s.fx($('#ctst'));if(s.fxL!=null)setTimeout(()=>ctFree(()=>{if(CTG!==g)return;$('#ctcap').textContent=ST_SHOW(s.fxL);ctSay(s.who,s.fxL,()=>ctAuto(g,s))}),700);else setTimeout(()=>CTG===g&&ctOk(g,s,null),800)}
   else if(a==='hand'||a==='pl'||a==='ch'){if(b.dataset.ok){if(a==='hand')$('.ctspoon')?.classList.add('fly');ctOk(g,s,b)}else{ctNo(b);if(a==='hand')$('.cthand.rt')?.classList.add('glow2')}}});
 
 
