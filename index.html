@@ -3836,6 +3836,7 @@ function popStart(){funStop();const ar=$('#poparea'),st=$('#popst');if(!ar)retur
 function funModal(html){document.querySelector('.modal')?.remove();const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card pw" role="dialog">${html}</div>`;document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.closest('a,[data-fun]'))m.remove()})}
 
 
+
 /* ============ ٦. مغامرات لالي: مراحل ومهام (غرف 3D) ============ */
 var QG=null;
 var QK='huroofi-quest';
@@ -3885,16 +3886,26 @@ var QIMC={};
 function qImg(src){if(!QIMC[src]){const i=new Image();i.src=src;QIMC[src]=i}return QIMC[src]}
 function qH(y){return Math.max(120,.4*y-12)} /* طول الشخصية حسب العمق */
 
-function funQuest(){funStop();const d=qSave();
-  app.innerHTML=`${funBack()}<div class="card qmap"><h2 style="margin:0 0 4px">🗺️ مغامرات لالي</h2><p class="muted" style="margin:0 0 10px">${gx('حرّك البطل بالأسهم وخلّص المهام!','حرّكي البطلة بالأسهم وخلّصي المهام!')}</p>
-   <div class="qpath">${QLV.map((l,i)=>{const k=i+1,op=k<=d.u,s=d.s[k]||0;return `<${op?`button data-q="go" data-n="${k}"`:'div'} class="qnode${op?'':' lk'}${s?' dn':''}"><span class="qn">${op?l.ic:'🔒'}</span><b>${k}. ${l.t}</b><span class="qs">${op?'⭐'.repeat(s)+'<i>'+'⭐'.repeat(3-s)+'</i>':'مقفلة'}</span></${op?'button':'div'}>`}).join('')}</div></div>`}
+/* خريطة المغامرات: صورة طولية فيها طريق ودوائر المراحل */
+var QMAP={img:'q-map.jpg',pts:[[510,1380],[628,1222],[685,1022],[428,752],[623,572],[268,370],[600,193]],soon:['🏖️ البحر','🎪 السوق','⛺ البر']};
+function funQuest(){funStop();const d=qSave(),n=QLV.length,cur=Math.min(d.u,n)-1,prev=d.m==null?cur:Math.min(d.m,cur),gl=typeof girl==='function'&&girl(),P=QMAP.pts;
+  const pc=(i,o)=>`left:${P[i][0]/10.24+(o||0)}%;top:${P[i][1]/15.36}%`;
+  const nodes=P.map((p,i)=>{if(i<n){const l=QLV[i],k=i+1,op=k<=d.u,s=d.s[k]||0;
+      return `<${op?`button data-q="go" data-n="${k}"`:'div'} class="qdisc${op?'':' lk'}${i===cur?' now':''}" style="${pc(i)}" aria-label="المرحلة ${k}: ${l.t}">${op?k:'🔒'}</${op?'button':'div'}>
+        <div class="qlab" style="${pc(i)}"><b>${l.ic} ${l.t}</b>${op?`<span>${'⭐'.repeat(s)}<i>${'⭐'.repeat(3-s)}</i></span>`:''}</div>`}
+    return `<div class="qdisc lk soon" style="${pc(i)}">🔒</div><div class="qlab" style="${pc(i)}"><b>${QMAP.soon[i-n]||''}</b><span class="muted">قريبًا</span></div>`}).join('');
+  app.innerHTML=`${funBack()}<div class="qmhead"><h2 style="margin:0">🗺️ مغامرات لالي</h2><p class="muted" style="margin:2px 0 8px">${gx('اضغط على المرحلة وابدأ المغامرة!','اضغطي على المرحلة وابدئي المغامرة!')}</p></div>
+   <div class="qmapw" id="qmapw"><img src="${QMAP.img}" alt="">${nodes}<img class="qmh" id="qmh" src="${QHERO[gl?'g':'b'].f}" style="${pc(prev,-9)}" alt=""></div>`;
+  const w=$('#qmapw');setTimeout(()=>{const el=document.querySelector('.qdisc.now');el&&el.scrollIntoView({block:'center',behavior:'smooth'})},120);
+  if(prev!==cur){setTimeout(()=>{const h=$('#qmh');if(!h)return;h.classList.add('walk');h.style.cssText=pc(cur,-9);setTimeout(()=>{h.classList.remove('walk');tone('good')},1300)},700)}
+  d.m=cur;qPut(d)}
 
 function qPlay(n){funStop();const L=QLV[n-1];const gl=typeof girl==='function'&&girl();
   const g={n,L,room:L.start[0],px:L.start[1],py:L.start[2],dir:'d',step:0,keys:{},cnt:{},inv:{},el:0,bub:[],fx:[],done:false,hint:0,fade:0,
     hero:QHERO[gl?'g':'b'],ex:JSON.parse(JSON.stringify(L.ex||{})),en:L.en.map(e=>Object.assign({},e,{has:e.has&&Object.assign({},e.has)}))};
   g.en.forEach(e=>{if(e.k==='tree')e.left=e.n||2});
   QG=g;Object.values(g.hero).forEach(qImg);Object.keys(QROOMS).forEach(k=>qImg(QROOMS[k].img));
-  app.innerHTML=`<div class="qwrap"><div class="qtop"><a class="pill" href="#fun-quest" style="text-decoration:none">→</a><b class="qttl">${L.ic} ${n}. ${L.t}</b><div class="qtk" id="qtk"></div><div class="qinv" id="qinv"></div></div>
+  app.innerHTML=`<div class="qwrap"><div class="qtop"><button class="pill" data-q="map" aria-label="رجوع للخريطة">→</button><b class="qttl">${L.ic} ${n}. ${L.t}</b><div class="qtk" id="qtk"></div><div class="qinv" id="qinv"></div></div>
    <div class="qstage" id="qst"><canvas id="qcv"></canvas>
     <div class="qpad" aria-label="أسهم التحريك"><button data-qd="u" aria-label="فوق">▲</button><button data-qd="l" aria-label="يسار">◀</button><button data-qd="r" aria-label="يمين">▶</button><button data-qd="d" aria-label="تحت">▼</button></div>
     <button class="qhint" data-q="hint" aria-label="مساعدة">💡</button></div></div>`;
@@ -3903,7 +3914,7 @@ function qPlay(n){funStop();const L=QLV[n-1];const gl=typeof girl==='function'&&
   g.last=performance.now();requestAnimationFrame(qLoop)}
 
 function qResize(){const g=QG,cv=$('#qcv'),st=$('#qst');if(!g||!cv||!st)return;const w=st.clientWidth,h=st.clientHeight,dp=Math.min(2,window.devicePixelRatio||1);
-  cv.width=w*dp;cv.height=h*dp;cv.style.width=w+'px';cv.style.height=h+'px';g.vw=w;g.vh=h;g.dp=dp;g.k=Math.max(h/1024,Math.min(w,h*1.35)/1024)}
+  cv.width=w*dp;cv.height=h*dp;cv.style.width=w+'px';cv.style.height=h+'px';g.vw=w;g.vh=h;g.dp=dp;g.k=Math.max(w/1024,h/1024)}
 window.addEventListener('resize',()=>QG&&qResize());
 
 function qHud(g){const tk=$('#qtk'),iv=$('#qinv');if(!tk)return;
@@ -3917,7 +3928,7 @@ function qWin(g){if(QG!==g)return;const L=g.L,sec=Math.round(g.el),s=sec<=L.st[0
   d.s[g.n]=Math.max(d.s[g.n]||0,s);d.u=Math.max(d.u,Math.min(QLV.length,g.n+1));qPut(d);confetti();tone('win');
   const nx=g.n<QLV.length;
   funModal(`<div style="font-size:60px">🏆</div><h2>${gx('بطل! خلّصت المرحلة','بطلة! خلّصتي المرحلة')} ${g.n}</h2><div style="font-size:40px;letter-spacing:4px">${'⭐'.repeat(s)}<span style="opacity:.25">${'⭐'.repeat(3-s)}</span></div><p class="muted">الوقت: ${sec} ثانية</p>
-   <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap">${nx?`<button class="pill g" data-q="go" data-n="${g.n+1}">➡️ المرحلة ${g.n+1}</button>`:`<div style="width:100%;font-weight:800">🎉 ${gx('خلّصت كل المراحل!','خلّصتي كل المراحل!')} مراحل جديدة قريبًا</div>`}<button class="pill" data-q="go" data-n="${g.n}">🔁 مرة ثانية</button><a class="pill" href="#fun-quest" style="text-decoration:none">🗺️ الخريطة</a></div>`)}
+   <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap">${nx?`<button class="pill g" data-q="go" data-n="${g.n+1}">➡️ المرحلة ${g.n+1}</button>`:`<div style="width:100%;font-weight:800">🎉 ${gx('خلّصت كل المراحل!','خلّصتي كل المراحل!')} مراحل جديدة قريبًا</div>`}<button class="pill" data-q="go" data-n="${g.n}">🔁 مرة ثانية</button><button class="pill" data-q="map">🗺️ الخريطة</button></div>`)}
 
 /* هل يقدر يوقف هنا؟ */
 function qFree(g,x,y){const R=QROOMS[g.room],f=R.fl;if(x<f[0]||x>f[2]||y<f[1]||y>f[3])return false;
@@ -4003,6 +4014,7 @@ document.addEventListener('keyup',e=>{if(QG&&QKM[e.key])QG.keys[QKM[e.key]]=0});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const a=b.dataset.q;
   if(a==='go'){document.querySelector('.modal')?.remove();qPlay(+b.dataset.n)}
   else if(a==='start'){document.querySelector('.modal')?.remove()}
+  else if(a==='map'){document.querySelector('.modal')?.remove();funQuest();window.scrollTo(0,0)}
   else if(a==='hint'&&QG){QG.hint=3;typeof tap==='function'&&tap()}});
 
 function funRoute(h){if(typeof FUN==='undefined'||!FUN){setTimeout(route,0);return}funStop();if(h==='fun')return funHub();const k=h.slice(4);if(!FUN.some(g=>g.id===k)||!funFree(k))return funHub();typeof track==='function'&&track('ترفيه-'+k);({color:funColor,mem:()=>funMem(),pop:funPop,simon:funSimon,slide:()=>funSlide(),quest:funQuest})[k]()}
@@ -4674,6 +4686,7 @@ body.fungame{--av:calc(100vh - 196px)}
 @supports(height:100dvh){body.fungame{--av:calc(100dvh - 196px)}}
 @media(min-width:700px),(max-height:560px){body.fungame{--av:calc(100vh - 196px)}@supports(height:100dvh){body.fungame{--av:calc(100dvh - 196px)}}}
 
+
 /* مغامرات لالي */
 .qpath{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:700px){.qpath{grid-template-columns:repeat(4,1fr)}}
@@ -4694,6 +4707,35 @@ body.fungame{--av:calc(100vh - 196px)}
 .qpad [data-qd=u]{left:62px;top:0}.qpad [data-qd=d]{left:62px;bottom:0}.qpad [data-qd=l]{left:0;top:62px}.qpad [data-qd=r]{right:0;top:62px}
 .qhint{position:absolute;right:12px;bottom:12px;width:62px;height:62px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:30px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .qmis{display:flex;flex-direction:column;gap:6px;font-size:19px;margin:6px 0}
+
+.qmhead{text-align:center}
+.qmapw{position:relative;max-width:560px;margin:0 auto 90px;border-radius:24px;overflow:hidden;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.qmapw>img:first-child{width:100%;display:block}
+.qdisc{position:absolute;transform:translate(-50%,-50%);width:12.5%;aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;font-family:inherit;
+ background:radial-gradient(circle at 40% 35%,#ffe9b8,#e3a45d 70%);box-shadow:0 5px 0 #8a5a2e,0 10px 14px rgba(0,0,0,.3);font-weight:900;font-size:clamp(20px,6vw,34px);color:#5a2e1f;display:flex;align-items:center;justify-content:center}
+.qdisc.lk{filter:grayscale(.5);opacity:.85;cursor:default;font-size:clamp(16px,4.5vw,26px)}
+.qdisc.now{animation:qpulse 1.2s ease-in-out infinite}
+@keyframes qpulse{50%{box-shadow:0 5px 0 #8a5a2e,0 0 0 10px rgba(255,201,40,.6)}}
+.qlab{position:absolute;transform:translate(-50%,0);margin-top:5.5%;background:rgba(255,251,233,.95);border-radius:12px;padding:2px 10px 3px;font-size:13px;white-space:nowrap;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.12);line-height:1.35;pointer-events:none}
+.qlab b{display:block}.qlab span{font-size:12px}.qlab i{opacity:.25;font-style:normal}
+.qmh{position:absolute;width:11%;transform:translate(-50%,-92%);transition:left 1.2s ease-in-out,top 1.2s ease-in-out;filter:drop-shadow(0 6px 4px rgba(0,0,0,.3));pointer-events:none}
+.qmh.walk{animation:qwalk .3s ease-in-out infinite alternate}
+@keyframes qwalk{to{margin-top:-1.5%}}
+/* الخريطة تملأ عرض الشاشة */
+.qmapw{max-width:none;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0;box-shadow:none}
+.qmapw .qlab{font-size:clamp(13px,1.6vw,20px)}.qmapw .qlab span{font-size:clamp(12px,1.4vw,17px)}
+.qmapw .qdisc{font-size:clamp(20px,4.5vw,48px)}
+.qmapw .qdisc{width:min(12.5%,130px)}
+/* اللعب بكامل الشاشة */
+.qwrap{position:fixed;inset:0;z-index:35;height:auto;background:#f6e2c9;gap:0}
+.qwrap .qtop{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:10px;right:10px;z-index:3;pointer-events:none}
+.qwrap .qtop>*{pointer-events:auto}
+.qwrap .qttl{background:rgba(255,255,255,.88);border-radius:999px;padding:6px 14px;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.qwrap .qstage{position:absolute;inset:0;border-radius:0;box-shadow:none;min-height:0}
+.qwrap .qpad{bottom:calc(env(safe-area-inset-bottom) + 18px);left:18px}
+.qwrap .qhint{bottom:calc(env(safe-area-inset-bottom) + 18px);right:18px}
+body:has(.qwrap) .tabbar{display:none!important}
+@media(min-width:700px){.qwrap .qpad{transform:scale(1.2);transform-origin:0 100%}.qwrap .qhint{transform:scale(1.2);transform-origin:100% 100%}}
 body.fungame main#app{padding-top:10px;padding-bottom:0}
 body.fungame .credit{display:none}
 body.fungame main#app>.sec-h:first-child{margin:0 0 8px}
