@@ -1257,7 +1257,7 @@ setTimeout(()=>{try{if(document.getElementById('splash'))return;const d=document
   d.addEventListener('click',go);setTimeout(go,3500)}catch(e){}},0);
 
 /* ============ إحصاءات GoatCounter: أرقام عامة فقط، بدون أي بيانات شخصية ============ */
-var GC_URL='https://huroofi-kids.goatcounter.com/count',GC_LAST='';
+var GC_URL='https://huroofi.goatcounter.com/count',GC_LAST='';
 function gcSend(p,ev){try{if(/^(localhost|127\.|\[::1\])/.test(location.hostname))return;
   const q='p='+encodeURIComponent(p)+(ev?'&e=true':'')+'&t='+encodeURIComponent(p)+'&s='+screen.width+','+screen.height+','+(window.devicePixelRatio||1)+'&rnd='+Math.random().toString(36).slice(2);
   const i=new Image();i.referrerPolicy='no-referrer';i.src=GC_URL+'?'+q}catch(e){}}
@@ -3710,7 +3710,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-act="role"]'))
 function route(){
   document.body.classList.remove('bdmode');
   document.body.classList.remove('onhome');
-  typeof funStop==='function'&&funStop();stopAll();document.querySelector('.modal')?.remove();let h=location.hash.slice(1);document.body.classList.toggle('albpg',h==='nahw'||h==='imla');typeof gcView==='function'&&gcView(h);
+  typeof funStop==='function'&&funStop();stopAll();document.querySelector('.modal')?.remove();let h=location.hash.slice(1);document.body.classList.toggle('albpg',h==='nahw'||h==='imla');typeof gcView==='function'&&gcView(h);if(!/^story-/.test(h)&&window.CTG){window.CTG=null;try{clearTimeout(window.CTG&&CTG.nag);stopAll()}catch(e){}}
   if(TEACHER_SOON&&ROLE==='teacher')setRole(null);
   if(h==='terms'){document.body.classList.remove('choosing');termsPage();updMode();window.scrollTo(0,0);return}
   if(/^hw=/.test(h)){const o=hwParse(h);
@@ -4388,7 +4388,7 @@ function ctBtnFit(){const st=document.getElementById('ctst'),b=st&&st.querySelec
   set(...tries[0])}
 window.addEventListener('resize',()=>setTimeout(()=>{ctPin();ctBtnFit()},50));
 function ctPlay(id){ctUse(id||'food');try{loadOne(CT_CUR.spr)}catch(e){}CTG={i:0,done:false,id:id||'food'};typeof track==='function'&&track('قصة-'+CTG.id);ctScene()}
-function ctScene(){const g=CTG,s=CT_SC[g.i],L=ctL(s);g.done=false;clearTimeout(g.nag);CT_SPK=null;
+function ctScene(){if(!window.CTG)return;const g=CTG,s=CT_SC[g.i],L=ctL(s);g.done=false;clearTimeout(g.nag);CT_SPK=null;
   app.innerHTML=`<div class="ctstage" id="ctst">${s.bg}${s.cast()}
    <div class="ctbub ${s.who}" id="ctbub"><p id="ctcap">${ST_SHOW(L)}</p></div>
    <div class="ctprog"><i style="width:${Math.round(g.i/(CT_SC.length-1)*100)}%"></i></div>
