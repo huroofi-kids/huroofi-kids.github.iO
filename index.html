@@ -4162,11 +4162,11 @@ document.addEventListener('pointerdown',e=>{const r=e.target.closest('#clrsvg [d
 /* ---------- قائمة الألعاب (مدينة ملاهي لالي) ---------- */
 var FUN=[
   {id:'pop',ic:'🎈',t:'فقّع البالونات',st:1,bg:'#2f9bff'},
+  {id:'quest',ic:'🗺️',t:'مغامرات لالي',st:2,bg:'#f59e0b'},
   {id:'color',ic:'🎨',t:'لوّن',st:1,bg:'#ff7a45'},
   {id:'mem',ic:'🃏',t:'الذاكرة',st:2,bg:'#9c5cff'},
   {id:'simon',ic:'🧠',t:'تذكّر التسلسل',st:3,bg:'#22c07a'},
-  {id:'slide',ic:'🧩',t:'لغز الصورة',st:3,bg:'#ff5fa2'},
-  {id:'quest',ic:'🗺️',t:'مغامرات لالي',st:2,bg:'#f59e0b'}];
+  {id:'slide',ic:'🧩',t:'لغز الصورة',st:3,bg:'#ff5fa2'}];
 var FUN_FREE=['pop','quest']; // نسخة التجربة: المغامرات مفتوحة
 var FUN_OPEN=false; // true = كل الألعاب مفتوحة للتجربة
 var funFree=id=>FUN_OPEN||FUN_FREE.includes(id)||(typeof kidAll==='function'&&kidAll());
